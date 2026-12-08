@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>估值工坊</title>
+    <meta name="description" content="个人估值研究工作台：巴菲特框架个股研究与每日韭菜指数" />
+    <script>
+      // 主题初始化：URL 参数 > 本地记忆 > 系统偏好；先于渲染执行，避免闪白/闪黑
+      (function () {
+        try {
+          var p = new URLSearchParams(location.search).get("theme");
+          var saved = localStorage.getItem("vos-theme");
+          var prefers = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          var t = p === "dark" || p === "light" ? p : saved || prefers;
+          document.documentElement.dataset.theme = t;
+          if (p === "dark" || p === "light") localStorage.setItem("vos-theme", p);
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -3,3 +3,11 @@ desktop.ini
 .DS_Store
 __pycache__/
 *.pyc
+
+# 代码目录（ValuationOS）构建与运行时产物
+node_modules/
+frontend/dist/
+backend/data/
+.pytest_cache/
+.venv/
+.tmp*/

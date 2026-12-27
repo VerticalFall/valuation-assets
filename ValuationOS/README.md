@@ -4,7 +4,7 @@
 
 - 形态：本地网页应用（FastAPI + React/Vite + SQLite，监听 127.0.0.1:8770）
 - 代码：`valuation-assets/ValuationOS`（本目录）
-- 资产根：`ValuationOS\vault\`（`research/` 研究产物、`library/` 研究资产、`archive/` 归档；2026-12-25 迁移自旧顶层目录，旧目录冻结只读保留）
+- 资产根：`ValuationOS\vault\`（`research/` 研究产物、`library/` 研究资产、`archive/` 归档；2026-12-25 迁移自旧顶层目录；旧目录仅本地冻结保留，已从 GitHub 仓库移除）
 - 产物：写入 `vault\research\`（个股研究 / 韭菜指数 / 国家队持仓 / 银行估值），随库备份
 - 研究资产源：`vault\library\`（巴菲特 skills、韭菜指数规范、红利专区、银行估值 skills、参考方法论等）
 
@@ -257,7 +257,7 @@ ValuationOS\vault\
 └─ archive\                     归档（legacy/jiucai-workflow-v3-code、legacy/jiucai-workflow-v3-runs.zip、duplicates/…）
 ```
 
-- 旧顶层目录 `06_估值系统\`、`大土豆开源最新文件\`、`jiucai-daily-workflow-v3 (1)\`、`银行估值系统技能包（2026年10月15日传播版）\` 在迁移后**冻结只读保留、未删除**；旧→新映射、校验摘要与回滚步骤见 `vault\MIGRATION.md`。
+- 旧顶层目录 `06_估值系统\`、`大土豆开源最新文件\`、`jiucai-daily-workflow-v3 (1)\`、`银行估值系统技能包（2026年10月15日传播版）\` 在迁移后**仅本地冻结只读保留、未删除**，已从 GitHub 仓库当前版本移除（`.gitignore` 忽略；旧→新映射、校验摘要与回滚步骤见 `vault\MIGRATION.md`）。
 - 研报库首次使用点「刷新索引」扫描：资产库历史输出（`vault\library\估值skills（持续更新）\巴菲特skills-改良版\输出`）+ 研究产物（`vault\research\个股研究`）。
 - 韭菜指数：页面可「回放」（读缓存/库内历史，不触网）或「实时采集」；交易日 15:05 自动 live 早版（缓存命中优先），15:35/16:35/17:35 多档重试至 18:30（质量达标即停），服务重启后自动补跑最近交易日。
 - 风控口径：五温度计按 `scoring-v4.md` 锚点复算，输入缺失按 §六 降级并在报告数据说明与 degraded 字段标注；风险偏好段内插值为可配置线性锚点（10-29 黄金回放精确复现 14 度）。

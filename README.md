@@ -18,10 +18,7 @@ valuation-assets/
 │  ├─ Windows-Desktop.cmd       桌面窗口验证版启动（隐藏后端 + Chrome/Edge --app 独立窗口）
 │  └─ Windows-Desktop-Stop.cmd  停止后端
 ├─ ValuationOS/vault/           ★ 新资产根（2026-12-25 迁移；不入 git，见下）
-├─ 06_估值系统/                  旧目录（冻结只读保留）
-├─ 大土豆开源最新文件/           旧目录（冻结只读保留）
-├─ jiucai-daily-workflow-v3 (1)/ 旧目录（历史 v3 工作流；冻结保留，不入 git）
-└─ 银行估值系统技能包（…）/      旧目录（重复副本；冻结保留，不入 git）
+└─ （旧顶层目录见下方说明；仅本地保留，已从 GitHub 仓库移除）
 ```
 
 `ValuationOS/vault/`（应用默认读取，被 `.gitignore` 忽略，不进 GitHub）：
@@ -31,7 +28,7 @@ valuation-assets/
 - `archive/` — 归档：`legacy/jiucai-workflow-v3-code/`、`legacy/jiucai-workflow-v3-runs.zip`、`duplicates/…`
 - `MIGRATION.md` — 旧→新路径映射、校验摘要与回滚步骤
 
-旧顶层目录仍原样保留（只读冻结）；映射关系与回滚说明见 `ValuationOS/vault/MIGRATION.md`。旧 `大土豆` 内已被 git 跟踪的部分与当前仓库历史共同保留。
+旧顶层目录（`06_估值系统/`、`大土豆开源最新文件/`、`jiucai-daily-workflow-v3 (1)/`、`银行估值系统技能包（2026年10月15日传播版）/`）**仅本地冻结只读保留、未删除**，已被 `.gitignore` 忽略并**从 GitHub 仓库当前版本移除**（历史提交中仍可追溯）；权威副本在 `ValuationOS/vault/`，映射关系与回滚说明见 `ValuationOS/vault/MIGRATION.md`。
 
 ## 快速开始
 

@@ -16,6 +16,8 @@ backend/data/
 ValuationOS/vault/
 
 # 旧顶层冻结目录 / 本地杂项（权威副本已在 ValuationOS/vault 或远程历史中；不纳入 git）
+/06_估值系统/
+/大土豆开源最新文件/
 jiucai-daily-workflow-v3 (1)/
 银行估值系统技能包（2026年10月15日传播版）/
 06_估值系统/韭菜指数/*_backup-*/

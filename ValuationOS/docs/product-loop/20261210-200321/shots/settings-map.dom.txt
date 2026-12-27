@@ -1,0 +1,345 @@
+系统地图
+
+系统组成、数据根、实时统计与索引的只读视图；缺失显示“未找到 / 尚未生成 / —”，不写 0。
+
+只读声明：只读统计：缺失数据以 null 表示（页面显示 —），不写 0；本页不会移动、复制或删除任何文件，也不会读取 backend/data 内的凭据内容。
+数据根
+
+路径可直接选中复制；“打开目录”会在本机资源管理器中打开；含凭据的目录不提供打开。不生成 file:// 链接。
+
+Obsidian 库根
+已找到
+
+C:\Users\Administrator\Desktop\valuation-assets
+
+用户数据总根，本页只读统计
+
+复制路径
+打开目录
+06 估值系统（研究产物）
+已找到
+
+C:\Users\Administrator\Desktop\valuation-assets\06_估值系统
+
+个股研究 / 韭菜指数 / 国家队持仓
+
+复制路径
+打开目录
+大土豆开源最新文件（研究资产）
+已找到
+
+C:\Users\Administrator\Desktop\valuation-assets\大土豆开源最新文件
+
+skills、评分规范、红利资料
+
+复制路径
+打开目录
+后端内部数据
+已找到
+含凭据
+
+C:\Users\Administrator\Desktop\valuation-assets\ValuationOS\backend\data
+
+含 secrets.json 等凭据，不提供打开或下载
+
+复制路径
+不提供打开（含凭据，避免误暴露）
+实时统计
+
+06 三个子目录递归统计；计数与大小不含 *_backup-* 目录与 *.bak-* 文件，备份数量单列。目录缺失显示“未找到”与 —。
+
+子目录	文件数	大小	备份数	状态
+个股研究	30	5.2 MB	0	已找到
+韭菜指数	108	13.3 MB	9	已找到
+国家队持仓	12	492 KB	1	已找到
+DB 表计数
+jobs
+6
+reports
+37
+leek_days
+9
+leek_runs
+9
+national_team_runs
+4
+news_sources
+5
+news_digests
+622
+news_items
+9,754
+news_sync_runs
+2
+dividend_refresh_runs
+7
+market_volume_daily
+1,439
+volume_refresh_runs
+16
+market_margin_daily
+1,438
+macro_asset_daily
+47,800
+macro_rate_events
+47
+macro_refresh_runs
+12
+
+DB 文件：C:\Users\Administrator\Desktop\valuation-assets\ValuationOS\backend\data\valuationos.db
+
+模块清单（10）
+
+入口使用应用内链接；有 open_key 的模块可在本机打开产物目录。来源徽标：官方 / 三方 / 本地。
+
+堂
+门户
+/ →
+
+研究工作台总览
+
+本地
+各模块只读 API 聚合
+
+存储：—
+
+刷新：自动 跟随各模块；手动 —；补跑 无
+
+研
+个股估值
+/research →
+
+巴菲特框架公司研究
+
+打开目录
+本地
+本地巴菲特 skills（大土豆资产包）
+本地
+本地 Claude CLI
+本地
+本地公司缓存
+
+存储：06_估值系统/个股研究/{市场}/{代码}-{日期}；DB jobs；backend/data/jobs
+
+刷新：自动 —；手动 POST /api/research/jobs；补跑 无
+
+失败降级：技能/模型缺失时任务失败并保留日志，不伪造交付物
+
+档
+研报库
+/reports →
+
+历史研究与交付物
+
+打开目录
+本地
+大土豆历史输出（本地）
+本地
+工坊个股研究（本地）
+
+存储：DB reports；06_估值系统/个股研究；大土豆开源最新文件/估值skills（持续更新）/巴菲特skills-改良版/输出
+
+刷新：自动 研究完成后自动扫描；手动 POST /api/reports/scan；补跑 无
+
+失败降级：无 Markdown 的目录不入索引（skipped），不生成占位报告
+
+讯
+情报台
+/intel →
+
+投研线索收件箱（公开资讯同步）
+
+三方
+GitHub obsidian-vault
+三方
+AI-HOT API
+
+存储：DB news_digests / news_items / news_sync_runs；backend/data/news
+
+刷新：自动 每日 22:30，23:30 重试；手动 POST /api/news/sync；补跑 支持
+
+失败降级：上游不可达时保留旧快照并标记 degraded/stale
+
+韭
+韭菜指数
+/leek →
+
+每日市场情绪温度计
+
+打开目录
+三方
+东财/腾讯/新浪/同花顺/财联社（akshare）
+
+存储：DB leek_days / leek_runs；backend/data/cache/leek；06_估值系统/韭菜指数/{date}-全天
+
+刷新：自动 交易日 15:10，+10 分钟重试，启动补跑；手动 POST /api/leek/run；补跑 支持
+
+失败降级：关键数据缺失时显式降级并在报告标注，不补 0
+
+量
+两市量能
+/volume →
+
+两市成交额与融资余额
+
+三方
+腾讯日线（主）
+三方
+东财（备用）
+官方
+交易所官方融资余额
+
+存储：DB market_volume_daily / volume_refresh_runs；DB market_margin_daily（融资余额）
+
+刷新：自动 红利刷新后钩子 + 启动补跑；手动 POST /api/volume/refresh；补跑 支持
+
+失败降级：主源失败切备用源；缺失不写 0
+
+海
+海外与商品
+/macro →
+
+美债·美股·商品·黄金原油
+
+官方
+美财政部 / 美联储 / CBOE
+三方
+新浪 / akshare
+
+存储：DB macro_asset_daily / macro_rate_events / macro_refresh_runs；backend/data/macro
+
+刷新：自动 红利刷新后钩子 + 启动补跑；手动 POST /api/macro/refresh；补跑 支持
+
+失败降级：单序列失败保留旧值并标 stale，缺失不写 0
+
+队
+国家队持仓
+/national-team →
+
+ETF 份额与净申购追踪
+
+打开目录
+官方
+上交所 / 深交所份额
+三方
+东财 f84 兜底
+三方
+行情
+
+存储：DB national_team_runs；backend/data/national_team；06_估值系统/国家队持仓/{份额日}
+
+刷新：自动 工作日 21:30，22:30 重试，补跑；手动 POST /api/national-team/run；补跑 支持
+
+失败降级：缺基准/价格时对应口径为 null，不写 0；失败不覆盖上一份归档
+
+息
+红利专区
+/dividend →
+
+红利评分与中证红利
+
+打开目录
+官方
+中证指数 / CICS
+三方
+新浪 / 腾讯
+本地
+本地红利工作簿
+
+存储：DB dividend_*；backend/data/dividend/raw；大土豆开源最新文件/红利专区
+
+刷新：自动 工作日 19:30，20:30 重试，补跑；手动 POST /api/dividend/refresh；补跑 支持
+
+失败降级：未映射权重不计入行业口径；缺失字段为 null
+
+设
+设置
+/settings →
+
+路径、模型与调度
+
+本地
+config.json + 各服务只读状态
+
+存储：backend/data/config.json
+
+刷新：自动 —；手动 —；补跑 无
+
+索引
+
+最近归档与文档；仅在数据真实可用时提供打开链接。
+
+韭菜指数 · 最近一期
+
+日期 2026-12-10 · 状态 degraded
+
+打开报告 HTML ↗
+查看长图 ↗
+查看历史 →
+国家队持仓 · 最新归档
+
+份额日 2026-12-09 · 状态 degraded · 生成于 2026-12-09 23:49
+
+打开看板 HTML ↗
+国家队页面 →
+
+归档文件：C:\Users\Administrator\Desktop\valuation-assets\06_估值系统\国家队持仓\2026-12-09\国家队ETF持仓看板_2026-12-09_d125a4f38e5541d9b8ff2fa9054bdb74.html
+
+研报库 · 最近
+300750.SZ · 宁德时代
+2026-12-09
+工坊研究
+详情 →
+AAPL · 苹果
+2026-12-08
+工坊研究
+详情 →
+600519.SH · 贵州茅台
+2026-12-08
+工坊研究
+详情 →
+000333.SZ · 美的集团
+2026-12-08
+工坊研究
+详情 →
+600066.SH · 宇通客车
+2026-12-06
+工坊研究
+详情 →
+
+共 37 篇
+
+本地文档
+
+白名单 md/txt 只读；存在项可展开查看 API 文本，缺失项置灰。
+
+巴菲特研究 SKILL（改良版）
+
+C:\Users\Administrator\Desktop\valuation-assets\大土豆开源最新文件\估值skills（持续更新）\巴菲特skills-改良版\skills\buffett\SKILL.md
+
+查看
+韭菜指数 SKILL
+
+C:\Users\Administrator\Desktop\valuation-assets\大土豆开源最新文件\韭菜指数-v4（可直接跑）\SKILL.md
+
+查看
+韭菜评分规范 scoring-v4
+
+C:\Users\Administrator\Desktop\valuation-assets\大土豆开源最新文件\韭菜指数-v4（可直接跑）\references\scoring-v4.md
+
+查看
+红利研究框架
+
+C:\Users\Administrator\Desktop\valuation-assets\大土豆开源最新文件\红利专区\00-红利研究框架.md
+
+查看
+大土豆总架构说明
+
+C:\Users\Administrator\Desktop\valuation-assets\大土豆开源最新文件\00-总架构.md
+
+查看
+维护约定
+
+新增模块必须更新 backend/app/services/system_map.py 的模块清单；后端覆盖测试（test_system_map_covers_modules）会强制检查，缺条目即失败。本页只读，不写入任何文件或数据库。
+
+数据版本 v1.0 · 生成于 2026-12-10 20:13

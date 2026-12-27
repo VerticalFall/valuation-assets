@@ -1,0 +1,39 @@
+{
+  "eval": {
+    "extras": [
+      {
+        "k": "leek",
+        "t": "早版 + 终版：15:05 为早版主跑；关键数据缺失自动重试 15:35 / 16:35 / 17:35，18:30 截止；质量达标即停（重试档位不可单独设置）。"
+      },
+      {
+        "k": "national",
+        "t": "主跑 + 重试 + 就绪探测：主跑 21:30； 重试 22:30；就绪探测 16:00 / 18:30 / 20:00（仅检查当日官方份额是否已披露，不跑全量、不覆盖终版；16:00 无官方当日份额）。 当前：尚未执行就绪探测（16:00/18:30/20:00 自动执行）"
+      },
+      {
+        "k": "dividend",
+        "t": "主跑 + 终版：主跑 19:30； 重试 20:30；终版 22:45（紧跟国家队 22:30 份额，当日已成功则去重跳过）。"
+      },
+      {
+        "k": "news",
+        "t": "两时段 + 每日总结：晨间 08:20 / 重试 09:00；盘中 15:05 / 重试 15:35；每日总结 15:40 / 重试 16:10；晚间二次主跑 未启用。"
+      }
+    ],
+    "scrollWidth": 1440,
+    "innerWidth": 1440
+  },
+  "dataset": {
+    "theme": "light",
+    "themeMode": "light",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "docs/product-loop/20261211-173543/shots/after-fe-home/settings-daily-tasks-1440.png"
+}

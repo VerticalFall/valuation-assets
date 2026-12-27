@@ -1,0 +1,64 @@
+{
+  "bootProbe": {
+    "phases": [
+      {
+        "tag": "mutation",
+        "t": 9,
+        "theme": "light",
+        "style": "mica",
+        "accent": "ledger",
+        "density": "comfortable",
+        "motion": "standard"
+      },
+      {
+        "tag": "mutation",
+        "t": 119,
+        "theme": "light",
+        "style": "mica",
+        "accent": "ledger",
+        "density": "comfortable",
+        "motion": "standard"
+      }
+    ],
+    "atDCL": {
+      "tag": "dcl",
+      "t": 49,
+      "theme": "light",
+      "style": "mica",
+      "accent": "ledger",
+      "density": "comfortable",
+      "motion": "standard"
+    },
+    "atLoad": {
+      "tag": "load",
+      "t": 50,
+      "theme": "light",
+      "style": "mica",
+      "accent": "ledger",
+      "density": "comfortable",
+      "motion": "standard"
+    },
+    "err": null
+  },
+  "eval": {
+    "theme": "light",
+    "themeMode": "dark",
+    "stored": "dark",
+    "url": "?theme=light"
+  },
+  "dataset": {
+    "theme": "light",
+    "themeMode": "dark",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "tools/probe-theme-url.png"
+}

@@ -1,0 +1,17 @@
+{
+  "dataset": {
+    "theme": "dark",
+    "themeMode": "dark",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "docs/product-loop/20261211-000454/shots/after-a2-ui/leek-mica-dark-1440.png"
+}

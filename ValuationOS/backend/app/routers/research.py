@@ -12,7 +12,7 @@ from ..services import research_jobs
 
 router = APIRouter(tags=["research"])
 
-DONE_STATUSES = {"succeeded", "failed", "canceled", "partial"}
+DONE_STATUSES = {"succeeded", "failed", "canceled", "partial", "paused"}
 
 
 @router.get("/research/jobs")
@@ -42,6 +42,16 @@ def research_job_cancel(job_id: str):
         raise HTTPException(404, "任务不存在")
     research_jobs.cancel_job(job_id)
     return {"ok": True}
+
+
+@router.post("/research/jobs/{job_id}/resume")
+def research_job_resume(job_id: str):
+    if not research_jobs.get_job(job_id):
+        raise HTTPException(404, "任务不存在")
+    row = research_jobs.resume_job(job_id)
+    if not row:
+        raise HTTPException(409, "当前状态不可继续（任务运行中、已完成或已重新排队）")
+    return row
 
 
 @router.get("/research/jobs/{job_id}/events")
@@ -85,10 +95,10 @@ async def research_job_events(job_id: str):
 
 # ---- 公司搜索 / 确认单（grilling intake）/ 任务产物文件 ----
 @router.get("/companies/search")
-def companies_search(q: str = ""):
+def companies_search(q: str = "", market: str = ""):
     from ..services import company_search
 
-    return {"items": company_search.search(q)}
+    return {"items": company_search.search(q, market=market or None)}
 
 
 @router.post("/research/intake")

@@ -1,0 +1,58 @@
+{
+  "bootProbe": {
+    "phases": [
+      {
+        "tag": "mutation",
+        "t": 9,
+        "theme": "dark",
+        "style": "paper",
+        "accent": "indigo",
+        "density": "compact",
+        "motion": "lively"
+      },
+      {
+        "tag": "mutation",
+        "t": 131,
+        "theme": "dark",
+        "style": "paper",
+        "accent": "indigo",
+        "density": "compact",
+        "motion": "lively"
+      }
+    ],
+    "atDCL": {
+      "tag": "dcl",
+      "t": 51,
+      "theme": "dark",
+      "style": "paper",
+      "accent": "indigo",
+      "density": "compact",
+      "motion": "lively"
+    },
+    "atLoad": {
+      "tag": "load",
+      "t": 51,
+      "theme": "dark",
+      "style": "paper",
+      "accent": "indigo",
+      "density": "compact",
+      "motion": "lively"
+    },
+    "err": null
+  },
+  "dataset": {
+    "theme": "dark",
+    "themeMode": "dark",
+    "accent": "indigo",
+    "style": "paper",
+    "density": "compact",
+    "motion": "lively"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "tools/probe-prepaint.png"
+}

@@ -1,0 +1,24 @@
+{
+  "eval": {
+    "theme": "dark",
+    "style": "mica",
+    "asof": "点位 2026-12-11 · 估值 2026-12-11 估值已更新",
+    "scrollWidth": 1440,
+    "innerWidth": 1440
+  },
+  "dataset": {
+    "theme": "dark",
+    "themeMode": "dark",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "docs/product-loop/20261211-173543/shots/after-fe-home/home-mica-dark-1440.png"
+}

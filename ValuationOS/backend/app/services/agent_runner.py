@@ -17,7 +17,8 @@ import uuid
 from pathlib import Path
 
 from ..config import get_settings
-from .agent_cli import resolve_claude
+from . import ai_providers
+from .agent_cli import claude_env, resolve_claude
 
 
 def _summ(v, limit: int = 280) -> str:
@@ -26,11 +27,18 @@ def _summ(v, limit: int = 280) -> str:
 
 
 class ProcessJob:
-    def __init__(self, job_id: str, workdir: Path, *, timeout_min: int, model: str | None = None):
+    def __init__(self, job_id: str, workdir: Path, *, timeout_min: int,
+                 model: str | None = None, resume_session_id: str | None = None,
+                 max_turns: int | None = None, effort: str | None = None,
+                 provider_id: str | None = None):
         self.job_id = job_id
         self.workdir = workdir
         self.timeout_s = max(60, timeout_min * 60)
         self.model = model
+        self.provider_id = provider_id
+        self.resume_session_id = resume_session_id
+        self.max_turns = max_turns
+        self.effort = effort
         workdir.mkdir(parents=True, exist_ok=True)
         self.events_path = workdir / "events.jsonl"
         self.raw_path = workdir / "raw.jsonl"
@@ -41,10 +49,32 @@ class ProcessJob:
         self.exit_code: int | None = None
         self.session_id: str | None = None
         self.result_text = ""
+        self.result_is_error = False
+        self.result_subtype = ""
         self.usage: dict | None = None
         self.error: str | None = None
         self._seq = 0
+        self._tail: list[str] = []
         self._lock = threading.Lock()
+
+    def tail_text(self, limit: int = 6000) -> str:
+        """最近输出（摘要行），用于识别额度/限流等错误。"""
+        return "\n".join(self._tail)[-limit:]
+
+    def _init_seq(self) -> None:
+        """续跑同一 job 时，事件序号从已有最大值继续，避免 SSE 端重复。"""
+        if not self.events_path.exists():
+            return
+        last = 0
+        try:
+            for line in self.events_path.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                obj = json.loads(line)
+                last = max(last, int(obj.get("seq") or 0))
+        except Exception:
+            return
+        self._seq = last
 
     def emit(self, kind: str, summary: str = "", payload: dict | None = None) -> None:
         with self._lock:
@@ -65,6 +95,8 @@ class ProcessJob:
             return
         with self.raw_path.open("a", encoding="utf-8") as f:
             f.write(line + "\n")
+        self._tail.append(_summ(line, 500))
+        self._tail = self._tail[-80:]
         try:
             data = json.loads(line)
         except Exception:
@@ -96,29 +128,65 @@ class ProcessJob:
                     self.emit("tool_result", _summ(text, 400), {"is_error": bool(block.get("is_error"))})
         elif t == "result":
             self.result_text = data.get("result") or ""
+            self.result_is_error = bool(data.get("is_error"))
+            self.result_subtype = str(data.get("subtype") or "")
             self.usage = data.get("usage") or {}
             self.emit("result", _summ(self.result_text, 600),
-                      {k: data.get(k) for k in ("subtype", "total_cost_usd", "duration_ms", "num_turns") if k in data})
+                      {k: data.get(k) for k in
+                       ("subtype", "is_error", "total_cost_usd", "duration_ms", "num_turns") if k in data})
         else:
             self.emit("raw", _summ(line))
 
-    def run(self, prompt: str) -> None:
+    def build_argv(self, claude: list[str]) -> list[str]:
         settings = get_settings()
-        argv = resolve_claude() + [
+        if self.resume_session_id:
+            session_args = ["--resume", str(self.resume_session_id)]
+        else:
+            session_args = ["--session-id", str(uuid.uuid4())]
+        argv = claude + [
             "-p",
             "--output-format", "stream-json",
             "--verbose",
             "--dangerously-skip-permissions",
             "--add-dir", str(settings.tato_root),
             "--add-dir", str(settings.out_root),
-            "--session-id", str(uuid.uuid4()),
+            *session_args,
         ]
-        model = self.model or settings.claude_model
+        model = self.model
+        if not model and self.provider_id:
+            rec = ai_providers.get_provider(self.provider_id)
+            model = (rec or {}).get("model") or ""
+        model = model or settings.claude_model
         if model:
             argv += ["--model", model]
+        if self.max_turns:
+            argv += ["--max-turns", str(self.max_turns)]
+        if self.effort:
+            argv += ["--effort", self.effort]
+        return argv
+
+    def run(self, prompt: str) -> None:
+        try:
+            claude = resolve_claude()
+        except Exception as err:
+            self.error = str(err)
+            self.emit("error", self.error)
+            self.finished = True
+            return
+        argv = self.build_argv(claude)
+        self._init_seq()
+        if self.prompt_path.exists():
+            prev = self.workdir / f"prompt.prev.{time.strftime('%Y%m%d-%H%M%S')}.txt"
+            i = 1
+            while prev.exists():
+                prev = self.workdir / f"prompt.prev.{time.strftime('%Y%m%d-%H%M%S')}-{i}.txt"
+                i += 1
+            self.prompt_path.rename(prev)
         self.prompt_path.write_text(prompt, encoding="utf-8")
-        self.emit("status", "任务启动", {"cmd": " ".join(argv[:2]) + " ..."})
-        env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+        self.emit("status", "任务续跑" if self.resume_session_id else "任务启动",
+                  {"cmd": " ".join(argv[:2]) + " ..."})
+        provider = ai_providers.get_provider(self.provider_id) if self.provider_id else None
+        env = claude_env({"PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}, provider=provider)
         try:
             self.process = subprocess.Popen(
                 argv,
@@ -162,6 +230,9 @@ class ProcessJob:
         self.finished = True
         if self.canceled:
             self.emit("status", "任务已取消（用户手动终止）")
+        elif self.result_is_error and not self.error:
+            self.error = _summ(self.result_text, 500) or "模型返回错误"
+            self.emit("error", self.error)
         elif self.exit_code not in (0, None) and not self.result_text:
             self.error = self.error or f"进程退出码 {self.exit_code}"
             self.emit("error", self.error)

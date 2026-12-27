@@ -1,0 +1,22 @@
+{
+  "eval": {
+    "durBase": "1ms",
+    "probeTransitionDuration": "1e-06s",
+    "pageEnterAnimationDuration": "1e-06s"
+  },
+  "dataset": {
+    "theme": "light",
+    "themeMode": "system",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "reduce"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "tools/probe-reduce.png"
+}

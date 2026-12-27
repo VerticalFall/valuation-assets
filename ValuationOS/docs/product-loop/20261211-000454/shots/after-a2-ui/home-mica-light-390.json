@@ -1,0 +1,17 @@
+{
+  "dataset": {
+    "theme": "light",
+    "themeMode": "light",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "docs/product-loop/20261211-000454/shots/after-a2-ui/home-mica-light-390.png"
+}

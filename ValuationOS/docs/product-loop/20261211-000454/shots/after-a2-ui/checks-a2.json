@@ -1,0 +1,320 @@
+{
+  "base": "http://127.0.0.1:8770",
+  "scenarios": {
+    "mobile390": {
+      "overflow390Home": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "bodyScrollWidth": 390,
+        "overflow": false
+      },
+      "overflow390Volume": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "bodyScrollWidth": 390,
+        "overflow": false
+      },
+      "overflow390Intel": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "bodyScrollWidth": 390,
+        "overflow": false
+      },
+      "mobileHeader": {
+        "position": "sticky",
+        "backdropFilter": "blur(18px) saturate(1.4)",
+        "background": "rgba(246, 247, 249, 0.8)"
+      }
+    },
+    "reduce": {
+      "motion": {
+        "pageEnter": {
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionProperty": "all",
+          "transitionDuration": "1e-06s",
+          "transitionTimingFunction": "ease",
+          "transform": "none"
+        },
+        "lift": {
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionProperty": "transform, box-shadow, border-color",
+          "transitionDuration": "1e-06s",
+          "transitionTimingFunction": "cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1)",
+          "transform": "none"
+        },
+        "navIndicator": {
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionProperty": "none",
+          "transitionDuration": "1e-06s",
+          "transitionTimingFunction": "ease",
+          "transform": "matrix(1, 0, 0, 1, 0, 16)"
+        },
+        "button": {
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionProperty": "color, background-color, border-color, box-shadow, transform, opacity",
+          "transitionDuration": "1e-06s",
+          "transitionTimingFunction": "cubic-bezier(0.32, 0.72, 0, 1)",
+          "transform": "none"
+        },
+        "input": {
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionProperty": "all",
+          "transitionDuration": "1e-06s",
+          "transitionTimingFunction": "ease",
+          "transform": "none"
+        }
+      },
+      "hoverTransform": {
+        "transform": "none",
+        "hover": true
+      },
+      "dataset": {
+        "theme": "light",
+        "themeMode": "light",
+        "accent": "ledger",
+        "style": "mica",
+        "density": "comfortable",
+        "motion": "reduce"
+      }
+    },
+    "osReduce": {
+      "motion": {
+        "pageEnter": {
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionProperty": "all",
+          "transitionDuration": "1e-06s",
+          "transitionTimingFunction": "ease",
+          "transform": "none"
+        },
+        "lift": {
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionProperty": "transform, box-shadow, border-color",
+          "transitionDuration": "1e-06s",
+          "transitionTimingFunction": "cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1)",
+          "transform": "none"
+        },
+        "navIndicator": {
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionProperty": "transform, height, opacity",
+          "transitionDuration": "1e-06s",
+          "transitionTimingFunction": "cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1)",
+          "transform": "matrix(1, 0, 0, 1, 0, 16)"
+        },
+        "button": {
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionProperty": "none",
+          "transitionDuration": "1e-06s",
+          "transitionTimingFunction": "ease",
+          "transform": "none"
+        },
+        "input": {
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionProperty": "all",
+          "transitionDuration": "1e-06s",
+          "transitionTimingFunction": "ease",
+          "transform": "none"
+        }
+      },
+      "hoverTransform": {
+        "transform": "none",
+        "hover": true
+      },
+      "dataset": {
+        "theme": "light",
+        "themeMode": "light",
+        "accent": "ledger",
+        "style": "mica",
+        "density": "comfortable",
+        "motion": "standard"
+      },
+      "matchesReduce": true
+    },
+    "desktop": {
+      "overflow1440": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflow": false
+      },
+      "indicator": {
+        "ok": true,
+        "indTop": 296,
+        "activeTop": 296,
+        "indHeight": 52,
+        "activeHeight": 52,
+        "activeLabel": "两市量能两市成交额与融资余额"
+      },
+      "standardRules": {
+        "activeRule": true,
+        "liftRule": true,
+        "pageRule": true,
+        "shimmerRule": true
+      },
+      "standardMotion": {
+        "pageEnter": {
+          "animationName": "page-enter",
+          "animationDuration": "0.28s",
+          "transitionProperty": "all",
+          "transitionDuration": "0s",
+          "transitionTimingFunction": "ease",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        },
+        "lift": null,
+        "navIndicator": {
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionProperty": "transform, height, opacity",
+          "transitionDuration": "0.22s, 0.22s, 0.12s",
+          "transitionTimingFunction": "cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1)",
+          "transform": "matrix(1, 0, 0, 1, 0, 296)"
+        },
+        "button": {
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionProperty": "color, background-color, border-color, box-shadow, transform, opacity",
+          "transitionDuration": "0.12s",
+          "transitionTimingFunction": "cubic-bezier(0.32, 0.72, 0, 1)",
+          "transform": "none"
+        },
+        "input": {
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionProperty": "all",
+          "transitionDuration": "0s",
+          "transitionTimingFunction": "ease",
+          "transform": "none"
+        }
+      },
+      "navNames": [
+        "门户研究工作台总览",
+        "个股估值巴菲特框架公司研究",
+        "研报库历史研究与交付物",
+        "情报台AI 热点与世界新闻（本地化资讯）",
+        "韭菜指数每日市场情绪温度计",
+        "两市量能两市成交额与融资余额",
+        "海外与商品美债·美股·商品·黄金原油",
+        "国家队持仓ETF 份额与净申购追踪",
+        "红利专区红利评分与中证红利",
+        "设置路径、模型与调度"
+      ],
+      "navScroll": {
+        "clientHeight": 629,
+        "scrollHeight": 629,
+        "scrollable": false,
+        "lastLabel": "设置路径、模型与调度",
+        "lastFullyVisible": true
+      },
+      "settingsVisible": {
+        "visible": true,
+        "top": 630.5,
+        "bottom": 682.5,
+        "navBottom": 739.8
+      },
+      "hover": {
+        "transform": "matrix(1, 0, 0, 1, 0, -1)",
+        "transitionProperty": "transform, box-shadow, border-color",
+        "transitionDuration": "0.22s, 0.22s, 0.22s",
+        "hover": true
+      },
+      "press": {
+        "transform": "matrix(0.985184, 0, 0, 0.985184, 0, 0)",
+        "active": true
+      },
+      "route": {
+        "ok": true,
+        "path": "/",
+        "animationName": "page-enter",
+        "animationDuration": "0.28s"
+      },
+      "focus": [
+        {
+          "tag": "INPUT",
+          "label": "搜索公司名称或代码",
+          "focusVisible": true,
+          "outlineStyle": "none",
+          "outlineWidth": "0px",
+          "outlineOffset": "2px",
+          "shellOutline": {
+            "style": "solid",
+            "width": "2px",
+            "offset": "2px"
+          }
+        },
+        {
+          "tag": "BUTTON",
+          "label": "开始",
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineOffset": "2px",
+          "shellOutline": {
+            "style": "solid",
+            "width": "2px",
+            "offset": "2px"
+          }
+        },
+        {
+          "tag": "A",
+          "label": "回放 2026-10-29 韭菜指数",
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineOffset": "2px",
+          "shellOutline": null
+        },
+        {
+          "tag": "A",
+          "label": "研报库 · 36 份",
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineOffset": "2px",
+          "shellOutline": null
+        },
+        {
+          "tag": "A",
+          "label": "红利专区",
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineOffset": "2px",
+          "shellOutline": null
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "口径与来源五因子权重 30/20/15/25/1",
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineOffset": "2px",
+          "shellOutline": null
+        }
+      ],
+      "dataset": {
+        "theme": "light",
+        "themeMode": "light",
+        "accent": "ledger",
+        "style": "mica",
+        "density": "comfortable",
+        "motion": "standard"
+      },
+      "messages": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "httpErrors": [],
+        "exceptions": []
+      }
+    }
+  },
+  "errors": []
+}

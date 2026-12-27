@@ -1,0 +1,783 @@
+{
+  "light1440": {
+    "url": "http://127.0.0.1:8770/settings#settings-map",
+    "theme": "light",
+    "viewport": {
+      "w": 1440,
+      "h": 4000
+    },
+    "scrollY": 4754,
+    "sectionTop": 32,
+    "sectionHeight": 4349,
+    "docScrollWidth": 1440,
+    "docScrollHeight": 9175,
+    "horizontalOverflow": false,
+    "overflowEls": [],
+    "buttons": [
+      {
+        "text": "复制路径",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "复制路径",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "复制路径",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "复制路径",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "查看",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "查看",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "查看",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "查看",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "查看",
+        "h": 32,
+        "disabled": false
+      }
+    ],
+    "links": [
+      {
+        "href": "/",
+        "target": null,
+        "rel": null,
+        "text": "/ →"
+      },
+      {
+        "href": "/research",
+        "target": null,
+        "rel": null,
+        "text": "/research →"
+      },
+      {
+        "href": "/reports",
+        "target": null,
+        "rel": null,
+        "text": "/reports →"
+      },
+      {
+        "href": "/intel",
+        "target": null,
+        "rel": null,
+        "text": "/intel →"
+      },
+      {
+        "href": "/leek",
+        "target": null,
+        "rel": null,
+        "text": "/leek →"
+      },
+      {
+        "href": "/volume",
+        "target": null,
+        "rel": null,
+        "text": "/volume →"
+      },
+      {
+        "href": "/macro",
+        "target": null,
+        "rel": null,
+        "text": "/macro →"
+      },
+      {
+        "href": "/national-team",
+        "target": null,
+        "rel": null,
+        "text": "/national-team →"
+      },
+      {
+        "href": "/dividend",
+        "target": null,
+        "rel": null,
+        "text": "/dividend →"
+      },
+      {
+        "href": "/settings",
+        "target": null,
+        "rel": null,
+        "text": "/settings →"
+      },
+      {
+        "href": "/api/leek/days/2026-12-10/html",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "text": "打开报告 HTML ↗"
+      },
+      {
+        "href": "/api/leek/days/2026-12-10/png",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "text": "查看长图 ↗"
+      },
+      {
+        "href": "/leek",
+        "target": null,
+        "rel": null,
+        "text": "查看历史 →"
+      },
+      {
+        "href": "/api/national-team/latest/html",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "text": "打开看板 HTML ↗"
+      },
+      {
+        "href": "/national-team",
+        "target": null,
+        "rel": null,
+        "text": "国家队页面 →"
+      },
+      {
+        "href": "/reports/7881a15ef3e3",
+        "target": null,
+        "rel": null,
+        "text": "详情 →"
+      },
+      {
+        "href": "/reports/331d2ca59121",
+        "target": null,
+        "rel": null,
+        "text": "详情 →"
+      },
+      {
+        "href": "/reports/47527b7af14b",
+        "target": null,
+        "rel": null,
+        "text": "详情 →"
+      },
+      {
+        "href": "/reports/752733394999",
+        "target": null,
+        "rel": null,
+        "text": "详情 →"
+      },
+      {
+        "href": "/reports/29f4124d1867",
+        "target": null,
+        "rel": null,
+        "text": "详情 →"
+      }
+    ],
+    "navIds": [
+      "settings-ai",
+      "settings-research",
+      "settings-tasks",
+      "settings-appearance",
+      "settings-data",
+      "settings-map"
+    ],
+    "settingsCards": 7,
+    "hasFileUrl": true,
+    "texts": {
+      "map": true,
+      "roots": true,
+      "stats": true,
+      "modules": true,
+      "indexes": true,
+      "maintenance": true,
+      "notice": true,
+      "copy": true,
+      "openDir": true,
+      "leek": true,
+      "nt": true,
+      "reports": true,
+      "docs": true
+    },
+    "counts": {
+      "rootCards": 40,
+      "tables": 1,
+      "dbChips": 16
+    },
+    "innerText": "系统地图\n\n系统组成、数据根、实时统计与索引的只读视图；缺失显示“未找到 / 尚未生成 / —”，不写 0。\n\n只读声明：只读统计：缺失数据以 null 表示（页面显示 —），不写 0；本页不会移动、复制或删除任何文件，也不会读取 backend/data 内的凭据内容。\n数据根\n\n路径可直接选中复制；“打开目录”会在本机资源管理器中打开；含凭据的目录不提供打开。不生成 file:// 链接。\n\nObsidian 库根\n已找到\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\n\n用户数据总根，本页只读统计\n\n复制路径\n打开目录\n06 估值系统（研究产物）\n已找到\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\06_估值系统\n\n个股研究 / 韭菜指数 / 国家队持仓\n\n复制路径\n打开目录\n大土豆开源最新文件（研究资产）\n已找到\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\n\nskills、评分规范、红利资料\n\n复制路径\n打开目录\n后端内部数据\n已找到\n含凭据\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\ValuationOS\\backend\\data\n\n含 secrets.json 等凭据，不提供打开或下载\n\n复制路径\n不提供打开（含凭据，避免误暴露）\n实时统计\n\n06 三个子目录递归统计；计数与大小不含 *_backup-* 目录与 *.bak-* 文件，备份数量单列。目录缺失显示“未找到”与 —。\n\n子目录\t文件数\t大小\t备份数\t状态\n个股研究\t30\t5.2 MB\t0\t已找到\n韭菜指数\t108\t13.3 MB\t9\t已找到\n国家队持仓\t12\t492 KB\t1\t已找到\nDB 表计数\njobs\n6\nreports\n37\nleek_days\n9\nleek_runs\n9\nnational_team_runs\n4\nnews_sources\n5\nnews_digests\n622\nnews_items\n9,754\nnews_sync_runs\n2\ndividend_refresh_runs\n7\nmarket_volume_daily\n1,439\nvolume_refresh_runs\n16\nmarket_margin_daily\n1,438\nmacro_asset_daily\n47,800\nmacro_rate_events\n47\nmacro_refresh_runs\n12\n\nDB 文件：C:\\Users\\Administrator\\Desktop\\valuation-assets\\ValuationOS\\backend\\data\\valuationos.db\n\n模块清单（10）\n\n入口使用应用内链接；有 open_key 的模块可在本机打开产物目录。来源徽标：官方 / 三方 / 本地。\n\n堂\n门户\n/ →\n\n研究工作台总览\n\n本地\n各模块只读 API 聚合\n\n存储：—\n\n刷新：自动 跟随各模块；手动 —；补跑 无\n\n研\n个股估值\n/research →\n\n巴菲特框架公司研究\n\n打开目录\n本地\n本地巴菲特 skills（大土豆资产包）\n本地\n本地 Claude CLI\n本地\n本地公司缓存\n\n存储：06_估值系统/个股研究/{市场}/{代码}-{日期}；DB jobs；backend/data/jobs\n\n刷新：自动 —；手动 POST /api/research/jobs；补跑 无\n\n失败降级：技能/模型缺失时任务失败并保留日志，不伪造交付物\n\n档\n研报库\n/reports →\n\n历史研究与交付物\n\n打开目录\n本地\n大土豆历史输出（本地）\n本地\n工坊个股研究（本地）\n\n存储：DB reports；06_估值系统/个股研究；大土豆开源最新文件/估值skills（持续更新）/巴菲特skills-改良版/输出\n\n刷新：自动 研究完成后自动扫描；手动 POST /api/reports/scan；补跑 无\n\n失败降级：无 Markdown 的目录不入索引（skipped），不生成占位报告\n\n讯\n情报台\n/intel →\n\n投研线索收件箱（公开资讯同步）\n\n三方\nGitHub obsidian-vault\n三方\nAI-HOT API\n\n存储：DB news_digests / news_items / news_sync_runs；backend/data/news\n\n刷新：自动 每日 22:30，23:30 重试；手动 POST /api/news/sync；补跑 支持\n\n失败降级：上游不可达时保留旧快照并标记 degraded/stale\n\n韭\n韭菜指数\n/leek →\n\n每日市场情绪温度计\n\n打开目录\n三方\n东财/腾讯/新浪/同花顺/财联社（akshare）\n\n存储：DB leek_days / leek_runs；backend/data/cache/leek；06_估值系统/韭菜指数/{date}-全天\n\n刷新：自动 交易日 15:10，+10 分钟重试，启动补跑；手动 POST /api/leek/run；补跑 支持\n\n失败降级：关键数据缺失时显式降级并在报告标注，不补 0\n\n量\n两市量能\n/volume →\n\n两市成交额与融资余额\n\n三方\n腾讯日线（主）\n三方\n东财（备用）\n官方\n交易所官方融资余额\n\n存储：DB market_volume_daily / volume_refresh_runs；DB market_margin_daily（融资余额）\n\n刷新：自动 红利刷新后钩子 + 启动补跑；手动 POST /api/volume/refresh；补跑 支持\n\n失败降级：主源失败切备用源；缺失不写 0\n\n海\n海外与商品\n/macro →\n\n美债·美股·商品·黄金原油\n\n官方\n美财政部 / 美联储 / CBOE\n三方\n新浪 / akshare\n\n存储：DB macro_asset_daily / macro_rate_events / macro_refresh_runs；backend/data/macro\n\n刷新：自动 红利刷新后钩子 + 启动补跑；手动 POST /api/macro/refresh；补跑 支持\n\n失败降级：单序列失败保留旧值并标 stale，缺失不写 0\n\n队\n国家队持仓\n/national-team →\n\nETF 份额与净申购追踪\n\n打开目录\n官方\n上交所 / 深交所份额\n三方\n东财 f84 兜底\n三方\n行情\n\n存储：DB national_team_runs；backend/data/national_team；06_估值系统/国家队持仓/{份额日}\n\n刷新：自动 工作日 21:30，22:30 重试，补跑；手动 POST /api/national-team/run；补跑 支持\n\n失败降级：缺基准/价格时对应口径为 null，不写 0；失败不覆盖上一份归档\n\n息\n红利专区\n/dividend →\n\n红利评分与中证红利\n\n打开目录\n官方\n中证指数 / CICS\n三方\n新浪 / 腾讯\n本地\n本地红利工作簿\n\n存储：DB dividend_*；backend/data/dividend/raw；大土豆开源最新文件/红利专区\n\n刷新：自动 工作日 19:30，20:30 重试，补跑；手动 POST /api/dividend/refresh；补跑 支持\n\n失败降级：未映射权重不计入行业口径；缺失字段为 null\n\n设\n设置\n/settings →\n\n路径、模型与调度\n\n本地\nconfig.json + 各服务只读状态\n\n存储：backend/data/config.json\n\n刷新：自动 —；手动 —；补跑 无\n\n索引\n\n最近归档与文档；仅在数据真实可用时提供打开链接。\n\n韭菜指数 · 最近一期\n\n日期 2026-12-10 · 状态 degraded\n\n打开报告 HTML ↗\n查看长图 ↗\n查看历史 →\n国家队持仓 · 最新归档\n\n份额日 2026-12-09 · 状态 degraded · 生成于 2026-12-09 23:49\n\n打开看板 HTML ↗\n国家队页面 →\n\n归档文件：C:\\Users\\Administrator\\Desktop\\valuation-assets\\06_估值系统\\国家队持仓\\2026-12-09\\国家队ETF持仓看板_2026-12-09_d125a4f38e5541d9b8ff2fa9054bdb74.html\n\n研报库 · 最近\n300750.SZ · 宁德时代\n2026-12-09\n工坊研究\n详情 →\nAAPL · 苹果\n2026-12-08\n工坊研究\n详情 →\n600519.SH · 贵州茅台\n2026-12-08\n工坊研究\n详情 →\n000333.SZ · 美的集团\n2026-12-08\n工坊研究\n详情 →\n600066.SH · 宇通客车\n2026-12-06\n工坊研究\n详情 →\n\n共 37 篇\n\n本地文档\n\n白名单 md/txt 只读；存在项可展开查看 API 文本，缺失项置灰。\n\n巴菲特研究 SKILL（改良版）\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\\估值skills（持续更新）\\巴菲特skills-改良版\\skills\\buffett\\SKILL.md\n\n查看\n韭菜指数 SKILL\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\\韭菜指数-v4（可直接跑）\\SKILL.md\n\n查看\n韭菜评分规范 scoring-v4\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\\韭菜指数-v4（可直接跑）\\references\\scoring-v4.md\n\n查看\n红利研究框架\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\\红利专区\\00-红利研究框架.md\n\n查看\n大土豆总架构说明\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\\00-总架构.md\n\n查看\n维护约定\n\n新增模块必须更新 backend/app/services/system_map.py 的模块清单；后端覆盖测试（test_system_map_covers_modules）会强制检查，缺条目即失败。本页只读，不写入任何文件或数据库。\n\n数据版本 v1.0 · 生成于 2026-12-10 20:13"
+  },
+  "dark1440": {
+    "url": "http://127.0.0.1:8770/settings?theme=dark#settings-map",
+    "theme": "dark",
+    "viewport": {
+      "w": 1440,
+      "h": 4000
+    },
+    "scrollY": 4754,
+    "sectionTop": 32,
+    "sectionHeight": 4349,
+    "docScrollWidth": 1440,
+    "docScrollHeight": 9175,
+    "horizontalOverflow": false,
+    "overflowEls": [],
+    "buttons": [
+      {
+        "text": "复制路径",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "复制路径",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "复制路径",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "复制路径",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "查看",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "查看",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "查看",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "查看",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "查看",
+        "h": 32,
+        "disabled": false
+      }
+    ],
+    "links": [
+      {
+        "href": "/",
+        "target": null,
+        "rel": null,
+        "text": "/ →"
+      },
+      {
+        "href": "/research",
+        "target": null,
+        "rel": null,
+        "text": "/research →"
+      },
+      {
+        "href": "/reports",
+        "target": null,
+        "rel": null,
+        "text": "/reports →"
+      },
+      {
+        "href": "/intel",
+        "target": null,
+        "rel": null,
+        "text": "/intel →"
+      },
+      {
+        "href": "/leek",
+        "target": null,
+        "rel": null,
+        "text": "/leek →"
+      },
+      {
+        "href": "/volume",
+        "target": null,
+        "rel": null,
+        "text": "/volume →"
+      },
+      {
+        "href": "/macro",
+        "target": null,
+        "rel": null,
+        "text": "/macro →"
+      },
+      {
+        "href": "/national-team",
+        "target": null,
+        "rel": null,
+        "text": "/national-team →"
+      },
+      {
+        "href": "/dividend",
+        "target": null,
+        "rel": null,
+        "text": "/dividend →"
+      },
+      {
+        "href": "/settings",
+        "target": null,
+        "rel": null,
+        "text": "/settings →"
+      },
+      {
+        "href": "/api/leek/days/2026-12-10/html",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "text": "打开报告 HTML ↗"
+      },
+      {
+        "href": "/api/leek/days/2026-12-10/png",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "text": "查看长图 ↗"
+      },
+      {
+        "href": "/leek",
+        "target": null,
+        "rel": null,
+        "text": "查看历史 →"
+      },
+      {
+        "href": "/api/national-team/latest/html",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "text": "打开看板 HTML ↗"
+      },
+      {
+        "href": "/national-team",
+        "target": null,
+        "rel": null,
+        "text": "国家队页面 →"
+      },
+      {
+        "href": "/reports/7881a15ef3e3",
+        "target": null,
+        "rel": null,
+        "text": "详情 →"
+      },
+      {
+        "href": "/reports/331d2ca59121",
+        "target": null,
+        "rel": null,
+        "text": "详情 →"
+      },
+      {
+        "href": "/reports/47527b7af14b",
+        "target": null,
+        "rel": null,
+        "text": "详情 →"
+      },
+      {
+        "href": "/reports/752733394999",
+        "target": null,
+        "rel": null,
+        "text": "详情 →"
+      },
+      {
+        "href": "/reports/29f4124d1867",
+        "target": null,
+        "rel": null,
+        "text": "详情 →"
+      }
+    ],
+    "navIds": [
+      "settings-ai",
+      "settings-research",
+      "settings-tasks",
+      "settings-appearance",
+      "settings-data",
+      "settings-map"
+    ],
+    "settingsCards": 7,
+    "hasFileUrl": true,
+    "texts": {
+      "map": true,
+      "roots": true,
+      "stats": true,
+      "modules": true,
+      "indexes": true,
+      "maintenance": true,
+      "notice": true,
+      "copy": true,
+      "openDir": true,
+      "leek": true,
+      "nt": true,
+      "reports": true,
+      "docs": true
+    },
+    "counts": {
+      "rootCards": 40,
+      "tables": 1,
+      "dbChips": 16
+    },
+    "innerText": "系统地图\n\n系统组成、数据根、实时统计与索引的只读视图；缺失显示“未找到 / 尚未生成 / —”，不写 0。\n\n只读声明：只读统计：缺失数据以 null 表示（页面显示 —），不写 0；本页不会移动、复制或删除任何文件，也不会读取 backend/data 内的凭据内容。\n数据根\n\n路径可直接选中复制；“打开目录”会在本机资源管理器中打开；含凭据的目录不提供打开。不生成 file:// 链接。\n\nObsidian 库根\n已找到\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\n\n用户数据总根，本页只读统计\n\n复制路径\n打开目录\n06 估值系统（研究产物）\n已找到\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\06_估值系统\n\n个股研究 / 韭菜指数 / 国家队持仓\n\n复制路径\n打开目录\n大土豆开源最新文件（研究资产）\n已找到\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\n\nskills、评分规范、红利资料\n\n复制路径\n打开目录\n后端内部数据\n已找到\n含凭据\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\ValuationOS\\backend\\data\n\n含 secrets.json 等凭据，不提供打开或下载\n\n复制路径\n不提供打开（含凭据，避免误暴露）\n实时统计\n\n06 三个子目录递归统计；计数与大小不含 *_backup-* 目录与 *.bak-* 文件，备份数量单列。目录缺失显示“未找到”与 —。\n\n子目录\t文件数\t大小\t备份数\t状态\n个股研究\t30\t5.2 MB\t0\t已找到\n韭菜指数\t108\t13.3 MB\t9\t已找到\n国家队持仓\t12\t492 KB\t1\t已找到\nDB 表计数\njobs\n6\nreports\n37\nleek_days\n9\nleek_runs\n9\nnational_team_runs\n4\nnews_sources\n5\nnews_digests\n622\nnews_items\n9,754\nnews_sync_runs\n2\ndividend_refresh_runs\n7\nmarket_volume_daily\n1,439\nvolume_refresh_runs\n16\nmarket_margin_daily\n1,438\nmacro_asset_daily\n47,800\nmacro_rate_events\n47\nmacro_refresh_runs\n12\n\nDB 文件：C:\\Users\\Administrator\\Desktop\\valuation-assets\\ValuationOS\\backend\\data\\valuationos.db\n\n模块清单（10）\n\n入口使用应用内链接；有 open_key 的模块可在本机打开产物目录。来源徽标：官方 / 三方 / 本地。\n\n堂\n门户\n/ →\n\n研究工作台总览\n\n本地\n各模块只读 API 聚合\n\n存储：—\n\n刷新：自动 跟随各模块；手动 —；补跑 无\n\n研\n个股估值\n/research →\n\n巴菲特框架公司研究\n\n打开目录\n本地\n本地巴菲特 skills（大土豆资产包）\n本地\n本地 Claude CLI\n本地\n本地公司缓存\n\n存储：06_估值系统/个股研究/{市场}/{代码}-{日期}；DB jobs；backend/data/jobs\n\n刷新：自动 —；手动 POST /api/research/jobs；补跑 无\n\n失败降级：技能/模型缺失时任务失败并保留日志，不伪造交付物\n\n档\n研报库\n/reports →\n\n历史研究与交付物\n\n打开目录\n本地\n大土豆历史输出（本地）\n本地\n工坊个股研究（本地）\n\n存储：DB reports；06_估值系统/个股研究；大土豆开源最新文件/估值skills（持续更新）/巴菲特skills-改良版/输出\n\n刷新：自动 研究完成后自动扫描；手动 POST /api/reports/scan；补跑 无\n\n失败降级：无 Markdown 的目录不入索引（skipped），不生成占位报告\n\n讯\n情报台\n/intel →\n\n投研线索收件箱（公开资讯同步）\n\n三方\nGitHub obsidian-vault\n三方\nAI-HOT API\n\n存储：DB news_digests / news_items / news_sync_runs；backend/data/news\n\n刷新：自动 每日 22:30，23:30 重试；手动 POST /api/news/sync；补跑 支持\n\n失败降级：上游不可达时保留旧快照并标记 degraded/stale\n\n韭\n韭菜指数\n/leek →\n\n每日市场情绪温度计\n\n打开目录\n三方\n东财/腾讯/新浪/同花顺/财联社（akshare）\n\n存储：DB leek_days / leek_runs；backend/data/cache/leek；06_估值系统/韭菜指数/{date}-全天\n\n刷新：自动 交易日 15:10，+10 分钟重试，启动补跑；手动 POST /api/leek/run；补跑 支持\n\n失败降级：关键数据缺失时显式降级并在报告标注，不补 0\n\n量\n两市量能\n/volume →\n\n两市成交额与融资余额\n\n三方\n腾讯日线（主）\n三方\n东财（备用）\n官方\n交易所官方融资余额\n\n存储：DB market_volume_daily / volume_refresh_runs；DB market_margin_daily（融资余额）\n\n刷新：自动 红利刷新后钩子 + 启动补跑；手动 POST /api/volume/refresh；补跑 支持\n\n失败降级：主源失败切备用源；缺失不写 0\n\n海\n海外与商品\n/macro →\n\n美债·美股·商品·黄金原油\n\n官方\n美财政部 / 美联储 / CBOE\n三方\n新浪 / akshare\n\n存储：DB macro_asset_daily / macro_rate_events / macro_refresh_runs；backend/data/macro\n\n刷新：自动 红利刷新后钩子 + 启动补跑；手动 POST /api/macro/refresh；补跑 支持\n\n失败降级：单序列失败保留旧值并标 stale，缺失不写 0\n\n队\n国家队持仓\n/national-team →\n\nETF 份额与净申购追踪\n\n打开目录\n官方\n上交所 / 深交所份额\n三方\n东财 f84 兜底\n三方\n行情\n\n存储：DB national_team_runs；backend/data/national_team；06_估值系统/国家队持仓/{份额日}\n\n刷新：自动 工作日 21:30，22:30 重试，补跑；手动 POST /api/national-team/run；补跑 支持\n\n失败降级：缺基准/价格时对应口径为 null，不写 0；失败不覆盖上一份归档\n\n息\n红利专区\n/dividend →\n\n红利评分与中证红利\n\n打开目录\n官方\n中证指数 / CICS\n三方\n新浪 / 腾讯\n本地\n本地红利工作簿\n\n存储：DB dividend_*；backend/data/dividend/raw；大土豆开源最新文件/红利专区\n\n刷新：自动 工作日 19:30，20:30 重试，补跑；手动 POST /api/dividend/refresh；补跑 支持\n\n失败降级：未映射权重不计入行业口径；缺失字段为 null\n\n设\n设置\n/settings →\n\n路径、模型与调度\n\n本地\nconfig.json + 各服务只读状态\n\n存储：backend/data/config.json\n\n刷新：自动 —；手动 —；补跑 无\n\n索引\n\n最近归档与文档；仅在数据真实可用时提供打开链接。\n\n韭菜指数 · 最近一期\n\n日期 2026-12-10 · 状态 degraded\n\n打开报告 HTML ↗\n查看长图 ↗\n查看历史 →\n国家队持仓 · 最新归档\n\n份额日 2026-12-09 · 状态 degraded · 生成于 2026-12-09 23:49\n\n打开看板 HTML ↗\n国家队页面 →\n\n归档文件：C:\\Users\\Administrator\\Desktop\\valuation-assets\\06_估值系统\\国家队持仓\\2026-12-09\\国家队ETF持仓看板_2026-12-09_d125a4f38e5541d9b8ff2fa9054bdb74.html\n\n研报库 · 最近\n300750.SZ · 宁德时代\n2026-12-09\n工坊研究\n详情 →\nAAPL · 苹果\n2026-12-08\n工坊研究\n详情 →\n600519.SH · 贵州茅台\n2026-12-08\n工坊研究\n详情 →\n000333.SZ · 美的集团\n2026-12-08\n工坊研究\n详情 →\n600066.SH · 宇通客车\n2026-12-06\n工坊研究\n详情 →\n\n共 37 篇\n\n本地文档\n\n白名单 md/txt 只读；存在项可展开查看 API 文本，缺失项置灰。\n\n巴菲特研究 SKILL（改良版）\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\\估值skills（持续更新）\\巴菲特skills-改良版\\skills\\buffett\\SKILL.md\n\n查看\n韭菜指数 SKILL\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\\韭菜指数-v4（可直接跑）\\SKILL.md\n\n查看\n韭菜评分规范 scoring-v4\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\\韭菜指数-v4（可直接跑）\\references\\scoring-v4.md\n\n查看\n红利研究框架\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\\红利专区\\00-红利研究框架.md\n\n查看\n大土豆总架构说明\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\\00-总架构.md\n\n查看\n维护约定\n\n新增模块必须更新 backend/app/services/system_map.py 的模块清单；后端覆盖测试（test_system_map_covers_modules）会强制检查，缺条目即失败。本页只读，不写入任何文件或数据库。\n\n数据版本 v1.0 · 生成于 2026-12-10 20:13"
+  },
+  "light390": {
+    "url": "http://127.0.0.1:8770/settings#settings-map",
+    "theme": "light",
+    "viewport": {
+      "w": 390,
+      "h": 3000
+    },
+    "scrollY": 7310,
+    "sectionTop": 112,
+    "sectionHeight": 5541,
+    "docScrollWidth": 390,
+    "docScrollHeight": 12988,
+    "horizontalOverflow": false,
+    "overflowEls": [],
+    "buttons": [
+      {
+        "text": "复制路径",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "复制路径",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "复制路径",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "复制路径",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "打开目录",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "查看",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "查看",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "查看",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "查看",
+        "h": 32,
+        "disabled": false
+      },
+      {
+        "text": "查看",
+        "h": 32,
+        "disabled": false
+      }
+    ],
+    "links": [
+      {
+        "href": "/",
+        "target": null,
+        "rel": null,
+        "text": "/ →"
+      },
+      {
+        "href": "/research",
+        "target": null,
+        "rel": null,
+        "text": "/research →"
+      },
+      {
+        "href": "/reports",
+        "target": null,
+        "rel": null,
+        "text": "/reports →"
+      },
+      {
+        "href": "/intel",
+        "target": null,
+        "rel": null,
+        "text": "/intel →"
+      },
+      {
+        "href": "/leek",
+        "target": null,
+        "rel": null,
+        "text": "/leek →"
+      },
+      {
+        "href": "/volume",
+        "target": null,
+        "rel": null,
+        "text": "/volume →"
+      },
+      {
+        "href": "/macro",
+        "target": null,
+        "rel": null,
+        "text": "/macro →"
+      },
+      {
+        "href": "/national-team",
+        "target": null,
+        "rel": null,
+        "text": "/national-team →"
+      },
+      {
+        "href": "/dividend",
+        "target": null,
+        "rel": null,
+        "text": "/dividend →"
+      },
+      {
+        "href": "/settings",
+        "target": null,
+        "rel": null,
+        "text": "/settings →"
+      },
+      {
+        "href": "/api/leek/days/2026-12-10/html",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "text": "打开报告 HTML ↗"
+      },
+      {
+        "href": "/api/leek/days/2026-12-10/png",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "text": "查看长图 ↗"
+      },
+      {
+        "href": "/leek",
+        "target": null,
+        "rel": null,
+        "text": "查看历史 →"
+      },
+      {
+        "href": "/api/national-team/latest/html",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "text": "打开看板 HTML ↗"
+      },
+      {
+        "href": "/national-team",
+        "target": null,
+        "rel": null,
+        "text": "国家队页面 →"
+      },
+      {
+        "href": "/reports/7881a15ef3e3",
+        "target": null,
+        "rel": null,
+        "text": "详情 →"
+      },
+      {
+        "href": "/reports/331d2ca59121",
+        "target": null,
+        "rel": null,
+        "text": "详情 →"
+      },
+      {
+        "href": "/reports/47527b7af14b",
+        "target": null,
+        "rel": null,
+        "text": "详情 →"
+      },
+      {
+        "href": "/reports/752733394999",
+        "target": null,
+        "rel": null,
+        "text": "详情 →"
+      },
+      {
+        "href": "/reports/29f4124d1867",
+        "target": null,
+        "rel": null,
+        "text": "详情 →"
+      }
+    ],
+    "navIds": [
+      "settings-ai",
+      "settings-research",
+      "settings-tasks",
+      "settings-appearance",
+      "settings-data",
+      "settings-map"
+    ],
+    "settingsCards": 7,
+    "hasFileUrl": true,
+    "texts": {
+      "map": true,
+      "roots": true,
+      "stats": true,
+      "modules": true,
+      "indexes": true,
+      "maintenance": true,
+      "notice": true,
+      "copy": true,
+      "openDir": true,
+      "leek": true,
+      "nt": true,
+      "reports": true,
+      "docs": true
+    },
+    "counts": {
+      "rootCards": 40,
+      "tables": 1,
+      "dbChips": 16
+    },
+    "innerText": "系统地图\n\n系统组成、数据根、实时统计与索引的只读视图；缺失显示“未找到 / 尚未生成 / —”，不写 0。\n\n只读声明：只读统计：缺失数据以 null 表示（页面显示 —），不写 0；本页不会移动、复制或删除任何文件，也不会读取 backend/data 内的凭据内容。\n数据根\n\n路径可直接选中复制；“打开目录”会在本机资源管理器中打开；含凭据的目录不提供打开。不生成 file:// 链接。\n\nObsidian 库根\n已找到\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\n\n用户数据总根，本页只读统计\n\n复制路径\n打开目录\n06 估值系统（研究产物）\n已找到\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\06_估值系统\n\n个股研究 / 韭菜指数 / 国家队持仓\n\n复制路径\n打开目录\n大土豆开源最新文件（研究资产）\n已找到\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\n\nskills、评分规范、红利资料\n\n复制路径\n打开目录\n后端内部数据\n已找到\n含凭据\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\ValuationOS\\backend\\data\n\n含 secrets.json 等凭据，不提供打开或下载\n\n复制路径\n不提供打开（含凭据，避免误暴露）\n实时统计\n\n06 三个子目录递归统计；计数与大小不含 *_backup-* 目录与 *.bak-* 文件，备份数量单列。目录缺失显示“未找到”与 —。\n\n子目录\t文件数\t大小\t备份数\t状态\n个股研究\t30\t5.2 MB\t0\t已找到\n韭菜指数\t108\t13.3 MB\t9\t已找到\n国家队持仓\t12\t492 KB\t1\t已找到\nDB 表计数\njobs\n6\nreports\n37\nleek_days\n9\nleek_runs\n9\nnational_team_runs\n4\nnews_sources\n5\nnews_digests\n622\nnews_items\n9,754\nnews_sync_runs\n2\ndividend_refresh_runs\n7\nmarket_volume_daily\n1,439\nvolume_refresh_runs\n16\nmarket_margin_daily\n1,438\nmacro_asset_daily\n47,800\nmacro_rate_events\n47\nmacro_refresh_runs\n12\n\nDB 文件：C:\\Users\\Administrator\\Desktop\\valuation-assets\\ValuationOS\\backend\\data\\valuationos.db\n\n模块清单（10）\n\n入口使用应用内链接；有 open_key 的模块可在本机打开产物目录。来源徽标：官方 / 三方 / 本地。\n\n堂\n门户\n/ →\n\n研究工作台总览\n\n本地\n各模块只读 API 聚合\n\n存储：—\n\n刷新：自动 跟随各模块；手动 —；补跑 无\n\n研\n个股估值\n/research →\n\n巴菲特框架公司研究\n\n打开目录\n本地\n本地巴菲特 skills（大土豆资产包）\n本地\n本地 Claude CLI\n本地\n本地公司缓存\n\n存储：06_估值系统/个股研究/{市场}/{代码}-{日期}；DB jobs；backend/data/jobs\n\n刷新：自动 —；手动 POST /api/research/jobs；补跑 无\n\n失败降级：技能/模型缺失时任务失败并保留日志，不伪造交付物\n\n档\n研报库\n/reports →\n\n历史研究与交付物\n\n打开目录\n本地\n大土豆历史输出（本地）\n本地\n工坊个股研究（本地）\n\n存储：DB reports；06_估值系统/个股研究；大土豆开源最新文件/估值skills（持续更新）/巴菲特skills-改良版/输出\n\n刷新：自动 研究完成后自动扫描；手动 POST /api/reports/scan；补跑 无\n\n失败降级：无 Markdown 的目录不入索引（skipped），不生成占位报告\n\n讯\n情报台\n/intel →\n\n投研线索收件箱（公开资讯同步）\n\n三方\nGitHub obsidian-vault\n三方\nAI-HOT API\n\n存储：DB news_digests / news_items / news_sync_runs；backend/data/news\n\n刷新：自动 每日 22:30，23:30 重试；手动 POST /api/news/sync；补跑 支持\n\n失败降级：上游不可达时保留旧快照并标记 degraded/stale\n\n韭\n韭菜指数\n/leek →\n\n每日市场情绪温度计\n\n打开目录\n三方\n东财/腾讯/新浪/同花顺/财联社（akshare）\n\n存储：DB leek_days / leek_runs；backend/data/cache/leek；06_估值系统/韭菜指数/{date}-全天\n\n刷新：自动 交易日 15:10，+10 分钟重试，启动补跑；手动 POST /api/leek/run；补跑 支持\n\n失败降级：关键数据缺失时显式降级并在报告标注，不补 0\n\n量\n两市量能\n/volume →\n\n两市成交额与融资余额\n\n三方\n腾讯日线（主）\n三方\n东财（备用）\n官方\n交易所官方融资余额\n\n存储：DB market_volume_daily / volume_refresh_runs；DB market_margin_daily（融资余额）\n\n刷新：自动 红利刷新后钩子 + 启动补跑；手动 POST /api/volume/refresh；补跑 支持\n\n失败降级：主源失败切备用源；缺失不写 0\n\n海\n海外与商品\n/macro →\n\n美债·美股·商品·黄金原油\n\n官方\n美财政部 / 美联储 / CBOE\n三方\n新浪 / akshare\n\n存储：DB macro_asset_daily / macro_rate_events / macro_refresh_runs；backend/data/macro\n\n刷新：自动 红利刷新后钩子 + 启动补跑；手动 POST /api/macro/refresh；补跑 支持\n\n失败降级：单序列失败保留旧值并标 stale，缺失不写 0\n\n队\n国家队持仓\n/national-team →\n\nETF 份额与净申购追踪\n\n打开目录\n官方\n上交所 / 深交所份额\n三方\n东财 f84 兜底\n三方\n行情\n\n存储：DB national_team_runs；backend/data/national_team；06_估值系统/国家队持仓/{份额日}\n\n刷新：自动 工作日 21:30，22:30 重试，补跑；手动 POST /api/national-team/run；补跑 支持\n\n失败降级：缺基准/价格时对应口径为 null，不写 0；失败不覆盖上一份归档\n\n息\n红利专区\n/dividend →\n\n红利评分与中证红利\n\n打开目录\n官方\n中证指数 / CICS\n三方\n新浪 / 腾讯\n本地\n本地红利工作簿\n\n存储：DB dividend_*；backend/data/dividend/raw；大土豆开源最新文件/红利专区\n\n刷新：自动 工作日 19:30，20:30 重试，补跑；手动 POST /api/dividend/refresh；补跑 支持\n\n失败降级：未映射权重不计入行业口径；缺失字段为 null\n\n设\n设置\n/settings →\n\n路径、模型与调度\n\n本地\nconfig.json + 各服务只读状态\n\n存储：backend/data/config.json\n\n刷新：自动 —；手动 —；补跑 无\n\n索引\n\n最近归档与文档；仅在数据真实可用时提供打开链接。\n\n韭菜指数 · 最近一期\n\n日期 2026-12-10 · 状态 degraded\n\n打开报告 HTML ↗\n查看长图 ↗\n查看历史 →\n国家队持仓 · 最新归档\n\n份额日 2026-12-09 · 状态 degraded · 生成于 2026-12-09 23:49\n\n打开看板 HTML ↗\n国家队页面 →\n\n归档文件：C:\\Users\\Administrator\\Desktop\\valuation-assets\\06_估值系统\\国家队持仓\\2026-12-09\\国家队ETF持仓看板_2026-12-09_d125a4f38e5541d9b8ff2fa9054bdb74.html\n\n研报库 · 最近\n300750.SZ · 宁德时代\n2026-12-09\n工坊研究\n详情 →\nAAPL · 苹果\n2026-12-08\n工坊研究\n详情 →\n600519.SH · 贵州茅台\n2026-12-08\n工坊研究\n详情 →\n000333.SZ · 美的集团\n2026-12-08\n工坊研究\n详情 →\n600066.SH · 宇通客车\n2026-12-06\n工坊研究\n详情 →\n\n共 37 篇\n\n本地文档\n\n白名单 md/txt 只读；存在项可展开查看 API 文本，缺失项置灰。\n\n巴菲特研究 SKILL（改良版）\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\\估值skills（持续更新）\\巴菲特skills-改良版\\skills\\buffett\\SKILL.md\n\n查看\n韭菜指数 SKILL\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\\韭菜指数-v4（可直接跑）\\SKILL.md\n\n查看\n韭菜评分规范 scoring-v4\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\\韭菜指数-v4（可直接跑）\\references\\scoring-v4.md\n\n查看\n红利研究框架\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\\红利专区\\00-红利研究框架.md\n\n查看\n大土豆总架构说明\n\nC:\\Users\\Administrator\\Desktop\\valuation-assets\\大土豆开源最新文件\\00-总架构.md\n\n查看\n维护约定\n\n新增模块必须更新 backend/app/services/system_map.py 的模块清单；后端覆盖测试（test_system_map_covers_modules）会强制检查，缺条目即失败。本页只读，不写入任何文件或数据库。\n\n数据版本 v1.0 · 生成于 2026-12-10 20:13"
+  },
+  "home": {
+    "hasHeader": true,
+    "navTexts": [
+      "堂",
+      "研",
+      "档",
+      "讯",
+      "韭",
+      "量",
+      "海",
+      "队",
+      "息",
+      "设"
+    ],
+    "bodyLen": 1988
+  }
+}

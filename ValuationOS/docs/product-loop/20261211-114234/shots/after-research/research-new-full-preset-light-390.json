@@ -1,0 +1,42 @@
+{
+  "eval": {
+    "chips": [
+      {
+        "id": "文字报告",
+        "pressed": "true"
+      },
+      {
+        "id": "Excel 模型",
+        "pressed": "true"
+      },
+      {
+        "id": "图表仪表盘",
+        "pressed": "true"
+      },
+      {
+        "id": "PDF",
+        "pressed": "true"
+      }
+    ],
+    "overflow": {
+      "sw": 390,
+      "cw": 390,
+      "noHScroll": true
+    }
+  },
+  "dataset": {
+    "theme": "light",
+    "themeMode": "system",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "../shots/after-research/research-new-full-preset-light-390.png"
+}

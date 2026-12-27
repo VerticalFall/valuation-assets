@@ -19,10 +19,20 @@ def _safe_name(name: str) -> bool:
     return bool(name) and "/" not in name and "\\" not in name and ".." not in name
 
 
+def _loc_fields(path: Path, vault_root: str) -> dict:
+    """返回文件相对资产根（posix）与绝对路径，供前端展示/打开（不写死旧目录名）。"""
+    try:
+        rel = path.resolve().relative_to(Path(vault_root).resolve()).as_posix()
+    except (ValueError, OSError):
+        rel = None
+    return {"rel_path": rel, "abs_path": str(path)}
+
+
 def framework_list() -> list[dict]:
     s = get_settings()
     return [
-        {"title": title, "name": name, "exists": (s.dividend_dir / name).exists()}
+        {"title": title, "name": name, "exists": (s.dividend_dir / name).exists(),
+         **_loc_fields(s.dividend_dir / name, s.vault_root)}
         for title, name in FRAMEWORK_DOCS
     ]
 
@@ -48,10 +58,12 @@ def workbook_list() -> list[dict]:
                 sheets = [sh["name"] for sh in workbook.list_sheets(p)]
             except Exception:
                 sheets = []
-        items.append({"title": title, "name": name, "exists": p.exists(), "sheets": sheets})
+        items.append({"title": title, "name": name, "exists": p.exists(), "sheets": sheets,
+                      **_loc_fields(p, s.vault_root)})
     for title, name in EXTRA_FILES:
         p = s.dividend_dir / name
-        items.append({"title": title, "name": name, "exists": p.exists(), "sheets": []})
+        items.append({"title": title, "name": name, "exists": p.exists(), "sheets": [],
+                      **_loc_fields(p, s.vault_root)})
     return items
 
 

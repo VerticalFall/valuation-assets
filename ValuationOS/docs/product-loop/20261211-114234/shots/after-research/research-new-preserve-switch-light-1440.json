@@ -1,0 +1,121 @@
+{
+  "eval": {
+    "afterFullToQuick": {
+      "presets": [
+        {
+          "id": "text",
+          "pressed": "false"
+        },
+        {
+          "id": "core",
+          "pressed": "false"
+        },
+        {
+          "id": "full",
+          "pressed": "false"
+        }
+      ],
+      "chips": [
+        {
+          "id": "文字报告",
+          "pressed": "true"
+        },
+        {
+          "id": "Excel 模型",
+          "pressed": "true"
+        },
+        {
+          "id": "图表仪表盘",
+          "pressed": "true"
+        },
+        {
+          "id": "PDF",
+          "pressed": "true"
+        }
+      ],
+      "mode": [
+        {
+          "id": "quick",
+          "pressed": "true"
+        },
+        {
+          "id": "full",
+          "pressed": "false"
+        }
+      ],
+      "aside": [
+        "研究正文（Markdown，含数据来源与口径）",
+        "估值模型 Excel（三情景、敏感性）",
+        "估值仪表盘（PNG / SVG / HTML）",
+        "PDF 归档版"
+      ]
+    },
+    "afterTextToQuick": {
+      "presets": [
+        {
+          "id": "text",
+          "pressed": "false"
+        },
+        {
+          "id": "core",
+          "pressed": "false"
+        },
+        {
+          "id": "full",
+          "pressed": "false"
+        }
+      ],
+      "chips": [
+        {
+          "id": "文字报告",
+          "pressed": "true"
+        },
+        {
+          "id": "Excel 模型",
+          "pressed": "false"
+        },
+        {
+          "id": "图表仪表盘",
+          "pressed": "false"
+        },
+        {
+          "id": "PDF",
+          "pressed": "false"
+        }
+      ],
+      "mode": [
+        {
+          "id": "quick",
+          "pressed": "true"
+        },
+        {
+          "id": "full",
+          "pressed": "false"
+        }
+      ],
+      "aside": [
+        "研究正文（Markdown，含数据来源与口径）"
+      ]
+    },
+    "hint": true,
+    "overflow": {
+      "sw": 1440,
+      "cw": 1440
+    }
+  },
+  "dataset": {
+    "theme": "light",
+    "themeMode": "system",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "../shots/after-research/research-new-preserve-switch-light-1440.png"
+}

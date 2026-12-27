@@ -1,0 +1,3712 @@
+{
+  "base": "http://127.0.0.1:8770",
+  "startedAt": "2026-12-10T16:59:49.611Z",
+  "steps": [
+    {
+      "name": "home-1440-light",
+      "url": "http://127.0.0.1:8770/",
+      "docWidth": 1440,
+      "innerWidth": 1440,
+      "ticks": [],
+      "svgTicks": [
+        {
+          "text": "0",
+          "size": 10.5
+        },
+        {
+          "text": "25",
+          "size": 10.5
+        },
+        {
+          "text": "45",
+          "size": 10.5
+        },
+        {
+          "text": "65",
+          "size": 10.5
+        },
+        {
+          "text": "85",
+          "size": 10.5
+        },
+        {
+          "text": "100",
+          "size": 10.5
+        }
+      ],
+      "widths": {
+        "10": 2,
+        "1.75": 2
+      },
+      "dots": [
+        {
+          "title": "37.8",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "6,985 亿",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        }
+      ],
+      "anim": [
+        {
+          "cls": "gauge-arc",
+          "name": "gauge-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gauge-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 chart-draw ",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 chart-draw ",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        }
+      ],
+      "legends": [],
+      "messages": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "httpErrors": [],
+        "exceptions": []
+      }
+    },
+    {
+      "name": "leek-1440-light",
+      "url": "http://127.0.0.1:8770/leek",
+      "docWidth": 1440,
+      "innerWidth": 1440,
+      "ticks": [
+        {
+          "text": "×30%",
+          "size": 10.5,
+          "left": 685.546875,
+          "right": 712.65625
+        },
+        {
+          "text": "×20%",
+          "size": 10.5,
+          "left": 685.546875,
+          "right": 712.65625
+        },
+        {
+          "text": "×15%",
+          "size": 10.5,
+          "left": 685.546875,
+          "right": 712.65625
+        },
+        {
+          "text": "×25%",
+          "size": 10.5,
+          "left": 685.546875,
+          "right": 712.65625
+        },
+        {
+          "text": "×10%",
+          "size": 10.5,
+          "left": 685.546875,
+          "right": 712.65625
+        },
+        {
+          "text": "0",
+          "size": 10.5,
+          "left": 321.328125,
+          "right": 327
+        },
+        {
+          "text": "25",
+          "size": 10.5,
+          "left": 315.671875,
+          "right": 327
+        },
+        {
+          "text": "50",
+          "size": 10.5,
+          "left": 315.671875,
+          "right": 327
+        },
+        {
+          "text": "75",
+          "size": 10.5,
+          "left": 315.671875,
+          "right": 327
+        },
+        {
+          "text": "100",
+          "size": 10.5,
+          "left": 310.015625,
+          "right": 327
+        },
+        {
+          "text": "01-3006-2910-0812-10",
+          "size": 10.5,
+          "left": 333,
+          "right": 1373
+        }
+      ],
+      "svgTicks": [
+        {
+          "text": "0",
+          "size": 10.5
+        },
+        {
+          "text": "25",
+          "size": 10.5
+        },
+        {
+          "text": "45",
+          "size": 10.5
+        },
+        {
+          "text": "65",
+          "size": 10.5
+        },
+        {
+          "text": "85",
+          "size": 10.5
+        },
+        {
+          "text": "100",
+          "size": 10.5
+        }
+      ],
+      "widths": {
+        "10": 2
+      },
+      "dots": [
+        {
+          "title": "2026-01-30 · 市场热度 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-05-14 · 市场热度 78° 温暖 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-22 · 市场热度 78° 温暖 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-29 · 市场热度 65° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-30 · 市场热度 65° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-08 · 市场热度 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-29 · 市场热度 42° 偏冷",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-09 · 市场热度 42° 偏冷",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-10 · 市场热度 73° 温暖 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-01-30 · 赚钱效应 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-05-14 · 赚钱效应 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-22 · 赚钱效应 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-29 · 赚钱效应 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-30 · 赚钱效应 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-08 · 赚钱效应 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-29 · 赚钱效应 30° 偏冷",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-09 · 赚钱效应 30° 偏冷",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-10 · 赚钱效应 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-01-30 · 讨论热度 43° 偏冷 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-05-14 · 讨论热度 62° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-22 · 讨论热度 71° 温暖 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-29 · 讨论热度 56° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-30 · 讨论热度 49° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-08 · 讨论热度 75° 温暖 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-29 · 讨论热度 52° 中性",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-09 · 讨论热度 47° 中性",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-10 · 讨论热度 75° 温暖 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-01-30 · 恐贪情绪 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-05-14 · 恐贪情绪 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-22 · 恐贪情绪 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-29 · 恐贪情绪 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-30 · 恐贪情绪 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-08 · 恐贪情绪 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-29 · 恐贪情绪 66° 中性",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-09 · 恐贪情绪 82° 温暖",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-10 · 恐贪情绪 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-01-30 · 风险偏好 25° 冰冷 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-05-14 · 风险偏好 10° 冰冷 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-22 · 风险偏好 100° 过热 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-29 · 风险偏好 76° 温暖 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-30 · 风险偏好 100° 过热 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-08 · 风险偏好 10° 冰冷 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-29 · 风险偏好 14° 冰冷",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-09 · 风险偏好 53° 中性",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-10 · 风险偏好 56° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        }
+      ],
+      "anim": [
+        {
+          "cls": "gauge-arc",
+          "name": "gauge-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gauge-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "min-w-0 space-y-1.5 chart-draw chart-shell",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "flex min-w-0 flex-col items-center text-center chart-draw chart-shell rounded-[var(--radius-control)] border border-panel-line/60 bg-panel-soft px-1.5 py-2 max-[700px]:px-2.5 max-[700px]:py-2",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill h-full rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": []
+        },
+        {
+          "cls": "flex min-w-0 flex-col items-center text-center chart-draw chart-shell rounded-[var(--radius-control)] border border-panel-line/60 bg-panel-soft px-1.5 py-2 max-[700px]:px-2.5 max-[700px]:py-2",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill h-full rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": []
+        },
+        {
+          "cls": "flex min-w-0 flex-col items-center text-center chart-draw chart-shell rounded-[var(--radius-control)] border border-panel-line/60 bg-panel-soft px-1.5 py-2 max-[700px]:px-2.5 max-[700px]:py-2",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill h-full rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": []
+        },
+        {
+          "cls": "flex min-w-0 flex-col items-center text-center chart-draw chart-shell rounded-[var(--radius-control)] border border-panel-line/60 bg-panel-soft px-1.5 py-2 max-[700px]:px-2.5 max-[700px]:py-2",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill h-full rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": []
+        },
+        {
+          "cls": "flex min-w-0 flex-col items-center text-center chart-draw chart-shell rounded-[var(--radius-control)] border border-panel-line/60 bg-panel-soft px-1.5 py-2 max-[700px]:px-2.5 max-[700px]:py-2",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill h-full rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": []
+        },
+        {
+          "cls": "relative min-w-0 flex-1 chart-draw",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        }
+      ],
+      "legends": [
+        {
+          "cls": "mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 chart-legend-label",
+          "size": 11
+        },
+        {
+          "cls": "chart-note-label",
+          "size": 10.5
+        }
+      ],
+      "messages": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "httpErrors": [],
+        "exceptions": []
+      }
+    },
+    {
+      "name": "volume-1440-light",
+      "url": "http://127.0.0.1:8770/volume",
+      "docWidth": 1440,
+      "innerWidth": 1440,
+      "ticks": [
+        {
+          "text": "0",
+          "size": 10.5,
+          "left": 341.328125,
+          "right": 347
+        },
+        {
+          "text": "21,086",
+          "size": 10.5,
+          "left": 316.421875,
+          "right": 347
+        },
+        {
+          "text": "42,173",
+          "size": 10.5,
+          "left": 316.421875,
+          "right": 347
+        },
+        {
+          "text": "亿",
+          "size": 10.5,
+          "left": 299,
+          "right": 309.5
+        },
+        {
+          "text": "4,243",
+          "size": 10.5,
+          "left": 322.078125,
+          "right": 347
+        },
+        {
+          "text": "3,860",
+          "size": 10.5,
+          "left": 322.078125,
+          "right": 347
+        },
+        {
+          "text": "3,476",
+          "size": 10.5,
+          "left": 322.078125,
+          "right": 347
+        },
+        {
+          "text": "点",
+          "size": 10.5,
+          "left": 299,
+          "right": 309.5
+        },
+        {
+          "text": "2025-12-012026-04-082026",
+          "size": 10.5,
+          "left": 353,
+          "right": 1373
+        },
+        {
+          "text": "31,612",
+          "size": 10.5,
+          "left": 316.421875,
+          "right": 347
+        },
+        {
+          "text": "19,992",
+          "size": 10.5,
+          "left": 316.421875,
+          "right": 347
+        },
+        {
+          "text": "8,372",
+          "size": 10.5,
+          "left": 322.078125,
+          "right": 347
+        },
+        {
+          "text": "亿",
+          "size": 10.5,
+          "left": 299,
+          "right": 309.5
+        },
+        {
+          "text": "2025-12-092026-04-142026",
+          "size": 10.5,
+          "left": 353,
+          "right": 1373
+        }
+      ],
+      "svgTicks": [],
+      "widths": {
+        "1.5": 2,
+        "1.25": 3,
+        "1.75": 2
+      },
+      "dots": [
+        {
+          "title": "2026-12-09 · 1.42 万亿 · 缩量（非低位）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-11-10 · 1.50 万亿 · 缩量（非低位）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-09-24 · 1.65 万亿 · 缩量（非低位）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-09-10 · 1.65 万亿 · 缩量（非低位）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-07-10 · 3.39 万亿 · 放量（非高位）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-22 · 3.74 万亿 · 高位放量（顶部参考）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-05-11 · 3.54 万亿 · 高位放量（顶部参考）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-03-03 · 3.13 万亿 · 高位放量（顶部参考）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-01-14 · 3.94 万亿 · 高位放量（顶部参考）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": null,
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        }
+      ],
+      "anim": [
+        {
+          "cls": "relative min-w-0 flex-1 h-[220px] min-[900px]:h-[300px] chart-draw",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 flex-1 h-[96px] min-[900px]:h-[130px] chart-draw",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 flex-1 h-[200px] min-[900px]:h-[280px] chart-draw",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        }
+      ],
+      "legends": [
+        {
+          "cls": "mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 chart-legend-label",
+          "size": 11
+        },
+        {
+          "cls": "mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 chart-legend-label",
+          "size": 11
+        }
+      ],
+      "messages": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "httpErrors": [],
+        "exceptions": []
+      },
+      "extra": {
+        "tooltip": {
+          "found": true,
+          "tipFont": 11,
+          "minFont": 10.5,
+          "text": "2026-07-15中性两市成交额25,711.5 亿分位(近似)49.0%z(250)-0.06MA20 / 60 / 25031,863 / 30,231 / 23,935上证收盘3,955.58分位/z 按图内采样点向前近似；精确值见上方读数。"
+        }
+      }
+    },
+    {
+      "name": "macro-1440-light",
+      "url": "http://127.0.0.1:8770/macro",
+      "docWidth": 1440,
+      "innerWidth": 1440,
+      "ticks": [
+        {
+          "text": "5.85",
+          "size": 10.5,
+          "left": 319.734375,
+          "right": 339
+        },
+        {
+          "text": "4.54",
+          "size": 10.5,
+          "left": 319.734375,
+          "right": 339
+        },
+        {
+          "text": "3.22",
+          "size": 10.5,
+          "left": 319.734375,
+          "right": 339
+        },
+        {
+          "text": "%",
+          "size": 10.5,
+          "left": 299,
+          "right": 307.59375
+        },
+        {
+          "text": "2025-12-092026-04-092026",
+          "size": 10.5,
+          "left": 345,
+          "right": 1373
+        },
+        {
+          "text": "119",
+          "size": 10.5,
+          "left": 322.015625,
+          "right": 339
+        },
+        {
+          "text": "103",
+          "size": 10.5,
+          "left": 322.015625,
+          "right": 339
+        },
+        {
+          "text": "86",
+          "size": 10.5,
+          "left": 327.671875,
+          "right": 339
+        },
+        {
+          "text": "基准",
+          "size": 10.5,
+          "left": 299,
+          "right": 320
+        },
+        {
+          "text": "100 基准",
+          "size": 10.5,
+          "left": 349,
+          "right": 389.859375
+        },
+        {
+          "text": "2025-12-092026-04-132026",
+          "size": 10.5,
+          "left": 345,
+          "right": 1373
+        }
+      ],
+      "svgTicks": [],
+      "widths": {
+        "1": 3,
+        "1.25": 3,
+        "1.75": 8
+      },
+      "dots": [
+        {
+          "title": "3,832.58 美元/盎司",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "90.00 美元/桶",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "568.95 美分/磅",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "104.57 点",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "20.73 点",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        }
+      ],
+      "anim": [
+        {
+          "cls": "relative min-w-0 flex-1 h-[200px] min-[900px]:h-[300px] chart-draw",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 flex-1 h-[160px] min-[900px]:h-[240px] chart-draw",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 chart-draw ",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 chart-draw ",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 chart-draw ",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 chart-draw ",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 chart-draw ",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        }
+      ],
+      "legends": [
+        {
+          "cls": "chart-note-label pointer-events-none absolute top-px z-[4] hidden whitespace-nowrap min-[700px]:inline",
+          "size": 10.5
+        },
+        {
+          "cls": "chart-note-label pointer-events-none absolute top-px z-[4] hidden whitespace-nowrap min-[700px]:inline",
+          "size": 10.5
+        },
+        {
+          "cls": "chart-note-label pointer-events-none absolute top-px z-[4] hidden whitespace-nowrap min-[700px]:inline",
+          "size": 10.5
+        },
+        {
+          "cls": "mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 chart-legend-label",
+          "size": 11
+        },
+        {
+          "cls": "mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 chart-legend-label",
+          "size": 11
+        }
+      ],
+      "messages": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "httpErrors": [],
+        "exceptions": []
+      },
+      "extra": {
+        "tooltip": {
+          "found": true,
+          "tipFont": 11,
+          "minFont": 11,
+          "text": "2026-07-161Y3.99%5Y4.28%10Y4.57%30Y5.09%目标区间3.50–3.75%"
+        }
+      }
+    },
+    {
+      "name": "dividend-1440-light",
+      "url": "http://127.0.0.1:8770/dividend",
+      "docWidth": 1440,
+      "innerWidth": 1440,
+      "ticks": [
+        {
+          "text": "5,977",
+          "size": 10.5,
+          "left": 322.078125,
+          "right": 347
+        },
+        {
+          "text": "5,269",
+          "size": 10.5,
+          "left": 322.078125,
+          "right": 347
+        },
+        {
+          "text": "4,562",
+          "size": 10.5,
+          "left": 322.078125,
+          "right": 347
+        },
+        {
+          "text": "2021-12-13基线 5,6422026-1",
+          "size": 10.5,
+          "left": 353,
+          "right": 901.328125
+        },
+        {
+          "text": "5 年",
+          "size": 10.5,
+          "left": 959.328125,
+          "right": 995.328125
+        },
+        {
+          "text": "0%50%100%",
+          "size": 10.5,
+          "left": 1003.328125,
+          "right": 1373
+        },
+        {
+          "text": "10 年",
+          "size": 10.5,
+          "left": 959.328125,
+          "right": 995.328125
+        },
+        {
+          "text": "5 年",
+          "size": 10.5,
+          "left": 672.328125,
+          "right": 708.328125
+        },
+        {
+          "text": "0%50%100%",
+          "size": 10.5,
+          "left": 716.328125,
+          "right": 999.65625
+        },
+        {
+          "text": "10 年",
+          "size": 10.5,
+          "left": 672.328125,
+          "right": 708.328125
+        }
+      ],
+      "svgTicks": [],
+      "widths": {
+        "1.75": 1
+      },
+      "dots": [
+        {
+          "title": "2021-12-13 · 收盘 5,117.09",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2022-06-06 · 收盘 5,073.12",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2022-12-01 · 收盘 5,093.58",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2023-06-06 · 收盘 5,209.35",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2023-12-05 · 收盘 4,959.32",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2024-06-12 · 收盘 5,597.65",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2024-12-10 · 收盘 5,559.89",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2025-06-16 · 收盘 5,428.60",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2025-12-12 · 收盘 5,426.72",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-18 · 收盘 5,316.65",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": null,
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        }
+      ],
+      "anim": [
+        {
+          "cls": "gain-fill h-full rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill h-full rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill h-full rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 flex-1 chart-draw",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "min-w-0 chart-draw ",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "min-w-0 chart-draw ",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "min-w-0 chart-draw ",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "min-w-0 chart-draw ",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "min-w-0 space-y-1.5 chart-draw chart-shell",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full bg-[color:var(--color-accent)] opacity-70",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full bg-[color:var(--color-accent)] opacity-70",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full bg-[color:var(--color-accent)] opacity-70",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full bg-[color:var(--color-accent)] opacity-70",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full bg-[color:var(--color-accent)] opacity-70",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "min-w-0 space-y-1.5 chart-draw ",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 1,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "running",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full bg-[color:var(--color-accent)] opacity-70",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 1,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "running",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full bg-[color:var(--color-accent)] opacity-70",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 1,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "running",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full bg-[color:var(--color-accent)] opacity-70",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 1,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "running",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full bg-[color:var(--color-accent)] opacity-70",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 1,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "running",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full bg-[color:var(--color-accent)] opacity-70",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 1,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "running",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full bg-[color:var(--color-accent)] opacity-70",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 1,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "running",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full bg-[color:var(--color-accent)] opacity-70",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 1,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "running",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full bg-[color:var(--color-accent)] opacity-70",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 1,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "running",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full bg-[color:var(--color-accent)] opacity-70",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 1,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "running",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full bg-[color:var(--color-accent)] opacity-70",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 1,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "running",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        }
+      ],
+      "legends": [],
+      "messages": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "httpErrors": [],
+        "exceptions": []
+      }
+    },
+    {
+      "name": "national-team-1440-light",
+      "url": "http://127.0.0.1:8770/national-team",
+      "docWidth": 1440,
+      "innerWidth": 1440,
+      "ticks": [
+        {
+          "text": "6,985",
+          "size": 10.5,
+          "left": 318.078125,
+          "right": 343
+        },
+        {
+          "text": "3,450",
+          "size": 10.5,
+          "left": 318.078125,
+          "right": 343
+        },
+        {
+          "text": "0",
+          "size": 10.5,
+          "left": 337.328125,
+          "right": 343
+        },
+        {
+          "text": "2026-07-01共 111 个交易日 · 份",
+          "size": 10.5,
+          "left": 349,
+          "right": 995.65625
+        },
+        {
+          "text": "+651",
+          "size": 10.5,
+          "left": 1073.484375,
+          "right": 1097.65625
+        },
+        {
+          "text": "0",
+          "size": 10.5,
+          "left": 1091.984375,
+          "right": 1097.65625
+        },
+        {
+          "text": "-651",
+          "size": 10.5,
+          "left": 1076.46875,
+          "right": 1097.65625
+        },
+        {
+          "text": "2026-09-10近 60 日 · 红=净流入",
+          "size": 10.5,
+          "left": 1103.65625,
+          "right": 1373
+        }
+      ],
+      "svgTicks": [],
+      "widths": {
+        "1.75": 1
+      },
+      "dots": [
+        {
+          "title": "2026-07-01 · 累计 0.0 亿",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-07-14 · 累计 +249.6 亿",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-07-27 · 累计 +951.6 亿",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-08-07 · 累计 +970.8 亿",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-08-20 · 累计 +837.3 亿",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-09-02 · 累计 +771.3 亿",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-09-15 · 累计 +926.2 亿",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-09-29 · 累计 +1,043.6 亿",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-19 · 累计 +1,907.1 亿",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-30 · 累计 +3,225.0 亿",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-11-12 · 累计 +4,444.2 亿",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-11-25 · 累计 +6,349.6 亿",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-08 · 累计 +6,962.9 亿",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": null,
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        }
+      ],
+      "anim": [
+        {
+          "cls": "relative min-w-0 flex-1 chart-draw",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 flex-1 chart-draw",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        }
+      ],
+      "legends": [],
+      "messages": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "httpErrors": [],
+        "exceptions": []
+      }
+    },
+    {
+      "name": "volume-390-light",
+      "url": "http://127.0.0.1:8770/volume",
+      "docWidth": 390,
+      "innerWidth": 390,
+      "ticks": [
+        {
+          "text": "0",
+          "size": 10.5,
+          "left": 75.328125,
+          "right": 81
+        },
+        {
+          "text": "21,086",
+          "size": 10.5,
+          "left": 50.421875,
+          "right": 81
+        },
+        {
+          "text": "42,173",
+          "size": 10.5,
+          "left": 50.421875,
+          "right": 81
+        },
+        {
+          "text": "亿",
+          "size": 10.5,
+          "left": 33,
+          "right": 43.5
+        },
+        {
+          "text": "4,243",
+          "size": 10.5,
+          "left": 56.078125,
+          "right": 81
+        },
+        {
+          "text": "3,860",
+          "size": 10.5,
+          "left": 56.078125,
+          "right": 81
+        },
+        {
+          "text": "3,476",
+          "size": 10.5,
+          "left": 56.078125,
+          "right": 81
+        },
+        {
+          "text": "点",
+          "size": 10.5,
+          "left": 33,
+          "right": 43.5
+        },
+        {
+          "text": "2025-12-012026-04-082026",
+          "size": 10.5,
+          "left": 87,
+          "right": 357
+        },
+        {
+          "text": "31,612",
+          "size": 10.5,
+          "left": 50.421875,
+          "right": 81
+        },
+        {
+          "text": "19,992",
+          "size": 10.5,
+          "left": 50.421875,
+          "right": 81
+        },
+        {
+          "text": "8,372",
+          "size": 10.5,
+          "left": 56.078125,
+          "right": 81
+        },
+        {
+          "text": "亿",
+          "size": 10.5,
+          "left": 33,
+          "right": 43.5
+        },
+        {
+          "text": "2025-12-092026-04-142026",
+          "size": 10.5,
+          "left": 87,
+          "right": 357
+        }
+      ],
+      "svgTicks": [],
+      "widths": {
+        "1.5": 2,
+        "1.25": 3,
+        "1.75": 2
+      },
+      "dots": [
+        {
+          "title": "2026-12-09 · 1.42 万亿 · 缩量（非低位）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-11-10 · 1.50 万亿 · 缩量（非低位）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-09-24 · 1.65 万亿 · 缩量（非低位）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-09-10 · 1.65 万亿 · 缩量（非低位）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-07-10 · 3.39 万亿 · 放量（非高位）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-22 · 3.74 万亿 · 高位放量（顶部参考）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-05-11 · 3.54 万亿 · 高位放量（顶部参考）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-03-03 · 3.13 万亿 · 高位放量（顶部参考）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-01-14 · 3.94 万亿 · 高位放量（顶部参考）",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": null,
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        }
+      ],
+      "anim": [
+        {
+          "cls": "relative min-w-0 flex-1 h-[220px] min-[900px]:h-[300px] chart-draw",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 flex-1 h-[96px] min-[900px]:h-[130px] chart-draw",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 flex-1 h-[200px] min-[900px]:h-[280px] chart-draw",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        }
+      ],
+      "legends": [
+        {
+          "cls": "mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 chart-legend-label",
+          "size": 11
+        },
+        {
+          "cls": "mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 chart-legend-label",
+          "size": 11
+        }
+      ],
+      "messages": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "httpErrors": [],
+        "exceptions": []
+      }
+    },
+    {
+      "name": "leek-390-light",
+      "url": "http://127.0.0.1:8770/leek",
+      "docWidth": 390,
+      "innerWidth": 390,
+      "ticks": [
+        {
+          "text": "×30%",
+          "size": 10.5,
+          "left": 329.890625,
+          "right": 357
+        },
+        {
+          "text": "×20%",
+          "size": 10.5,
+          "left": 329.890625,
+          "right": 357
+        },
+        {
+          "text": "×15%",
+          "size": 10.5,
+          "left": 329.890625,
+          "right": 357
+        },
+        {
+          "text": "×25%",
+          "size": 10.5,
+          "left": 329.890625,
+          "right": 357
+        },
+        {
+          "text": "×10%",
+          "size": 10.5,
+          "left": 329.890625,
+          "right": 357
+        },
+        {
+          "text": "0",
+          "size": 10.5,
+          "left": 55.328125,
+          "right": 61
+        },
+        {
+          "text": "25",
+          "size": 10.5,
+          "left": 49.671875,
+          "right": 61
+        },
+        {
+          "text": "50",
+          "size": 10.5,
+          "left": 49.671875,
+          "right": 61
+        },
+        {
+          "text": "75",
+          "size": 10.5,
+          "left": 49.671875,
+          "right": 61
+        },
+        {
+          "text": "100",
+          "size": 10.5,
+          "left": 44.015625,
+          "right": 61
+        },
+        {
+          "text": "01-3006-2910-0812-10",
+          "size": 10.5,
+          "left": 67,
+          "right": 357
+        }
+      ],
+      "svgTicks": [
+        {
+          "text": "0",
+          "size": 10.5
+        },
+        {
+          "text": "25",
+          "size": 10.5
+        },
+        {
+          "text": "45",
+          "size": 10.5
+        },
+        {
+          "text": "65",
+          "size": 10.5
+        },
+        {
+          "text": "85",
+          "size": 10.5
+        },
+        {
+          "text": "100",
+          "size": 10.5
+        }
+      ],
+      "widths": {
+        "10": 2
+      },
+      "dots": [
+        {
+          "title": "2026-01-30 · 市场热度 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-05-14 · 市场热度 78° 温暖 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-22 · 市场热度 78° 温暖 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-29 · 市场热度 65° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-30 · 市场热度 65° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-08 · 市场热度 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-29 · 市场热度 42° 偏冷",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-09 · 市场热度 42° 偏冷",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-10 · 市场热度 73° 温暖 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-01-30 · 赚钱效应 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-05-14 · 赚钱效应 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-22 · 赚钱效应 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-29 · 赚钱效应 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-30 · 赚钱效应 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-08 · 赚钱效应 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-29 · 赚钱效应 30° 偏冷",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-09 · 赚钱效应 30° 偏冷",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-10 · 赚钱效应 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-01-30 · 讨论热度 43° 偏冷 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-05-14 · 讨论热度 62° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-22 · 讨论热度 71° 温暖 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-29 · 讨论热度 56° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-30 · 讨论热度 49° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-08 · 讨论热度 75° 温暖 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-29 · 讨论热度 52° 中性",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-09 · 讨论热度 47° 中性",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-10 · 讨论热度 75° 温暖 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-01-30 · 恐贪情绪 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-05-14 · 恐贪情绪 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-22 · 恐贪情绪 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-29 · 恐贪情绪 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-30 · 恐贪情绪 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-08 · 恐贪情绪 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-29 · 恐贪情绪 66° 中性",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-09 · 恐贪情绪 82° 温暖",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-10 · 恐贪情绪 50° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-01-30 · 风险偏好 25° 冰冷 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-05-14 · 风险偏好 10° 冰冷 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-22 · 风险偏好 100° 过热 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-29 · 风险偏好 76° 温暖 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-30 · 风险偏好 100° 过热 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-08 · 风险偏好 10° 冰冷 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-10-29 · 风险偏好 14° 冰冷",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-09 · 风险偏好 53° 中性",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-12-10 · 风险偏好 56° 中性 · 降级",
+          "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        }
+      ],
+      "anim": [
+        {
+          "cls": "gauge-arc",
+          "name": "gauge-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gauge-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "min-w-0 space-y-1.5 chart-draw chart-shell",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "flex min-w-0 flex-col items-center text-center chart-draw chart-shell rounded-[var(--radius-control)] border border-panel-line/60 bg-panel-soft px-1.5 py-2 max-[700px]:px-2.5 max-[700px]:py-2",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill h-full rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "flex min-w-0 flex-col items-center text-center chart-draw chart-shell rounded-[var(--radius-control)] border border-panel-line/60 bg-panel-soft px-1.5 py-2 max-[700px]:px-2.5 max-[700px]:py-2",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill h-full rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "flex min-w-0 flex-col items-center text-center chart-draw chart-shell rounded-[var(--radius-control)] border border-panel-line/60 bg-panel-soft px-1.5 py-2 max-[700px]:px-2.5 max-[700px]:py-2",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill h-full rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "flex min-w-0 flex-col items-center text-center chart-draw chart-shell rounded-[var(--radius-control)] border border-panel-line/60 bg-panel-soft px-1.5 py-2 max-[700px]:px-2.5 max-[700px]:py-2",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill h-full rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "flex min-w-0 flex-col items-center text-center chart-draw chart-shell rounded-[var(--radius-control)] border border-panel-line/60 bg-panel-soft px-1.5 py-2 max-[700px]:px-2.5 max-[700px]:py-2",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "gain-fill h-full rounded-full",
+          "name": "gain-grow",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "gain-grow",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 flex-1 chart-draw",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        }
+      ],
+      "legends": [
+        {
+          "cls": "mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 chart-legend-label",
+          "size": 11
+        },
+        {
+          "cls": "chart-note-label",
+          "size": 10.5
+        }
+      ],
+      "messages": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "httpErrors": [],
+        "exceptions": []
+      }
+    },
+    {
+      "name": "volume-1440-dark",
+      "url": "http://127.0.0.1:8770/volume",
+      "docWidth": 1440,
+      "innerWidth": 1440,
+      "ticks": [
+        {
+          "text": "0",
+          "size": 10.5,
+          "left": 341.328125,
+          "right": 347
+        },
+        {
+          "text": "21,086",
+          "size": 10.5,
+          "left": 316.421875,
+          "right": 347
+        },
+        {
+          "text": "42,173",
+          "size": 10.5,
+          "left": 316.421875,
+          "right": 347
+        },
+        {
+          "text": "亿",
+          "size": 10.5,
+          "left": 299,
+          "right": 309.5
+        },
+        {
+          "text": "4,243",
+          "size": 10.5,
+          "left": 322.078125,
+          "right": 347
+        },
+        {
+          "text": "3,860",
+          "size": 10.5,
+          "left": 322.078125,
+          "right": 347
+        },
+        {
+          "text": "3,476",
+          "size": 10.5,
+          "left": 322.078125,
+          "right": 347
+        },
+        {
+          "text": "点",
+          "size": 10.5,
+          "left": 299,
+          "right": 309.5
+        },
+        {
+          "text": "2025-12-012026-04-082026",
+          "size": 10.5,
+          "left": 353,
+          "right": 1373
+        },
+        {
+          "text": "31,612",
+          "size": 10.5,
+          "left": 316.421875,
+          "right": 347
+        },
+        {
+          "text": "19,992",
+          "size": 10.5,
+          "left": 316.421875,
+          "right": 347
+        },
+        {
+          "text": "8,372",
+          "size": 10.5,
+          "left": 322.078125,
+          "right": 347
+        },
+        {
+          "text": "亿",
+          "size": 10.5,
+          "left": 299,
+          "right": 309.5
+        },
+        {
+          "text": "2025-12-092026-04-142026",
+          "size": 10.5,
+          "left": 353,
+          "right": 1373
+        }
+      ],
+      "svgTicks": [],
+      "widths": {
+        "1.5": 2,
+        "1.25": 3,
+        "1.75": 2
+      },
+      "dots": [
+        {
+          "title": "2026-12-09 · 1.42 万亿 · 缩量（非低位）",
+          "shadow": "rgb(28, 30, 34) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-11-10 · 1.50 万亿 · 缩量（非低位）",
+          "shadow": "rgb(28, 30, 34) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-09-24 · 1.65 万亿 · 缩量（非低位）",
+          "shadow": "rgb(28, 30, 34) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-09-10 · 1.65 万亿 · 缩量（非低位）",
+          "shadow": "rgb(28, 30, 34) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-07-10 · 3.39 万亿 · 放量（非高位）",
+          "shadow": "rgb(28, 30, 34) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-06-22 · 3.74 万亿 · 高位放量（顶部参考）",
+          "shadow": "rgb(28, 30, 34) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-05-11 · 3.54 万亿 · 高位放量（顶部参考）",
+          "shadow": "rgb(28, 30, 34) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-03-03 · 3.13 万亿 · 高位放量（顶部参考）",
+          "shadow": "rgb(28, 30, 34) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": "2026-01-14 · 3.94 万亿 · 高位放量（顶部参考）",
+          "shadow": "rgb(28, 30, 34) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        },
+        {
+          "title": null,
+          "shadow": "rgb(28, 30, 34) 0px 0px 0px 2px",
+          "radius": "3.35544e+07px",
+          "w": 7,
+          "h": 7
+        }
+      ],
+      "anim": [
+        {
+          "cls": "relative min-w-0 flex-1 h-[220px] min-[900px]:h-[300px] chart-draw",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 flex-1 h-[96px] min-[900px]:h-[130px] chart-draw",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        },
+        {
+          "cls": "relative min-w-0 flex-1 h-[200px] min-[900px]:h-[280px] chart-draw",
+          "name": "chart-draw-in",
+          "duration": "0.6s",
+          "iter": "1",
+          "running": 0,
+          "list": [
+            {
+              "name": "chart-draw-in",
+              "state": "finished",
+              "duration": 600,
+              "iterations": 1
+            }
+          ]
+        }
+      ],
+      "legends": [
+        {
+          "cls": "mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 chart-legend-label",
+          "size": 11
+        },
+        {
+          "cls": "mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 chart-legend-label",
+          "size": 11
+        }
+      ],
+      "messages": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "httpErrors": [],
+        "exceptions": []
+      }
+    }
+  ],
+  "errors": [],
+  "firstDraw": {
+    "sample": {
+      "running": [
+        {
+          "name": "chart-draw-in",
+          "duration": 600,
+          "iterations": 1,
+          "currentTime": 16.671000000915953
+        },
+        {
+          "name": "chart-draw-in",
+          "duration": 600,
+          "iterations": 1,
+          "currentTime": 16.671000000915953
+        },
+        {
+          "name": "chart-draw-in",
+          "duration": 600,
+          "iterations": 1,
+          "currentTime": 0
+        }
+      ],
+      "count": 3
+    },
+    "after": {
+      "running": 0,
+      "finished": [
+        {
+          "name": "chart-draw-in",
+          "state": "finished",
+          "duration": 600,
+          "iterations": 1
+        },
+        {
+          "name": "chart-draw-in",
+          "state": "finished",
+          "duration": 600,
+          "iterations": 1
+        },
+        {
+          "name": "chart-draw-in",
+          "state": "finished",
+          "duration": 600,
+          "iterations": 1
+        }
+      ]
+    }
+  },
+  "replay": {
+    "range": "3y",
+    "before": [
+      {
+        "mark": "0",
+        "anims": [
+          {
+            "name": "chart-draw-in",
+            "state": "finished",
+            "start": 111.62899999908404,
+            "current": 600
+          }
+        ]
+      },
+      {
+        "mark": "1",
+        "anims": [
+          {
+            "name": "chart-draw-in",
+            "state": "finished",
+            "start": 111.62899999908404,
+            "current": 600
+          }
+        ]
+      },
+      {
+        "mark": "2",
+        "anims": [
+          {
+            "name": "chart-draw-in",
+            "state": "finished",
+            "start": 144.9609999981476,
+            "current": 600
+          }
+        ]
+      }
+    ],
+    "duringLoad": 3,
+    "after": [
+      {
+        "mark": null,
+        "anims": [
+          {
+            "name": "chart-draw-in",
+            "state": "finished",
+            "start": 1111.5890000000945,
+            "current": 600
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "anims": [
+          {
+            "name": "chart-draw-in",
+            "state": "finished",
+            "start": 1111.5890000000945,
+            "current": 600
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "anims": [
+          {
+            "name": "chart-draw-in",
+            "state": "finished",
+            "start": 1144.920999999158,
+            "current": 600
+          }
+        ]
+      }
+    ],
+    "running": 0,
+    "remounted": true
+  },
+  "backgroundRefresh": {
+    "waitedMs": 120119,
+    "responseSeen": true,
+    "before": [
+      {
+        "mark": "0",
+        "anims": [
+          {
+            "name": "chart-draw-in",
+            "state": "finished",
+            "start": 42.74200000509154
+          }
+        ]
+      },
+      {
+        "mark": "1",
+        "anims": [
+          {
+            "name": "chart-draw-in",
+            "state": "finished",
+            "start": 42.74200000509154
+          }
+        ]
+      }
+    ],
+    "after": {
+      "marks": [
+        "0",
+        "1"
+      ],
+      "running": 0,
+      "anims": [
+        [
+          {
+            "name": "chart-draw-in",
+            "state": "finished",
+            "start": 42.74200000509154
+          }
+        ],
+        [
+          {
+            "name": "chart-draw-in",
+            "state": "finished",
+            "start": 42.74200000509154
+          }
+        ]
+      ]
+    },
+    "nodeReused": true
+  },
+  "reduceApp": {
+    "label": "app-reduce-volume",
+    "nodes": [
+      {
+        "cls": "chart-shell",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "relative min-w-0 flex-1 h-[220px] min-[900px]:h-[300px] chart-draw",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "chart-shell mt-1 border-t border-panel-line/60 pt-1.5",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "relative min-w-0 flex-1 h-[96px] min-[900px]:h-[130px] chart-draw",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "relative min-w-0 flex-1 h-[200px] min-[900px]:h-[280px] chart-draw",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      }
+    ],
+    "transitions": []
+  },
+  "reduceOS": {
+    "label": "os-reduce-leek",
+    "nodes": [
+      {
+        "cls": "relative min-w-0 chart-shell max-w-[210px]",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "gauge-arc",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "min-w-0 space-y-1.5 chart-draw chart-shell",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "gain-fill absolute inset-y-0 left-0 rounded-full",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "flex min-w-0 flex-col items-center text-center chart-draw chart-shell rounded-[var(--radius-control)] border border-panel-line/60 bg-panel-soft px-1.5 py-2 max-[700px]:px-2.5 max-[700px]:py-2",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "gain-fill h-full rounded-full",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "flex min-w-0 flex-col items-center text-center chart-draw chart-shell rounded-[var(--radius-control)] border border-panel-line/60 bg-panel-soft px-1.5 py-2 max-[700px]:px-2.5 max-[700px]:py-2",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "gain-fill h-full rounded-full",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "flex min-w-0 flex-col items-center text-center chart-draw chart-shell rounded-[var(--radius-control)] border border-panel-line/60 bg-panel-soft px-1.5 py-2 max-[700px]:px-2.5 max-[700px]:py-2",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "gain-fill h-full rounded-full",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "flex min-w-0 flex-col items-center text-center chart-draw chart-shell rounded-[var(--radius-control)] border border-panel-line/60 bg-panel-soft px-1.5 py-2 max-[700px]:px-2.5 max-[700px]:py-2",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "gain-fill h-full rounded-full",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "flex min-w-0 flex-col items-center text-center chart-draw chart-shell rounded-[var(--radius-control)] border border-panel-line/60 bg-panel-soft px-1.5 py-2 max-[700px]:px-2.5 max-[700px]:py-2",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "gain-fill h-full rounded-full",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "min-w-0 chart-shell",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      },
+      {
+        "cls": "relative min-w-0 flex-1 chart-draw",
+        "name": "none",
+        "durationMs": "1e-06s",
+        "transitionMs": "1e-06s",
+        "anims": [],
+        "longRunning": 0
+      }
+    ],
+    "transitions": []
+  },
+  "summary": {
+    "tickViolations": [],
+    "overflow": [],
+    "dotViolations": [],
+    "messageCounts": [
+      {
+        "page": "home-1440-light",
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "httpErrors": 0,
+        "exceptions": 0
+      },
+      {
+        "page": "leek-1440-light",
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "httpErrors": 0,
+        "exceptions": 0
+      },
+      {
+        "page": "volume-1440-light",
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "httpErrors": 0,
+        "exceptions": 0
+      },
+      {
+        "page": "macro-1440-light",
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "httpErrors": 0,
+        "exceptions": 0
+      },
+      {
+        "page": "dividend-1440-light",
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "httpErrors": 0,
+        "exceptions": 0
+      },
+      {
+        "page": "national-team-1440-light",
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "httpErrors": 0,
+        "exceptions": 0
+      },
+      {
+        "page": "volume-390-light",
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "httpErrors": 0,
+        "exceptions": 0
+      },
+      {
+        "page": "leek-390-light",
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "httpErrors": 0,
+        "exceptions": 0
+      },
+      {
+        "page": "volume-1440-dark",
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "httpErrors": 0,
+        "exceptions": 0
+      }
+    ],
+    "firstDraw": true,
+    "rangeSwitchRemounted": true,
+    "rangeSwitchRunning": 0,
+    "backgroundRefreshResponseSeen": true,
+    "backgroundRefreshNodeReused": true,
+    "backgroundRefreshRunning": 0,
+    "backgroundRefreshStartTimesKept": true,
+    "reduceAppLongRunning": 0,
+    "reduceOSLongRunning": 0,
+    "reduceAppDurations": [
+      "1e-06s/1e-06s"
+    ],
+    "reduceOSDurations": [
+      "1e-06s/1e-06s"
+    ]
+  }
+}

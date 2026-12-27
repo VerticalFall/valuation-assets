@@ -1,0 +1,45 @@
+{
+  "eval": {
+    "reduceAttr": "reduce",
+    "page": {
+      "animationName": "none",
+      "animationDuration": "1e-06s",
+      "transitionDuration": "1e-06s"
+    },
+    "chartDraw": {
+      "animationName": "none",
+      "animationDuration": "1e-06s",
+      "transitionDuration": "1e-06s"
+    },
+    "chartShell": {
+      "animationName": "none",
+      "animationDuration": "1e-06s",
+      "transitionDuration": "1e-06s"
+    },
+    "button": {
+      "animationName": "none",
+      "animationDuration": "1e-06s",
+      "transitionDuration": "1e-06s"
+    },
+    "overflow": true,
+    "charts": 6,
+    "tickMin": 10.5,
+    "theme": "light",
+    "style": "mica"
+  },
+  "dataset": {
+    "theme": "light",
+    "themeMode": "light",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "reduce"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "shots/after-macro/macro-mica-light-1440-reduce.png"
+}

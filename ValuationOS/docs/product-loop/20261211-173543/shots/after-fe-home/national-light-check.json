@@ -1,0 +1,42 @@
+{
+  "eval": {
+    "cards": [
+      {
+        "k": "estimate",
+        "t": "估算持仓区间 推算 · 非官方 7,498–10,870 亿元 保守–激进区间 · 非单值 数据截至 2026-12-10 · 深市份额 2026-11-06 口径说明 锚定 2026-06-30 非个人存量 + 7-01 起新增归因"
+      },
+      {
+        "k": "cum",
+        "t": "沪市 11 只 ETF 累计净申购（推算） 沪市 11 只 · 推算 +6,985.4 亿元 ↑ 2026-07-01 起 · 份额差×最新价 数据截至 2026-12-10 · 最新价估值"
+      },
+      {
+        "k": "net",
+        "t": "最新份额日净申购 推算 +36.3 亿元 ↑ 份额日 2026-12-10 · 宽基 +21.4 / 成长 +14.9 沪市 11 只 · 申赎轧差"
+      },
+      {
+        "k": "total",
+        "t": "16 只 ETF 总规模 深市 11-06 旧值 11,896.0 亿元 全体持有人规模 · 非国家队持仓 数据截至 2026-12-10 · 深市份额 2026-11-06（旧值）"
+      }
+    ],
+    "hasUp": true,
+    "hasDown": false,
+    "szse279": true,
+    "scrollWidth": 1440,
+    "innerWidth": 1440
+  },
+  "dataset": {
+    "theme": "light",
+    "themeMode": "light",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "docs/product-loop/20261211-173543/shots/after-fe-home/national-mica-light-1440.png"
+}

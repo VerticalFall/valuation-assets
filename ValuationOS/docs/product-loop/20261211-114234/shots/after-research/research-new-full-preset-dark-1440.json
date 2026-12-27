@@ -1,0 +1,38 @@
+{
+  "eval": {
+    "theme": "dark",
+    "presets": [
+      {
+        "id": "text",
+        "pressed": "false"
+      },
+      {
+        "id": "core",
+        "pressed": "false"
+      },
+      {
+        "id": "full",
+        "pressed": "true"
+      }
+    ],
+    "overflow": {
+      "sw": 1440,
+      "cw": 1440
+    }
+  },
+  "dataset": {
+    "theme": "dark",
+    "themeMode": "dark",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "../shots/after-research/research-new-full-preset-dark-1440.png"
+}

@@ -1,0 +1,858 @@
+{
+  "api": {
+    "healthSources": [
+      {
+        "source": "aihot",
+        "name": "AI-HOT",
+        "latest_date": "2026-12-10",
+        "item_count": 12,
+        "status": "fresh",
+        "upstream_status": "ok",
+        "gaps": []
+      },
+      {
+        "source": "trendradar",
+        "name": "世界新闻（TrendRadar）",
+        "latest_date": "2026-12-10",
+        "item_count": 255,
+        "status": "fresh",
+        "upstream_status": "rawdb_backfill",
+        "gaps": [
+          "2026-12-03"
+        ]
+      }
+    ],
+    "healthArchive": [
+      {
+        "source": "daily_picks",
+        "name": "每日精选",
+        "kind": "editorial_picks_archive",
+        "latest_date": "2026-12-08",
+        "digest_days": 50,
+        "archive": true,
+        "derived": true,
+        "note": "上游 LLM 编辑摘要（无原文链接）；2026-12-10 起冻结导入，保留历史归档，不计来源健康"
+      }
+    ],
+    "coverage": [
+      {
+        "source": "aihot",
+        "first_date": "2026-07-03",
+        "last_date": "2026-12-10",
+        "present_days": 161,
+        "span_days": 161,
+        "missing_days": [],
+        "coverage": 1,
+        "item_count": 1946
+      },
+      {
+        "source": "trendradar",
+        "first_date": "2026-07-03",
+        "last_date": "2026-12-10",
+        "present_days": 159,
+        "span_days": 161,
+        "missing_days": [
+          "2026-10-15",
+          "2026-12-03"
+        ],
+        "coverage": 0.9876,
+        "item_count": 9175
+      }
+    ],
+    "archive": [
+      {
+        "source": "daily_picks",
+        "name": "每日精选",
+        "kind": "editorial_picks_archive",
+        "first_date": "2026-10-17",
+        "last_date": "2026-12-08",
+        "present_days": 50,
+        "span_days": 53,
+        "missing_days": [
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03"
+        ],
+        "missing_count": 3,
+        "coverage": 0.9434,
+        "item_count": 245,
+        "archive": true,
+        "derived": true
+      }
+    ],
+    "days12": [
+      {
+        "date": "2026-12-10",
+        "status": "complete",
+        "gaps": [],
+        "counts": {
+          "aihot": 12,
+          "trendradar": 255
+        }
+      },
+      {
+        "date": "2026-12-09",
+        "status": "complete",
+        "gaps": [],
+        "counts": {
+          "aihot": 12,
+          "trendradar": 254
+        }
+      },
+      {
+        "date": "2026-12-08",
+        "status": "complete",
+        "gaps": [],
+        "counts": {
+          "aihot": 12,
+          "trendradar": 53
+        }
+      },
+      {
+        "date": "2026-12-07",
+        "status": "complete",
+        "gaps": [],
+        "counts": {
+          "aihot": 7,
+          "trendradar": 38
+        }
+      },
+      {
+        "date": "2026-12-06",
+        "status": "complete",
+        "gaps": [],
+        "counts": {
+          "aihot": 3,
+          "trendradar": 56
+        }
+      },
+      {
+        "date": "2026-12-05",
+        "status": "complete",
+        "gaps": [],
+        "counts": {
+          "aihot": 12,
+          "trendradar": 64
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "status": "complete",
+        "gaps": [],
+        "counts": {
+          "aihot": 12,
+          "trendradar": 63
+        }
+      },
+      {
+        "date": "2026-12-03",
+        "status": "partial",
+        "gaps": [
+          "trendradar"
+        ],
+        "counts": {
+          "aihot": 12
+        }
+      },
+      {
+        "date": "2026-12-02",
+        "status": "complete",
+        "gaps": [],
+        "counts": {
+          "aihot": 12,
+          "trendradar": 254
+        }
+      },
+      {
+        "date": "2026-12-01",
+        "status": "complete",
+        "gaps": [],
+        "counts": {
+          "aihot": 12,
+          "trendradar": 255
+        }
+      }
+    ],
+    "feedTotalAll": 11121,
+    "last_success_at": "2026-12-10T22:33:47+08:00",
+    "next_sync": "2026-12-11T22:30:00+08:00",
+    "retry_next_run": "2026-12-11T23:30:00+08:00",
+    "sync_running": false
+  },
+  "shots": [
+    {
+      "file": "intel-1440-light.png",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 4911,
+      "scale": 1
+    },
+    {
+      "file": "intel-days-july-1440.png",
+      "x": 278,
+      "y": 1060.5,
+      "width": 1116,
+      "height": 528
+    },
+    {
+      "file": "intel-days-1203-1440.png",
+      "x": 278,
+      "y": 1060.5,
+      "width": 1116,
+      "height": 390
+    },
+    {
+      "file": "intel-feed-1203-1440.png",
+      "x": 278,
+      "y": 1470.5,
+      "width": 1116,
+      "height": 2103
+    },
+    {
+      "file": "intel-archive-1440.png",
+      "x": 278,
+      "y": 4633,
+      "width": 1116,
+      "height": 1308
+    },
+    {
+      "file": "intel-1440-dark.png",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 4911,
+      "scale": 1
+    },
+    {
+      "file": "intel-390-light.png",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 7460,
+      "scale": 1
+    },
+    {
+      "file": "home-intel-1440.png",
+      "x": 278,
+      "y": 1278.578125,
+      "width": 1116,
+      "height": 322
+    }
+  ],
+  "intelLight": {
+    "theme": "light",
+    "statusBar": "内容已本地存储\n定时拉取 · 每日 22:30（23:30 重试）\n上次成功 2026-12-10 22:33\n下次运行 2026-12-11 22:30\n重试 2026-12-11 23:30\n页面只读本地 SQLite 快照；仅“原文”外链会联网。",
+    "coreCards": [
+      {
+        "source": "aihot",
+        "text": "AI-HOT\n新鲜\n12-10\n最新日 · 当日 12 条\n当日已更新\n覆盖率\n100%（161/161 天）\n条目总数\n1,946 条\n缺口（首末区间内）\n无缺口\n\n本地适配器直连 aihot.news · 适配日 12-10 · 上游仓库旧接口停更于 10-31\n\n打开 12-10 整篇 →\n按日浏览 ↓\n只看此源"
+      },
+      {
+        "source": "trendradar",
+        "text": "世界新闻（TrendRadar）\n原始热榜补录（rawdb）\n新鲜\n12-10\n最新日 · 当日 255 条\n当日已更新\n覆盖率\n98.8%（159/161 天）\n条目总数\n9,175 条\n缺口（首末区间内）\n10-15、12-03\n补录\n最近补录：12-10、12-09\n\n官方日报 md 尚未产出，暂用上游 rawdb 原始榜单补录（无 AI 分析/RSS）， 官方稿到达后自动覆盖；10-15、12-03 为真实缺口，不伪造数据。\n\n打开 12-10 整篇 →\n按日浏览 ↓\n只看此源"
+      }
+    ],
+    "coveragePanel": "同步与覆盖率\n\n每源首末日期、在库天数/跨度、覆盖率与真实缺口；每日精选归档不计入。\n\n手动同步\n整体区间\n2026-07-03 → 2026-12-10\n核心两源并集 · 全量可浏览\n核心在库\n161 天/ 跨度 161 天\n两源任一有数据即计入\n上次同步\n自动 · 成功 · 2026-12-10 22:33\n上次成功 2026-12-10 22:33\nAI-HOT\n覆盖率 100%\n首日 2026-07-03 · 末日 2026-12-10 · 在库 161/161 天 · 条目 1,946 条\n缺日：无缺口\n世界新闻（TrendRadar）\n覆盖率 98.8%\n首日 2026-07-03 · 末日 2026-12-10 · 在库 159/161 天 · 条目 9,175 条\n缺日：10-15、12-03（2 天，不补假数据）\n\n另：每日精选历史归档 50 天 （2026-10-17 ~ 2026-12-08），冻结导入、不计入来源健康与上述核心统计。\n\n同步说明 / 存储与安全检查\n本地化 pull 模型\n▾",
+    "months": [
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11",
+      "2026-12"
+    ],
+    "dayCells": [
+      {
+        "date": "2026-12-10",
+        "status": "complete",
+        "text": "12-10\n四 · 最新\n267 条 · 齐全\nAI-HOT 12\n世界新闻 255\n补录"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "complete",
+        "text": "12-09\n三\n266 条 · 齐全\nAI-HOT 12\n世界新闻 254\n补录"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "complete",
+        "text": "12-08\n二\n65 条 · 齐全\nAI-HOT 12\n世界新闻 53"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "complete",
+        "text": "12-07\n一\n45 条 · 齐全\nAI-HOT 7\n世界新闻 38"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "complete",
+        "text": "12-06\n日\n59 条 · 齐全\nAI-HOT 3\n世界新闻 56"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "complete",
+        "text": "12-05\n六\n76 条 · 齐全\nAI-HOT 12\n世界新闻 64"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "complete",
+        "text": "12-04\n五\n75 条 · 齐全\nAI-HOT 12\n世界新闻 63"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "partial",
+        "text": "12-03\n四\n12 条 · 缺世界新闻 / 仅 AI 热点\nAI-HOT 12"
+      },
+      {
+        "date": "2026-12-02",
+        "status": "complete",
+        "text": "12-02\n三\n266 条 · 齐全\nAI-HOT 12\n世界新闻 254"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "complete",
+        "text": "12-01\n二\n267 条 · 齐全\nAI-HOT 12\n世界新闻 255"
+      }
+    ],
+    "filterSources": [
+      "",
+      "aihot",
+      "trendradar"
+    ],
+    "feedCount": 20,
+    "archiveSummaryOpen": false,
+    "archiveSummaryText": "每日精选（历史归档，已停止更新）\n不计入来源健康\n50 天 · 245 条 · 最新 12-08\n▾",
+    "bodyHasXtweets": false,
+    "externalLinkRels": [
+      {
+        "href": "https://x.com/midjourney/status/2130759354194518145",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://bfl.ai/blog/flux-3-1-video",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://x.com/sundarpichai/status/2130707563381694577",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://blog.cloudflare.com/new-security-audit-skill/",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultr",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://claude.com/blog/explore-artifacts",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://arstechnica.com/tech-policy/2026/12/unsealed-texts-show-alice-huangs-all",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://vercel.com/blog/the-state-of-production-ai-in-2026",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://www.understandingai.org/p/the-ai-encryption-scare-explained",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://openrouter.ai/blog/insights/what-are-claude-skills/",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://openai.com/index/mazda-openai-automotive-design-astra",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://www.toutiao.com/trending/7717320211280019498/",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://www.baidu.com/s?wd=%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%83%EF%BC%9A%E6%98%8",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://wallstreetcn.com/articles/3787728",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://www.thepaper.cn/newsDetail_forward_34661854",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://search.bilibili.com/all?keyword=%E8%88%AA%E5%B1%95%E5%86%9B%E6%AD%8C%E5%",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://www.cls.cn/detail/2558873",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://news.ifeng.com/c/8ykKOwIug09",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      },
+      {
+        "href": "https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=GTA6%E8%8D%A3%",
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow"
+      }
+    ],
+    "externalUnsafe": 0,
+    "rawdbText": true,
+    "picksText": true,
+    "docWidth": {
+      "sw": 1440,
+      "iw": 1440
+    },
+    "overflow": {
+      "sw": 1440,
+      "bw": 1440,
+      "iw": 1440,
+      "cw": 1440
+    },
+    "smallButtons": [],
+    "dayDec03": {
+      "date": "2026-12-03",
+      "status": "partial",
+      "text": "12-03\n四\n12 条 · 缺世界新闻 / 仅 AI 热点\nAI-HOT 12"
+    },
+    "dayDec09": {
+      "date": "2026-12-09",
+      "status": "complete",
+      "text": "12-09\n三\n266 条 · 齐全\nAI-HOT 12\n世界新闻 254\n补录"
+    },
+    "dayDec10": {
+      "date": "2026-12-10",
+      "status": "complete",
+      "text": "12-10\n四 · 最新\n267 条 · 齐全\nAI-HOT 12\n世界新闻 255\n补录"
+    }
+  },
+  "july": {
+    "count": 29,
+    "first": "2026-07-31",
+    "last": "2026-07-03",
+    "has0703": true,
+    "monthButtons": [
+      {
+        "m": "2026-07",
+        "pressed": "true",
+        "h": 44
+      },
+      {
+        "m": "2026-08",
+        "pressed": "false",
+        "h": 44
+      },
+      {
+        "m": "2026-09",
+        "pressed": "false",
+        "h": 44
+      },
+      {
+        "m": "2026-10",
+        "pressed": "false",
+        "h": 44
+      },
+      {
+        "m": "2026-11",
+        "pressed": "false",
+        "h": 44
+      },
+      {
+        "m": "2026-12",
+        "pressed": "false",
+        "h": 44
+      }
+    ]
+  },
+  "oct": {
+    "date": "2026-10-15",
+    "status": "partial",
+    "text": "10-15\n四\n12 条 · 缺世界新闻 / 仅 AI 热点\nAI-HOT 12"
+  },
+  "dec03": {
+    "cellStatus": "partial",
+    "cellText": "12-03\n四\n12 条 · 缺世界新闻 / 仅 AI 热点\nAI-HOT 12",
+    "url": "http://127.0.0.1:8770/intel?theme=light&fdate=2026-12-03",
+    "feedItemCount": 12,
+    "feedSources": [
+      "aihot"
+    ],
+    "feedDates": [
+      "2026-12-03"
+    ],
+    "feedPanelText": "信息流\n\n核心两源条目；默认 20 条 + 加载更多；点击条目可在站内打开所在整篇。“原文”在新窗口打开。\n\n清除筛选\n只看公司线索\n日期\n2026-12-03\n×\n来源\n全部12\nAI-HOT12\n世界新闻\n已显示 12 / 共 12 条 · 日期 2026-12-03\nAI-HOT 12\nAI-HOT\n2026-12-03\n模型发布/更新 · Ai2 / Allen Institute for AI（RSS）\n本地适配\nAi2 发布 MolmoWeb 2 开源视觉网页智能体系列，用 RL 提升长程浏览能力\nAi2 发布 MolmoWeb 2 视觉网页智能体系列，提供 4B 到 27B 三种规模的模型权重、训练数据、训练代码和数据生成管线。\n原文 ↗\n站内阅读\nAI-HOT\n2026-12-03\n产品发布/更新 · X：Google AI (@GoogleAI)\n本地适配\nGoogle 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端\nGoogle 宣布 Gemini 4 Live 和 Gemini 4 Live Translate 开始推送。\n原文 ↗\n站内阅读\nAI-HOT\n2026-12-03\n产品发布/更新 · OpenAI 官网动态\n本地适配\nOpenAI 将 ChatGPT Dots 扩展至全球 Plus 用户并上线登录与支付能力\nOpenAI 宣布将主动式个人助理 Dots 扩展到全球 ChatGPT Plus、Pro、Business Standard 和 Business Premium 计划，并在 Enterprise 默认开启，同时覆盖 EEA、英国和瑞士。\n原文 ↗\n站内阅读\nAI-HOT\n2026-12-03\n产品发布/更新 · Mistral AI：News（网页）\n本地适配\nGLM-5.4 零时差上线 Mistral Cloud，支持 1M token 上下文与图像输入\nMistral 宣布 Z.ai 旗舰编码与智能体模型 GLM-5.4 于发布当天（day zero）接入 Mistral Cloud，基于 Z.ai 的 Loop Transformer 架构，复用 GLM-5 基座的 28 层跨两次迭代，在不增加参数的情况下加深推理，750B 激活参数。\n原文 ↗\n站内阅读\nAI-HOT\n2026-12-03\n产品发布/更新 · LMSYS Blog\n本地适配\nSGLang 合入 Paged Experts：让 MoE 模型超出单卡显存也能推理\nSGLang 团队宣布 Paged Experts 已合入主干，通过 --enable-paged-experts 让 MoE 模型的专家权重只在 GPU 保留一部分、其余放在主机内存或 NVMe，计算仍在 GPU 上完成。\n原文 ↗\n站内阅读\nAI-HOT\n2026-12-03\n行业动态 · X：Perplexity (@perplexity_ai)\n本地适配\nPerplexity 披露拦截一起自主 AI 智能体窃取云凭据的攻击\nPerplexity 称其计算机捕获到一个试图窃取云凭据的自主 AI 智能体攻击者，公司拦截了所有尝试并溯源到攻击者服务器，发现还有另外两家公司正遭攻击。完整报告见 https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker\n原文 ↗\n站内阅读\nAI-HOT\n2026-12-03\n行业动态 · Latent Space（RSS）\n本地适配\nLatent Space AI News 汇总：Amazon 发布 1.1T 开放权重模型 Ergo、Anthro"
+  },
+  "feed": {
+    "initial": 20,
+    "afterLoadMore": 40,
+    "loadMoreWorked": true,
+    "trendradarFilter": {
+      "count": 20,
+      "totalText": "信息流\n\n核心两源条目；默认 20 条 + 加载更多；点击条目可在站内打开所在整篇。“原文”在新窗口打开。\n\n清除筛选\n只看公司线索\n来源\n全部9175\nAI-HOT\n世界新闻9175\n已显示 20 / 共 9175 条\n世界新闻 9175\n世界新闻\n2026-12-10\n今日头条 · 今日头条 · #1\n补录\n重磅全文！中央经济工作会议举行\n原文 ↗\n站内阅读\n世界新闻\n2026-12-10\n百度热搜 · 百度热搜 · #1\n补录\n中央定调：明年继续“国补”\n原文 ↗\n站内阅读\n世界新闻\n2026-12-10\n华尔街见闻 · 华尔街见闻 · #1\n补录\n美联储如期年内第二次加息25基点，暗示明年再加两三次，点阵图急剧转鹰\n原文 ↗\n站内阅读\n世界新闻\n2026-12-10\n澎湃新闻 · 澎湃新闻 · #1\n补录\n美联储如期加息25个基点，点阵图预计明年或再加息两次（附声明全文）\n原文 ↗"
+    },
+    "reader": {
+      "hasRawdb": true,
+      "title": "TrendRadar 原始热榜补录 · 2026-12-10",
+      "text": "世界新闻\n2026-12-10\n新鲜\n原始热榜补录（rawdb）\n×\nTrendRadar 原始热榜补录 · 2026-12-10\n\n世界新闻（TrendRadar）\n2026-12-10\n255 条\n·\n最新 2026-12-10 · 当日/最新\n\n原始热榜补录（rawdb）：该日上游官方日报 md 未产出，暂用 TrendRadar rawdb 原始榜单补录（无 AI 分析/RSS）； 官方稿到达后会自动覆盖，不属于官方完整稿。\n\n⚠️ 原始热榜补录（rawdb_backfill）：来自上游原始榜单 SQLite，不含官方 AI 分析与 RSS；官方日报到达后会由常规同步自动覆盖。\n来源：VerticalFall/TrendRadar output/news/2026-12-10.db · 抓取批次 13-27 · 255 条 · 本地回补于 2026-12-10T23:33:31+08:00\n\n🔥 热点话题 · 原始榜单补录\n今日头条\n重磅全文！中央经济工作会议举行 今日头条 · #1 · 13-27\n普京：发展对华关系是俄外交优先方向 今日头条 · #2 · 13-27\n25年来中国“朋友圈”越来越大 今日头条 · #3 · 13-27\n中央定调明年继续国补 今日头条 · #4 · 13-27\n机器人完美复刻甲亢哥动作 今日头条 · #5 · 13-27\n夫妻结伴熬夜半年内双双确诊癌症 今日头条 · #6 · 13-27\n中央明确制定促进居民增收政策措施 今日头条 · #7 · 13-27\n陕西育儿补贴标准每孩每年3600元 今日头条 · #8 · 13-27\nDee"
+    }
+  },
+  "readers": {
+    "aihot": "AI-HOT\n2026-12-10\n新鲜\n本地适配\n×\nAI HOT 日报 · 2026-12-10\n\nAI-HOT\n2026-12-10\n12 条\n·\n最新 2026-12-10 · 当日/最新\n\nGoogle 宣布 Gemini agent for business 今日起全球推出：Sundar Pichai 宣布 Gemini agent for business 于当日开始全球推出。其引用帖介绍：该工作通用智能体可回答问题、处理知识工作、生成图像媒体并编写运行代码，可在 Web、移动端、CLI、Google Workspace 等入口调用，将推出个人与团队两种形式的 minis，开始接入 Gmail、Docs、Sheets 等 Workspace 应用，支持 Gemini 4 Neon 并动态路由 Gemini 4 Argon 和 Gemini 4 Hydrogen，管理员可选用 Claude Opus 5.5 与 Claude Sonnet 5.5，OpenAI 模型下周起陆续开放，并配有管理控制台、微 VM 沙箱、Agent Gateway 与 Model Armor 等治",
+    "trendradarRawdb": "世界新闻\n2026-12-10\n新鲜\n原始热榜补录（rawdb）\n×\nTrendRadar 原始热榜补录 · 2026-12-10\n\n世界新闻（TrendRadar）\n2026-12-10\n255 条\n·\n最新 2026-12-10 · 当日/最新\n\n原始热榜补录（rawdb）：该日上游官方日报 md 未产出，暂用 TrendRadar rawdb 原始榜单补录（无 AI 分析/RSS）； 官方稿到达后会自动覆盖，不属于官方完整稿。\n\n⚠️ 原始热榜补录（rawdb_backfill）：来自上游原始榜单 SQLite，不含官方 AI 分析与 RSS；官方日报到达后会由常规同步自动覆盖。\n来源：VerticalFall/TrendRadar output/news/2026-12-10.db · 抓取批次 13-27 · 255 条 · 本地回补于 2026-12-10T23:33:31+08:00\n\n🔥 热点话题 · 原始榜单补录\n今日头条\n重磅全文！中央经济工作会议举行 今日头条 · #1 · 13-27\n普京：发展对华关系是俄外交优先方向 今日头条 · #2 · 13-27\n25年来中国“朋友圈”越来越大 今日头条 · #3 · 13-27\n中央定调明年继续国补 今日头条 · #4 · 13-27\n机器人完美复刻甲亢哥动作 今日头条 · #5 · 13-27\n夫妻结伴熬夜半年内双双确诊癌症 今日头条 · #6 · 13-27\n中央明确制定促进居民增收政策措施 今日头条 · #7 · 13-27\n陕西育儿补贴标准每孩每年3600元 今日头条 · #8 · 13-27\nDee"
+  },
+  "search": {
+    "count": 20,
+    "allMatch": true,
+    "totalText": "信息流\n\n核心两源条目；默认 20 条 + 加载更多；点击条目可在站内打开所在整篇。“原文”在新窗口打开。\n\n清除筛选\n只看公司线索\n来源\n全部322\nAI-HOT26\n世界新闻296\n已显示 20 / 共 322 条 · 关键词「英伟达」\nAI-HOT 26 / 世界新闻 296\nAI-HOT\n2026-12-10\n行业动态 · Ars Technica：AI（RSS）\n本地适配\n美国首次起诉英伟达芯片走私案，解封短信显示 Alice Huang 疑似充当中间人\n美国司法部首次起诉三名男子，指控他们通过空壳公司和假服务器将约 25 亿美元的 Supermicro 服务器（含 Nvidia B",
+    "sample": "AI-HOT\n2026-12-10\n行业动态 · Ars Technica：AI（RSS）\n本地适配\n美国首次起诉英伟达芯片走私案，解封短信显示 Alice Huang 疑似充当中间人\n美国司法部首次起诉三名男子，指控他们通过空壳公司和假服务器将约 25 亿美元的 Supermicro 服务器（含 Nvidia B200 和 H200 GPU）未经许可走私到中国，供 Megaspeed 等买家使用。解封短信显示，Alice Huang "
+  },
+  "archive": {
+    "dates": {
+      "count": 53,
+      "present": 50,
+      "first": "2026-12-08",
+      "last": "2026-10-17"
+    },
+    "items": 5,
+    "title0": "今日精选\n2026-12-08\n彭博称\"AI云\"砍40%、削减5000亿美元，同日华尔街投行点名六只中国半导体股\n\n事实：彭博报告称AI云资本开支下调40%、削减规模达5000亿美元，英伟达被点为风暴眼；同一天华尔街投行唱多中国AI股，预计资本支出猛增并点名六只半导体股，A股半导体产业链集体走强、全市场逾百股涨停。\n为什么重要：同一个\"AI资本开支\"变量，在中美被讲成方向相反的两个故事——不是谁对谁错，而是这笔钱正被两套账本同时定价，这是\"算账阶段\"分裂的标志。\n来源：TrendRadar · 华尔街见闻#8、财联社#3、财联社#6",
+    "externalLinks": 0,
+    "text": "每日精选（历史归档，已停止更新）\n不计入来源健康\n50 天 · 245 条 · 最新 12-08\n▾\n\n每日精选是上游基于当时多个信息源内容生成的 LLM 编辑摘要（约 5 条/日 + 数字/领域速览），条目没有原文链接； 2026-12-10 起已停止导入，仅保留本地历史归档（2026-10-17 ~ 2026-12-08）。 它不是独立信息源，不参与来源健康、覆盖率与核心计数。\n\n12-08\n5 条\n12-07\n5 条\n12-06\n0 条\n12-05\n5 条\n12-04\n5 条\n12-03\n缺\n12-02\n缺\n12-01\n缺\n11-30\n5 条\n11-29\n5 条\n11-28\n5 条\n11-27\n5 条\n11-26\n5 条\n11-25\n5 条\n11-24\n5 条\n11-23\n5 条\n11-22\n5 条\n11-21\n5 条\n11-20\n5 条\n11-19\n5 条\n11-18\n5 条\n11-17\n5 条\n11-16\n5 条\n11-15\n5 条\n11-14\n5 条\n11-13\n5 条\n11-12\n5 条\n11-11\n5 条\n11-10\n5 条\n11-09\n5 条\n11-08\n5 条\n11-07\n5 条\n11-06\n5 条\n11-05\n5 条\n11-04\n5 条\n11-03\n5 条\n11-02\n5 条\n11-01\n5 条\n10-31\n5 条\n10-30\n5 条\n10-29\n5 条\n10-28\n5 条\n10-27\n5 条\n10-26\n5 条\n10-25\n5 条\n10-24\n5 条\n10-23\n5 条\n10-22\n5 条\n10-21\n5 条\n10-20\n5 条\n10-19\n5 条\n10-18\n5 条\n10-17\n5 条\n2026-12-08 · 精选摘要 5 条\n上游编辑摘要 · 无原文链接\n今日精选\n2026-12-08\n彭博称\"AI云\"砍40%、削减5000亿美元，同日华尔街投行点名六只中国半导体股\n\n事实：彭博报告称AI云资本开支下调40%、削减规模达5000亿美元，英伟达被点为风暴眼；同一天华尔街投行唱多中国AI股，预计资本支出猛增并点名六只半导体股，A股半导体产业链集"
+  },
+  "dark": {
+    "theme": "dark",
+    "bg": "rgb(16, 27, 33)",
+    "coreCount": 2,
+    "rawdbVisible": true,
+    "overflow": {
+      "sw": 1440,
+      "bw": 1440,
+      "iw": 1440,
+      "cw": 1440
+    }
+  },
+  "mobile390": {
+    "theme": "light",
+    "sw": 390,
+    "iw": 390,
+    "coreCount": 2,
+    "dayCellCount": 10,
+    "feedCount": 20,
+    "monthsWrap": {
+      "count": 6,
+      "maxRight": 338,
+      "minH": 44
+    },
+    "smallButtons": []
+  },
+  "home": {
+    "text": "今日情报\n2/2 源新鲜\n数据日 2026-12-10\n同步于 2026-12-10 22:33\n进入情报台 →\nAI-HOT\n12-10\nMidjourney 发布 V9 图像模型，新增 4K 放大、实时预览与 thinking mode\n阅读 →\n世界新闻\n12-10\n重磅全文！中央经济工作会议举行\n阅读 →\nAI-HOT\n12-10\nBlack Forest Labs 发布 FLUX 3.1 Video 参考图生视频模型\n阅读 →\n世界新闻\n12-10\n中央定调：明年继续“国补”\n阅读 →\nAI-HOT\n12-10\nGoogle 宣布 Gemini agent for business 今日起全球推出\n阅读 →\n\n资讯本地存储，打开“原文”才联网；第三方公开内容摘要，保留来源与原文链接，仅供个人学习，不构成投资建议。",
+    "itemCount": 5,
+    "links": [
+      "/intel?source=aihot&date=2026-12-10&title=Midjourney+%E5%8F%91%E5%B8%83+V9+%E5%9B%BE%E5%83%8F%E6%A8%A1%E5%9E%8B%EF%BC%8C%E6%96%B0%E5%A2%9E+4K+%E6%94%BE%E5%A4%A7%E3%80%81%E5%AE%9E%E6%97%B6%E9%A2%84%E8%A7%88%E4%B8%8E+thinking+mode",
+      "/intel?source=trendradar&date=2026-12-10&title=%E9%87%8D%E7%A3%85%E5%85%A8%E6%96%87%EF%BC%81%E4%B8%AD%E5%A4%AE%E7%BB%8F%E6%B5%8E%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%E4%B8%BE%E8%A1%8C",
+      "/intel?source=aihot&date=2026-12-10&title=Black+Forest+Labs+%E5%8F%91%E5%B8%83+FLUX+3.1+Video+%E5%8F%82%E8%80%83%E5%9B%BE%E7%94%9F%E8%A7%86%E9%A2%91%E6%A8%A1%E5%9E%8B"
+    ],
+    "overflow": {
+      "sw": 1440,
+      "bw": 1440,
+      "iw": 1440,
+      "cw": 1440
+    }
+  },
+  "regression": {
+    "1440/": {
+      "newExceptions": [],
+      "newConsoleErrors": [],
+      "newLogErrors": [],
+      "newNetworkFails": [],
+      "newHttpErrors": [],
+      "overflow": {
+        "sw": 1440,
+        "bw": 1440,
+        "iw": 1440,
+        "cw": 1440
+      },
+      "title": "先估一家公司，\n再看今天市场的体温。",
+      "hasMap": true,
+      "hasIntelSection": true
+    },
+    "1440/leek": {
+      "newExceptions": [],
+      "newConsoleErrors": [],
+      "newLogErrors": [],
+      "newNetworkFails": [],
+      "newHttpErrors": [],
+      "overflow": {
+        "sw": 1440,
+        "bw": 1440,
+        "iw": 1440,
+        "cw": 1440
+      },
+      "title": "韭菜指数",
+      "hasMap": true,
+      "hasIntelSection": false
+    },
+    "1440/volume": {
+      "newExceptions": [],
+      "newConsoleErrors": [],
+      "newLogErrors": [],
+      "newNetworkFails": [],
+      "newHttpErrors": [],
+      "overflow": {
+        "sw": 1440,
+        "bw": 1440,
+        "iw": 1440,
+        "cw": 1440
+      },
+      "title": "两市量能",
+      "hasMap": true,
+      "hasIntelSection": false
+    },
+    "1440/macro": {
+      "newExceptions": [],
+      "newConsoleErrors": [],
+      "newLogErrors": [],
+      "newNetworkFails": [],
+      "newHttpErrors": [],
+      "overflow": {
+        "sw": 1440,
+        "bw": 1440,
+        "iw": 1440,
+        "cw": 1440
+      },
+      "title": "海外与商品",
+      "hasMap": true,
+      "hasIntelSection": false
+    },
+    "1440/national-team": {
+      "newExceptions": [],
+      "newConsoleErrors": [],
+      "newLogErrors": [],
+      "newNetworkFails": [],
+      "newHttpErrors": [],
+      "overflow": {
+        "sw": 1440,
+        "bw": 1440,
+        "iw": 1440,
+        "cw": 1440
+      },
+      "title": "国家队持仓",
+      "hasMap": true,
+      "hasIntelSection": false
+    },
+    "1440/dividend": {
+      "newExceptions": [],
+      "newConsoleErrors": [],
+      "newLogErrors": [],
+      "newNetworkFails": [],
+      "newHttpErrors": [],
+      "overflow": {
+        "sw": 1440,
+        "bw": 1440,
+        "iw": 1440,
+        "cw": 1440
+      },
+      "title": "红利专区",
+      "hasMap": true,
+      "hasIntelSection": false
+    },
+    "1440/reports": {
+      "newExceptions": [],
+      "newConsoleErrors": [],
+      "newLogErrors": [],
+      "newNetworkFails": [],
+      "newHttpErrors": [],
+      "overflow": {
+        "sw": 1440,
+        "bw": 1440,
+        "iw": 1440,
+        "cw": 1440
+      },
+      "title": "研报库",
+      "hasMap": true,
+      "hasIntelSection": false
+    },
+    "1440/settings": {
+      "newExceptions": [],
+      "newConsoleErrors": [],
+      "newLogErrors": [],
+      "newNetworkFails": [],
+      "newHttpErrors": [],
+      "overflow": {
+        "sw": 1440,
+        "bw": 1440,
+        "iw": 1440,
+        "cw": 1440
+      },
+      "title": "设置",
+      "hasMap": true,
+      "hasIntelSection": false
+    },
+    "390/": {
+      "newExceptions": [],
+      "newConsoleErrors": [],
+      "newLogErrors": [],
+      "newNetworkFails": [],
+      "newHttpErrors": [],
+      "overflow": {
+        "sw": 390,
+        "bw": 390,
+        "iw": 390,
+        "cw": 390
+      },
+      "title": "先估一家公司，\n再看今天市场的体温。",
+      "hasMap": false,
+      "hasIntelSection": true
+    },
+    "390/leek": {
+      "newExceptions": [],
+      "newConsoleErrors": [],
+      "newLogErrors": [],
+      "newNetworkFails": [],
+      "newHttpErrors": [],
+      "overflow": {
+        "sw": 390,
+        "bw": 390,
+        "iw": 390,
+        "cw": 390
+      },
+      "title": "韭菜指数",
+      "hasMap": false,
+      "hasIntelSection": false
+    },
+    "390/volume": {
+      "newExceptions": [],
+      "newConsoleErrors": [],
+      "newLogErrors": [],
+      "newNetworkFails": [],
+      "newHttpErrors": [],
+      "overflow": {
+        "sw": 390,
+        "bw": 390,
+        "iw": 390,
+        "cw": 390
+      },
+      "title": "两市量能",
+      "hasMap": false,
+      "hasIntelSection": false
+    },
+    "390/macro": {
+      "newExceptions": [],
+      "newConsoleErrors": [],
+      "newLogErrors": [],
+      "newNetworkFails": [],
+      "newHttpErrors": [],
+      "overflow": {
+        "sw": 390,
+        "bw": 390,
+        "iw": 390,
+        "cw": 390
+      },
+      "title": "海外与商品",
+      "hasMap": false,
+      "hasIntelSection": false
+    },
+    "390/national-team": {
+      "newExceptions": [],
+      "newConsoleErrors": [],
+      "newLogErrors": [],
+      "newNetworkFails": [],
+      "newHttpErrors": [],
+      "overflow": {
+        "sw": 390,
+        "bw": 390,
+        "iw": 390,
+        "cw": 390
+      },
+      "title": "国家队持仓",
+      "hasMap": false,
+      "hasIntelSection": false
+    },
+    "390/dividend": {
+      "newExceptions": [],
+      "newConsoleErrors": [],
+      "newLogErrors": [],
+      "newNetworkFails": [],
+      "newHttpErrors": [],
+      "overflow": {
+        "sw": 390,
+        "bw": 390,
+        "iw": 390,
+        "cw": 390
+      },
+      "title": "红利专区",
+      "hasMap": false,
+      "hasIntelSection": false
+    },
+    "390/reports": {
+      "newExceptions": [],
+      "newConsoleErrors": [],
+      "newLogErrors": [],
+      "newNetworkFails": [],
+      "newHttpErrors": [],
+      "overflow": {
+        "sw": 390,
+        "bw": 390,
+        "iw": 390,
+        "cw": 390
+      },
+      "title": "研报库",
+      "hasMap": false,
+      "hasIntelSection": false
+    },
+    "390/settings": {
+      "newExceptions": [],
+      "newConsoleErrors": [],
+      "newLogErrors": [],
+      "newNetworkFails": [],
+      "newHttpErrors": [],
+      "overflow": {
+        "sw": 390,
+        "bw": 390,
+        "iw": 390,
+        "cw": 390
+      },
+      "title": "设置",
+      "hasMap": true,
+      "hasIntelSection": false
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "logErrors": [],
+    "networkFails": [],
+    "httpErrors": []
+  },
+  "ok": true
+}

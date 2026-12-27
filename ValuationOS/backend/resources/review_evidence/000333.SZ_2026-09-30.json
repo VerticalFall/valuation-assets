@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "code": "000333.SZ",
+  "currency": "CNY",
+  "unit": "千元",
+  "basis": "合并",
+  "current": {
+    "period": "2026-09-30",
+    "published": "2026-10-30",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF",
+    "label": "美的集团 2026 三季报",
+    "pages": {"balance": 6, "cash": 10, "attribution": 4},
+    "balance": {"ar": 52031439, "notes": 4001297, "financing": 4549680, "contracts": 5958197, "inventory": 56626338},
+    "cash": {"received": 336405356, "paid": 228715105, "cfo": 40187380},
+    "fair_value_gain": 10806041,
+    "principal_driver": "权益工具投资",
+    "investment_income_driver": "处置衍生金融资产及负债的收益增加"
+  },
+  "prior": {
+    "period": "2025-09-30",
+    "published": "2025-10-30",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-10-30/1224767336.PDF",
+    "label": "美的集团 2025 三季报",
+    "pages": {"balance": 6, "cash": 10},
+    "balance": {"ar": 46472253, "notes": 6066301, "financing": 14414419, "contracts": 4101349, "inventory": 48046649},
+    "cash": {"received": 329917929, "paid": 207261758, "cfo": 57066085}
+  },
+  "restrictions": {
+    "period": "2026-06-30",
+    "published": "2026-08-28",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225533135.PDF",
+    "label": "美的集团 2026 半年报附注四(25)",
+    "pages": {"restricted": 166},
+    "restricted_cash": 15925778,
+    "pledged_assets": 19740000
+  }
+}

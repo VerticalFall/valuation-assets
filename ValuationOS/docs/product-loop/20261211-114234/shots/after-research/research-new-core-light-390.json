@@ -1,0 +1,38 @@
+{
+  "eval": {
+    "preset": [
+      {
+        "id": "text",
+        "pressed": "false"
+      },
+      {
+        "id": "core",
+        "pressed": "true"
+      },
+      {
+        "id": "full",
+        "pressed": "false"
+      }
+    ],
+    "overflow": {
+      "sw": 390,
+      "cw": 390,
+      "noHScroll": true
+    }
+  },
+  "dataset": {
+    "theme": "light",
+    "themeMode": "system",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "../shots/after-research/research-new-core-light-390.png"
+}

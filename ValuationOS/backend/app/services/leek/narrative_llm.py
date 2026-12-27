@@ -29,8 +29,8 @@ LIMITS = {
     "lead_html": 300,
     "top10_title": 40,
     "top10_desc": 60,
-    "top10_desc_item": 55,
-    "deep_ding": 80,
+    "top10_desc_item": 70,   # 适当放宽（原 55），让卡片容纳领涨股/代表股一句
+    "deep_ding": 100,        # 适当放宽（原 80），加深吃瓜论据厚度；总字数 4500 硬闸门不变
     "census_head": 80,
     "census_kicker": 140,
     "census_verdict": 140,
@@ -83,38 +83,67 @@ def _numbers_ok(text: str, allowed: list[float]) -> bool:
 
 
 def build_facts(bundle: dict, scores: dict[str, ScoreResult], report: dict) -> dict:
-    """事实 JSON：只给 LLM 它需要引用的关键数字（避免长上下文）。"""
+    """事实 JSON：只给 LLM 它需要引用的关键数字（避免长上下文）。
+
+    指数只提供 as_of 当日行；旧日数据不进入事实白名单（避免 LLM 把旧涨跌幅写成当日）。
+    """
     raw = bundle["raw"]
+    as_of = bundle["meta"]["as_of"]
     idx = {}
     for name, rows in raw.get("idx", {}).items():
-        if rows:
-            idx[name] = {"close": rows[-1].get("close"), "pct": rows[-1].get("pct")}
+        if not rows:
+            continue
+        last = rows[-1]
+        if last.get("date") == as_of:
+            idx[name] = {"close": last.get("close"), "pct": last.get("pct"),
+                         "snapshot": bool(last.get("snapshot"))}
+        else:
+            idx[name] = {"stale": True, "last_date": last.get("date")}
     breadth = raw.get("breadth", {})
-    up, down = breadth.get("up", 0), breadth.get("down", 0)
+    stat_date = breadth.get("stat_date")
+    breadth_mismatch = bool(stat_date and str(stat_date) != str(as_of))
+    # 统计日非当日：不得把昨日涨跌家数作为可引用事实（置空，只给统计日与标记）
+    up = None if breadth_mismatch else breadth.get("up")
+    down = None if breadth_mismatch else breadth.get("down")
     zt, zb = raw.get("zt", {}), raw.get("zb", {})
-    seal = (zt.get("tc", 0) / max(1, zt.get("tc", 0) + zb.get("tc", 0)) * 100)
+    zt_tc = None if zt.get("unavailable") or zt.get("tc") is None else int(zt.get("tc"))
+    zb_tc = None if zb.get("unavailable") or zb.get("tc") is None else int(zb.get("tc"))
+    seal = (zt_tc / max(1, zt_tc + zb_tc) * 100
+            if (zt_tc is not None and zb_tc is not None and zt_tc + zb_tc > 0) else None)
+    max_board = max([int(s.get("lbc") or 0) for s in zt.get("pool", [])] or [0])
     top_boards = [
-        {"name": c["name"], "pct": c["pct"], "amt_yi": c.get("amt"), "zt_n": c["zt_n"]}
-        for c in (report.get("_candidates") or [])[:10]
-    ] if report.get("_candidates") else []
+        {
+            "name": c.get("name"), "pct": c.get("pct"), "amt_yi": c.get("amt"),
+            "main_yi": c.get("main"), "zt_n": c.get("zt_n"),
+            "lead": c.get("lead"), "lead_pct": c.get("lead_pct"),
+        }
+        for c in (report.get("board_facts") or [])[:10]
+    ]
     etf = report.get("etf") or {}
     facts = {
         "date": bundle["meta"]["as_of"],
         "indices": idx,
         "breadth": {
             "up": up, "down": down,
-            "up_pct": round(up / (up + down) * 100, 1) if (up + down) else None,
+            "up_pct": (round(up / (up + down) * 100, 1)
+                       if (up is not None and down is not None and up + down > 0) else None),
             "limitdown": breadth.get("limitdown"),
+            "stat_date": stat_date,
+            "usable": not breadth_mismatch,
         },
         "limit": {
-            "zt": zt.get("tc", 0), "zb": zb.get("tc", 0), "dt": raw.get("dt_tc", 0),
-            "seal_rate_pct": round(seal, 1),
-            "max_board": max([int(s.get("lbc") or 0) for s in zt.get("pool", [])] or [0]),
+            "zt": zt_tc, "zb": zb_tc,
+            "dt": raw.get("dt_tc") if not (raw.get("dt") or {}).get("unavailable") else None,
+            "seal_rate_pct": None if seal is None else round(seal, 1),
+            "max_board": max_board if zt.get("pool") else None,
+            "zt_source": zt.get("source") or ("em" if zt_tc is not None else "none"),
         },
-        "scores": {k: {"score": s.score, "label": s.label, "note": s.note} for k, s in scores.items()},
+        "scores": {k: {"score": s.reading, "label": s.label if s.reading is not None else "缺失",
+                       "degraded": s.degraded, "note": s.note} for k, s in scores.items()},
         "etf_summary": {
             "max_mult": etf.get("_max_mult"), "broad_avg": etf.get("_broad_avg"),
-            "total_yi": round((etf.get("_total") or 0) / 1e8, 1),
+            "total_yi": (round(etf["_total"] / 1e8, 1)
+                         if etf.get("_total") is not None else None),
             "stamp": etf.get("stamp_big"),
         },
         "top_boards": top_boards,
@@ -131,7 +160,8 @@ def _draft_subset(report: dict) -> dict:
         "lead_html": report["hero"]["lead_html"],
         "badges": [b["text"] for b in report["hero"]["badges"]],
         "thermos": [{"name": t["name"], "score": t["score"], "desc": t["desc"]} for t in report["thermos"]],
-        "top10": [{"name": i["name"], "tag": i["tag"], "desc": i["desc"]} for i in report["top10"]],
+        "top10": [{"name": i["name"], "tag": i["tag"], "desc": i["desc"],
+                   "stk": i.get("stk")} for i in report["top10"]],
         "deeps": [{"name": d["name"], "tag": d["tag"], "rows": d["rows"], "lv": d["lv"]} for d in report["deeps"]],
         "census_rows": [{"name": r["name"], "total": r["total"]} for r in report["census_rows"]],
         "etf": None,
@@ -269,13 +299,19 @@ def enrich(
     try:
         facts = build_facts(bundle, scores, report)
         draft = _draft_subset(report)
+        # 新闻标题单独注入（不进入 facts，避免其数字自动进入白名单）；仅作话题线索
+        news_titles = [str(n.get("title") or "") for n in (bundle.get("news") or [])[:12]
+                       if n.get("title")]
+        news_text = "\n".join(f"- {t}" for t in news_titles) or "（无当日快讯）"
         prompt = (
             PROMPT_FILE.read_text(encoding="utf-8")
             .replace("{{N_TOP10}}", str(len(report["top10"])))
             .replace("{{N_DEEP}}", str(len(report["deeps"])))
+            .replace("{{NEWS}}", news_text)
             .replace("{{FACTS}}", json.dumps(facts, ensure_ascii=False, default=str))
             .replace("{{DRAFT}}", json.dumps(draft, ensure_ascii=False, default=str))
         )
+        # 默认 purpose="fast"：走快速模型（provider.fast_model → settings.fast_model → 研究模型）
         raw = run_claude_p(prompt, timeout=timeout)
         data = _extract_json(raw)
 

@@ -1,0 +1,27 @@
+{
+  "eval": {
+    "theme": "dark",
+    "aside": [
+      "研究正文（Markdown，含数据来源与口径）"
+    ],
+    "overflow": {
+      "sw": 1440,
+      "cw": 1440
+    }
+  },
+  "dataset": {
+    "theme": "dark",
+    "themeMode": "dark",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "../shots/after-research/research-new-text-preset-dark-1440.png"
+}

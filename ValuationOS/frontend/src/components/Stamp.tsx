@@ -3,6 +3,9 @@ const TONES = {
   bull: "border-bull text-bull",
   bear: "border-bear text-bear",
   gold: "border-gold text-gold",
+  success: "border-success text-success",
+  danger: "border-danger text-danger",
+  warning: "border-warning text-warning",
 } as const;
 
 export function Stamp({

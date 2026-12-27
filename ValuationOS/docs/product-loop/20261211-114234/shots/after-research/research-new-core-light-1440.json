@@ -1,0 +1,60 @@
+{
+  "eval": {
+    "presets": [
+      {
+        "id": "text",
+        "pressed": "false"
+      },
+      {
+        "id": "core",
+        "pressed": "true"
+      },
+      {
+        "id": "full",
+        "pressed": "false"
+      }
+    ],
+    "chips": [
+      {
+        "id": "文字报告",
+        "pressed": "true"
+      },
+      {
+        "id": "Excel 模型",
+        "pressed": "true"
+      },
+      {
+        "id": "图表仪表盘",
+        "pressed": "true"
+      },
+      {
+        "id": "PDF",
+        "pressed": "false"
+      }
+    ],
+    "aside": [
+      "研究正文（Markdown，含数据来源与口径）",
+      "估值模型 Excel（三情景、敏感性）",
+      "估值仪表盘（PNG / SVG / HTML）"
+    ],
+    "overflow": {
+      "sw": 1440,
+      "cw": 1440
+    }
+  },
+  "dataset": {
+    "theme": "light",
+    "themeMode": "system",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "../shots/after-research/research-new-core-light-1440.png"
+}

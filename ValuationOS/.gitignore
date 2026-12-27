@@ -5,3 +5,10 @@ __pycache__/
 *.pyc
 .venv/
 *.log
+*.log.prev-*
+
+# 本地临时数据（非源码；可随时重建）
+backend/vol_*.json
+
+# 用户研究资产根（迁移自旧 4 目录；不纳入 git，与仓库根 .gitignore 双保险）
+vault/

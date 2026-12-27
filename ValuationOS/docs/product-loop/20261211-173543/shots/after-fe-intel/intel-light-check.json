@@ -1,0 +1,134 @@
+{
+  "light": {
+    "status": "今日情报 · 数据日 2026-12-11\n内容已本地存储\nAI Hot 08:20 官方直连 · TrendRadar newsnow 15:05 快照 · 每日总结 15:40（16:10 重试）\n上次成功 2026-12-11 18:33\n下次运行 2026-12-12 08:20 （重试 2026-12-12 09:00）\n下次总结 2026-12-12 15:40 （重试 2026-12-12 16:10）\n\n数据说明：AI Hot 为官方 API 直连（官方日报）；世界新闻为 TrendRadar 官网配置 + newsnow 公开实例的当前热榜快照（无官方 AI 分析/RSS）；历史日报与 rawdb 补录逐日标注。 运行时数据链路不依赖用户 GitHub 仓库，页面只读本地 SQLite 快照。",
+    "summaryTitle": "今日总结（2026-12-11）",
+    "summaryText": "今日总结（2026-12-11）\n\n每日总结基于本地两源输入生成；仅摘要事实与线索，不构成投资建议。\n\nLLM 模型归纳\n生成 2026-12-11 18:33\n三条要点\nGoogle DeepMind 发布基于 AlphaFold 3 的 AlphaFold Kinome，用于预测激酶如何给目标蛋白加上磷酸标签以调控细胞信号（AI Hot）。\n英伟达补交延迟的季度 10-Q，风险因素由 3 项增至 11 项，并披露 SEC、DOJ、商务部和多个州的调查（AI Hot）。\n华尔街见闻热榜显示，美股指重挫 3%、英伟达跌超 5%、美元创 21 个月新高，同日美国 11 月 CPI 环比下降 0.1%（TrendRadar）。\nAI 产业\nGoogle 发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1 两款语音转写模型，这是其首个采用新命名体系的 Gemini Audio 模型（AI Hot）。\nQwen 团队发布 Qwen-SVG，提出以单一 SVG 代码统一表示视觉、语言与音频（AI Hot）。\nAnthropic 的 Claude Duet 取消等候名单，面向 Pro、Max、Ultra 和 Team 订阅用户开放，覆盖 iOS、Android、Mac 与网页端，EEA、英国和瑞士暂不支持（AI Hot）。\nGoogle 联合 Samsung、Gentle Monster、Warby Parker 打造的 Gemini 智能眼镜开始上架销售（AI Hot）；Black Forest Labs 收购苏黎世机器人学习公司 mimic robotics，组建机器人部门，团队超过 175 人（AI Hot）。\n英国英格兰及威尔士上诉法院驳回 Getty Images 上诉，认定 Stable Diffusion 导入英国的模型权重不属侵权副本，同时指出若模型被证明存储受版权作品则结果可能不同（AI Hot）。\n英伟达 10-Q 披露财务内控不可再依赖、1180 亿美元担保、H200 对华业务计提 4 亿美元亏损、非上市证券约 18 亿美元减值，并首次警告 129.3 亿美元收购 Hugging Face 的交易可能受反开源游说影响（AI Hot）。\n世界与宏观\n中央经济工作会议在北京举行，习近平发表重要讲话（TrendRadar，澎湃新闻、华尔街见闻、财联社均列前五）。\n美国 11 月 CPI 环比下降 0.1%，符合预期；核心 CPI 同比升至 2.9%，创 14 个月新高（TrendRadar）。\n华尔街见闻热榜以“鹰派美联储叠加算力债务危机”概括当日行情：美股指重挫 3%，AI 云板块下跌，美元创 21 个月新高，金银大跌；马斯克就数据中心债务称“已经来了”（TrendRadar）。\n特朗普称将延长中美贸易休战协议（凤凰网）；财联社热榜出现黄仁勋承诺收紧 AI 芯片管控、外交部回应的条目（TrendRadar）。\n《上海国际金融中心建设“十五五”规划》印发（TrendRadar）。\n跨源共振\n英伟达线索双向印证：AI Hot 的 10-Q 披露出口合规罚款可能重大及多方调查，TrendRadar 同时出现“英伟达跌超 5%”与“黄仁勋承诺收紧 AI 芯片管控、外交部回应”。\n算力与债务线索互相呼应：TrendRadar 的“算力债务危机”“数据中心债务危机要来了吗”，与 AI Hot 中英伟达 1180 亿美元担保、H200 业务计提亏损、非上市证券减值形成同一主题。\n中美经贸与芯片管制线索并行：凤凰网“特朗普称将延长中美贸易休战协议”、财联社芯片管控条目，与 AI Hot 提及的国会国防法案写入芯片和设备出口管制条款方向一致。\n跟踪清单\n英伟达 10-Q 所披露 SEC、DOJ、商务部及多州调查的后续进展，以及出口合规罚款是否实际发生。\n129.3 亿美元收购 Hugging Face 的交易是否受反开源游说影响。\n美国核心 CPI 同比升至 2.9% 后，美联储相关决议与表态（输入未覆盖具体内容）。\n中央经济工作会议部署的后续配套文件，以及《上海国际金融中心建设“十五五”规划》的落地安排。\nClaude Duet 在 EEA、英国、瑞士的上线时间与企业私测进展；Gemini 智能眼镜的实际销售与使用反馈（输入未覆盖）。\n数据口径：AI Hot 官方 12 条（2026-12-11）\n世界新闻（newsnow 快照）254 条 · 11 平台\n当日缺口：无\n历史覆盖缺口：10-15、12-03（不补）\n生成 2026-12-11 18:33 · news_daily_brief/v1\n仅基于上述本地输入；不构成投资建议。",
+    "summaryBodyPresent": true,
+    "summarySections": [
+      {
+        "s": "三条要点",
+        "ok": true
+      },
+      {
+        "s": "AI 产业",
+        "ok": true
+      },
+      {
+        "s": "世界与宏观",
+        "ok": true
+      },
+      {
+        "s": "跨源共振",
+        "ok": true
+      },
+      {
+        "s": "跟踪清单",
+        "ok": true
+      }
+    ],
+    "summaryDataSectionStripped": true,
+    "sourceCards": {
+      "count": 2,
+      "aihot": "AI-HOT\n官方 API 直连\n新鲜\n12-11\n最新日 · 当日 12 条\n当日已更新\n\n来源：AI Hot 官方（aihot.news · 每日 08:00 发布 · 无需 key）；内容为官方每日 AI 日报条目。\n\n官方接口检查：2026-12-11 18:32\n\n打开 12-11 整篇\n最新内容 →",
+      "trendradar": "世界新闻（TrendRadar）\nnewsnow 快照\n新鲜\n12-11\n最新日 · 当日 254 条\n当日已更新\n\n来源：TrendRadar 官网（trendradar.sandev.cc）+ newsnow 公开实例；为当前热榜快照，无官方 AI 分析/RSS。\n\n快照检查：2026-12-11 18:33 · 11 平台 · 本次 254 条热榜\n\n历史覆盖缺口：10-15、12-03（如实标注，不伪造补数）\n\n打开 12-11 整篇\n最新内容 →"
+    },
+    "latestRows": 8,
+    "latestText": "最新内容\n\n2026-12-11（周五） · 最新数据日 · 最多 8 条摘要；点击在站内阅读。\n\n查看全部 / 搜索\n来源\n合并\n266\nAI-HOT\n12\n世界新闻\n254\nAI-HOT\n12-11\n模型发布/更新 · Google DeepMind：Blog（RSS）\nGoogle DeepMind 发布 AlphaFold Kinome 预测细胞激酶信号网络\nGoogle DeepMind 发布基于 AlphaFold 3 的分子生物学模型 AlphaFold Kinome，预测激酶如何给目标蛋白加上磷酸标签以调控细胞信号。\n世界新闻\n12-11\n今日头条 · 今日头条 · #1\nA股上演奇迹日\nAI-HOT\n12-11\n模型发布/更新 · Google Blog：AI（RSS）\nGoogle 发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1 语音转写模型\nGoogle 发布 Gemini Transcribe Live 1 和 Gemini Transcribe 1 两款语音转写模型，是其首个采用新命名体系的 Gemini Audio 模型。\n世界新闻\n12-11\n百度热搜 · 百度热搜 · #1\n两名女兵雨中下直升机步调瞬间一致\nAI-HOT\n12-11\n模型发布/更新 · Qwen GitHub\nQwen 发布 Qwen-SVG：用纯代码统一生成视觉、语言与音频\nQwen 团队发布 Qwen-SVG，提出用单一 SVG 代码表示统一生成视觉、语言和音频：图像和视频由 <path>、渐变和 <animateTransform> 绘制，文本用 <text> 排版或路径描摹笔画，音频用 <cosine> 存储量化余弦系数、<band> 描述噪声能量，由 JavaScript 解码重建语音、音效和音乐。\n世界新闻\n12-11\n华尔街见闻 · 华尔街见闻 · #1\n鹰派美联储叠加算力债务危机！美股指重挫3%，英伟达跌超5%，AI云崩跌，美元创21个月新高，金银大跌\nAI-HOT\n12-11\n产品发布/更新 · Claude：Blog（网页）\nClaude Duet 取消等候名单，面向 Pro 到 Team 订阅用户全面开放\nAnthropic 宣布 Claude Duet 面向 Pro、Max、Ultra 和 Team 订阅用户全面开放，提供 iOS、Android、Mac 和网页端，EEA、英国和瑞士暂不支持，企业计划可申请私测。\n世界新闻\n12-11\n澎湃新闻 · 澎湃新闻 · #1\n视频丨中央经济工作会议在北京举行，习近平发表重要讲话\n合并 = AI-HOT 与世界新闻交错；默认最新数据日，可在下方日期步进切换。\n查看全部与搜索 →",
+    "dateChips": 14,
+    "historyClosed": true,
+    "feedClosed": true,
+    "archiveClosed": true,
+    "noVerticalFall": true,
+    "no2230": true,
+    "noEvening": true,
+    "safe": {
+      "scripts": 0,
+      "onerror": 0,
+      "onload": 0,
+      "jsLinks": 0,
+      "summaryScripts": 0
+    },
+    "overflow": {
+      "scrollWidth": 1425,
+      "innerWidth": 1440
+    },
+    "readerOpen": false
+  },
+  "lightEvents": {
+    "responseCount": 13,
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "exceptions": [],
+    "logErrors": [],
+    "http4xx5xx": []
+  },
+  "dark": {
+    "theme": "dark",
+    "scrollWidth": 1425,
+    "innerWidth": 1440,
+    "summaryTitle": "今日总结（2026-12-11）"
+  },
+  "darkEvents": {
+    "responseCount": 13,
+    "consoleErrors": [],
+    "exceptions": [],
+    "http4xx5xx": []
+  },
+  "dateSwitch": {
+    "summaryTitle": "当日总结（2026-12-10）",
+    "summaryText": "当日总结（2026-12-10）\n\n每日总结基于本地两源输入生成；仅摘要事实与线索，不构成投资建议。\n\n该日暂无每日总结\n\n历史日期不自动补生成（每日总结按日生成，不覆盖旧稿）；本卡仅展示最新一份（最新 2026-12-11）。可在下方「历史与数据覆盖」查看当日资讯与缺口。\n\n该日资讯：AI-HOT 12 条 · 世界新闻 255 条\n\n下一份：2026-12-12 15:40 · 重试 2026-12-12 16:10",
+    "datePressed": "true",
+    "latestText": "最新内容\n\n2026-12-10（周四） · 最多 8 条摘要；点击在站内阅读。\n\n查看全部 / 搜索\n来源\n合并\n267\nAI-HOT\n12\n世界新闻\n255\nAI-HOT\n12-10\n模型发布/更新 · X：Midjourney (@midjourney)\nMidjourney 发布 V9 图像模型，新增 4K 放大、实时预览与 thinking mode\nMidjourney 发布 V9 图像模型，主打更细腻、更细节的生成效果。新功能包括输入时的实时图像预览、4K 放大器、新的编辑模型、更好的排版文字，以及面向更长更复杂提示词的 thinking mode。\n世界新闻\n12-10\n今日头条 · 今日头条 · #1\n重磅全文！中央经济工作会议举行\nAI-HOT\n12-10\n模型发布/更新 · Black Forest Labs：Blog（网页）\nBlack Forest Labs 发布 FLUX 3.1 Video 参考图生视频模型\nBlack Forest Labs 发布 FLUX 3.1 Video，可在一次请求中组合图片、视频片段和音频生成带声音的视频，并保持角色与产品在镜头间的一致性。\n世界新闻\n12-10\n百度热搜 · 百度热搜 · #1\n中央定调：明年继续“国补”\nAI-HOT\n12-10\n产品发布/更新 · X：Sundar Pichai (@sundarpichai)\nGoogle 宣布 Gemini agent for business 今日起全球推出\nSundar Pichai 宣布 Gemini agent for business 于当日开始全球推出。其引用帖介绍：该工作通用智能体可回答问题、处理知识工作、生成图像媒体并编写运行代码，可在 Web、移动端、CLI、Google Workspace 等入口调用，将推出个人与团队两种形式的 minis，开始接入 Gmail、Docs、Sheets 等 Workspace 应用，支持 Gemini 4 Neon 并动态路由 Gemini 4 Argon 和 Gemini 4 Hydrogen，管理员",
+    "latestRows": 8,
+    "feedDateChip": 1,
+    "urlSearch": "?theme=light&fdate=2026-12-10"
+  },
+  "dateSwitchEvents": {
+    "responseCount": 13,
+    "consoleErrors": [],
+    "exceptions": [],
+    "http4xx5xx": [],
+    "summaryErrorNoticeShown": false
+  },
+  "feed": {
+    "open": true,
+    "rows": 20,
+    "text": "搜索与全量信息流\n已筛选\n267 条 · 关键词 / 来源 / 日期\n只看公司线索\n日期\n2026-12-10\n×\n清除筛选\n来源\n全部\n267\nAI-HOT\n12\n世界新闻\n255\n已显示 20 / 共 267 条 · 日期 2026-12-10\nAI-HOT 12 / 世界新闻 255\nAI-HOT\n2026-12-10\n模型发布/更新 · X：Midjourney (@midjourney)\nMidjourney 发布 V9 图像模型，新增 4K 放大、实时预览与 thinking mode\nMidjourney 发布 V9 图像模型，主打更细腻、更细节的生成效果。新功能包括输入时的实时图像预览、4K 放大器、新的编辑模型、更好的排版文字，以及面向更长更复杂提示词的 thinking mode。\n原文 ↗\n站内阅读\nAI-HOT\n2026-12-10\n模型发布/更新 · Black Forest Labs：Blog（网页）\nBlack Forest Labs 发布 FLUX 3.1 Video 参考图生视频模型\nBlack Forest Labs 发布 FLUX 3.1 Video，可在一次请求中组合图片、视频片段和音频生成带声音的视频，并保持角色与产品在镜头间的一致性。\n原文 ↗\n站内阅读\nAI-HOT\n2026-12-10\n产品发布/更新 · X：Sundar Pichai (@sundarpichai)\nGoogle 宣布 Gemini agent for business 今日起全球推出\nSundar Pichai 宣布 Gemini agent for business 于当日开始全球推出。其引用帖介绍：该工作通用智能体可回答问题、处理知识工作、生成图像媒体并编写运行代码，可在 Web、移动端、CLI、Google Workspace 等入口调用，将推出个人与团队两种形式的 minis，开始接入 Gmail、Docs、Sheets 等 Workspace 应用，支持 Gemini 4 Neon 并动态路由 Gemini 4 Argon 和 Gemini 4 Hydrogen，管理员可选用 Claude Opus 5.5 与 Claude Sonnet 5.5，OpenAI 模型下周起陆续开放，并配有管理控制台、微 VM 沙箱、Agent Gateway 与 Model Armor 等治理与安全机制。\n原文 ↗\n站内阅读\nAI-HOT\n2026-12-10\n产品发布/更新 · Cloudflare AI 博客\nCloudflare 开源新版 security-audit-skill：10 个已知漏洞盲测找到 7 个\nCloudflare 开源新版 security-audit-skill，把审计编排从提示词改为代码 harness，无需专用安全模型即可运行。盲测 10 个自家已修复漏洞找到 7 个，每次全量审计成本约 $15 到 $100，同代码两次运行一致率约 90%，高于所测开源工具的约 50%。\n原文 ↗\n站内阅读\nAI-HOT\n2026-12-10\n产品发布/更新 · Google Blog：AI（RSS）\nGoogle AI Ultra 订阅者可在 Amp、OpenCode 等第三方编码 Agent 中使用 Gemini 4\nGoogle 推出试点，Google AI Ultra 订阅者可获独立月度额度，在 Amp、fx from Vercel、Hermes Agent、omp、OpenClaw、OpenCode 和 Pi 中直接使用 Gemini 4 模型，试点持续到 2027 年 1 月 9 日。\n原文 ↗\n站内阅读\nAI-HOT\n2026-12-10\n产品发布/更新 · Claude：Blog（网页）\nClaude 推出 Explore 页面，可查找并基于同事共享的 Artifacts 再创作\nAnthropic 推出 Claude Explore 页面（beta），同事用 Claude 做的 artifact 可被其他人使用或通过 Make your own 生成私有副本再修改，无需写代码。\n原文 ↗\n站内阅读\nAI-HOT\n2026-12-10\n行业动态 · Ars Technica：AI（RSS）\n美国首次起诉英伟达芯片走私案，解封短信显示 Alice Huang 疑似充当中间人\n美国司法部首次起诉三名男子，指控他们通过空壳公司和假服务器将约 25 亿美元的 Supermicro 服务器（含 Nvidia B200 和 H200 GPU）未经许可走私到中国，供 Megaspeed 等买家使用。解封短信显示，Alice Huang 疑似在交易中充当中间人，加快交付流程，但她未被列为被告。\n公司线索\n英伟达\nNVDA\n已有研报 1 版\n研究 →\n原文 ↗\n站内阅读\nAI-HOT\n2026-12-10\n行业动态 · Vercel AI 动态\nVercel 发布 AI Gateway 2026 年度生产 AI 报告\nVercel 发布 AI Gateway Production Index 2026 年度报告，基于 2025 年 12 月至 2026 年 11 月付费团队流量数据复盘生产端 ",
+    "rawdbBadges": 8,
+    "snapshotBadges": 0,
+    "hasSearch": true
+  },
+  "history": {
+    "open": true,
+    "text": "历史与数据覆盖\n全量 162 天 · 缺 10-15、12-03\n同步与数据覆盖\n手动同步\n整体区间\n2026-07-03 → 2026-12-11\n核心两源并集 · 全量可浏览\n核心在库\n162 天/ 跨度 162 天\n两源任一有数据即计入\n上次同步\n手动 · 成功 · 2026-12-11 18:33\n上次成功 2026-12-11 18:33\nAI-HOT\n官方 API\n覆盖率 100%\n首日 2026-07-03 · 末日 2026-12-11 · 在库 162/162 天 · 条目 1,958 条\n缺日：无缺口\n世界新闻（TrendRadar）\nnewsnow 快照\n覆盖率 98.8%\n首日 2026-07-03 · 末日 2026-12-11 · 在库 160/162 天 · 条目 9,429 条\n缺日：10-15、12-03（2 天，不补假数据）\n\n另：每日精选历史归档 50 天（2026-10-17 ~ 2026-12-08），冻结导入、不计入来源健康与上述核心统计。\n\n同步说明 / 存储与安全检查\n本地 read-only 模型\n按月浏览（全量日期）\n月份\n7 月\n8 月\n9 月\n10 月\n11 月\n12 月\n12 月 · 有数据 11/11 天\n12-11\n五 · 最新\n266 条 · 齐全\nAI-HOT 12\n世界新闻 254\n快照\n12-10\n四\n267 条 · 齐全\nAI-HOT 12\n世界新闻 255\nrawdb\n12-09\n三\n266 条 · 齐全\nAI-HOT 12\n世界新闻 254\n回补\nrawdb\n12-08\n二\n65 条 · 齐全\nAI-HOT 12\n世界新闻 53\n回补\n日报\n12-07\n一\n45 条 · 齐全\nAI-HOT 7\n世界新闻 38\n回补\n日报\n12-06\n日\n59 条 · 齐全\nAI-HOT 3\n世界新闻 56\n回补\n日报\n12-05\n六\n76 条 · 齐全\nAI-HOT 12\n世界新闻 64\n回补\n日报\n12-04\n五\n75 条 · 齐全\nAI-HOT 12\n世界新闻 63\n回补\n日报\n12-03\n四\n12 条 · 缺世界新闻 / 仅 AI 热点\nAI-HOT 12\n回补\n12-02\n三\n266 条 · 齐全\nAI-HOT 12\n世界新闻 254\n回补\nrawdb\n12-01\n二\n267 条 · 齐全\nAI-HOT 12\n世界新闻 255\n回补\nrawdb\n齐全 = 两源均有数据；部分 = 至少缺一源；缺失日不可点。逐日徽标：rawdb = 历史原始榜单补录， 快照 = newsnow 热榜快照，回补 = 官方 API 历史回补，日报 = 历史日报快照。\n世界新闻缺日 2 天（10-15、12-03），不补",
+    "months": 6,
+    "dayCells": 11,
+    "rawdbTags": true,
+    "snapshotTags": true,
+    "backfillTags": true,
+    "hasCoverage": true,
+    "hasGaps": true
+  },
+  "archive": {
+    "open": true,
+    "text": "历史归档 · 每日精选（已冻结）\n不计入来源健康\n50 天 · 245 条 · 最新 12-08\n\n每日精选是上游基于当时多个信息源内容生成的 LLM 编辑摘要（约 5 条/日 + 数字/领域速览），条目没有原文链接； 2026-12-10 起已停止导入，仅保留本地历史归档（2026-10-17 ~ 2026-12-08）。 它不是独立信息源，不参与来源健康、覆盖率与核心计数。\n\n12-08\n5 条\n12-07\n5 条\n12-06\n0 条\n12-05\n5 条\n12-04\n5 条\n12-03\n缺\n12-02\n缺\n12-01\n缺\n11-30\n5 条\n11-29\n5 条\n11-28\n5 条\n11-27\n5 条\n11-26\n5 条\n11-25\n5 条\n11-24\n5 条\n11-23\n5 条\n11-22\n5 条\n11-21\n5 条\n11-20\n5 条\n11-19\n5 条\n11-18\n5 条\n11-17\n5 条\n11-16\n5 条\n11-15\n5 条\n11-14\n5 条\n11-13\n5 条\n11-12\n5 条\n11-11\n5 条\n11-10\n5 条\n11-09\n5 条\n11-08\n5 条\n11-07\n5 条\n11-06\n5 条\n11-05\n5 条\n11-04\n5 条\n11-03\n5 条\n11-02\n5 条\n11-01\n5 条\n10-31\n5 条\n10-30\n5 条\n10-29\n5 条\n10-28\n5 条\n10-27\n5 条\n10-26\n5 条\n10-25\n5 条\n10-24\n5 条\n10-23\n5 条\n10-22\n5 条\n10-21\n5 条\n10-20\n5 条\n10-19\n5 条\n10-18\n5 条\n10-17\n5 条\n2026-12-08 · 精选摘要 5 条\n上游编辑摘要 · 无原文链接\n今日精选\n2026-12-08\n彭博称\"AI云\"砍40%、削减5000亿美元，同日华尔街投行点名六只中国半导体股\n\n事实：彭博报告称AI云资本开支下调40%、削减规模达5000亿美元，英伟达被点为风暴眼；同一天华尔街投行唱多中国AI股，预计资本支出猛增并点名六只半导体股，A股半导体产业链集体走强、全市场逾百股涨停。\n为什么重要：同一个\"AI资本开支\"变量，在中美被讲成方向相反的两个故事——不是谁对谁错，而是这笔钱正被两套账本同时定价，这是\"算账阶段\"分裂的标志。\n来源：TrendRadar · 华尔街见闻#8、财联社#3、财联社#6\n\n今日精选\n2026-12-08\n三星Q4 DRAM合约价环比再涨约20%，HDD需求可见度延伸到2031年\n\n事实：三星Q4 2026 DRAM合约价环比涨约20%，HBM与服务器DRAM涨幅最大、DDR4小幅下降；西数CEO称客户需求安排已延伸至2031年，现货价高于长协价；部分MLCC规格环比涨50%-70%，急单需\"数倍报价\"。\n为什么重要：市场把AI供应链当一个篮子交易，但内部是彼此错位的稀缺周期——DRAM在涨、DDR4在跌、CPU产能要到2027才缓解，错位本身就是alpha也是风险。\n来源：X-Tweets · @aleabitoreddit（DRAM/HDD/MLCC/ABF/CPU 六条链）\n\n今日精选\n2026-12-08\n特斯拉与SpaceX合并谈判终止，估值谈不拢，盘前暴跌超11%\n\n事实：双方因估值分歧终止合并谈判，特斯拉当日跌10%、盘前跌超11%，同日科技股领跌纳指、中概股逆势走强。\n为什么重要：市场此前把合并读成\"马斯克帝国成型\"，终止反而暴露协同效应根本定不出价——\"帝国叙事\"的估值地基是空的，这是市场第一次用脚投票。\n来源：TrendRadar · 华尔街见闻#5、FT/HN 12-07\n\n今日精选\n2026-12-08\n智驾收费登抖音第一，\"一辆车卖两遍\"四平台破圈\n\n事实：多家车企宣布智驾按月订阅或一次性买断收费，话题在抖音#1、知乎#3、澎湃#10、百度#27 依次衰减；澎湃已把议题升级为\"事故责任怎么划分\"。\n为什么重要：免费转收费触发的是损失厌恶，用户不觉得\"多了服务\"只觉得\"被收两次钱\"；议题从钱包升级到责任划分，说明收费模式的法律地基还没打好，监管介入风险上升。\n来源：TrendRadar · 抖音#1、知乎#3、澎湃#10\n\n今日精选\n2026-12-08\n段永平称\"Claude已写99%代码、码农基本都会失业\"，登知乎第4\n\n事实：段永平该表态登上知乎热榜第4；同日Spawn创始人称\"永不雇一千人，因为agent能干一千人的活\"，并称\"20人IPO\"的判断只会更少人。\n为什么重要：当价值投资老手和一线创业者同一天用\"99%\"\"一千人\"这种具体数字说话，\"AI替代白领\"就从预测变成了当事人自述——替代叙事的传播速度已快于技术落地。\n来源：TrendRadar · 知乎#4；FollowBuilders · @petergyang",
+    "dates": 53,
+    "items": 5
+  },
+  "mobile390": {
+    "scrollWidth": 375,
+    "bodyScrollWidth": 375,
+    "innerWidth": 390,
+    "summaryTitle": "今日总结（2026-12-11）",
+    "statusVisible": true,
+    "sourceCards": 2,
+    "overflowingElsOutsideScroller": [],
+    "dateChips": 14
+  },
+  "mobile390Events": {
+    "responseCount": 13,
+    "consoleErrors": [],
+    "exceptions": [],
+    "http4xx5xx": []
+  }
+}

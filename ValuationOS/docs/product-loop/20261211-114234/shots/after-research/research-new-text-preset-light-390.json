@@ -1,0 +1,45 @@
+{
+  "eval": {
+    "chips": [
+      {
+        "id": "文字报告",
+        "pressed": "true"
+      },
+      {
+        "id": "Excel 模型",
+        "pressed": "false"
+      },
+      {
+        "id": "图表仪表盘",
+        "pressed": "false"
+      },
+      {
+        "id": "PDF",
+        "pressed": "false"
+      }
+    ],
+    "aside": [
+      "研究正文（Markdown，含数据来源与口径）"
+    ],
+    "overflow": {
+      "sw": 390,
+      "cw": 390,
+      "noHScroll": true
+    }
+  },
+  "dataset": {
+    "theme": "light",
+    "themeMode": "system",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "../shots/after-research/research-new-text-preset-light-390.png"
+}

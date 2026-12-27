@@ -6,17 +6,81 @@
     <title>估值工坊</title>
     <meta name="description" content="个人估值研究工作台：巴菲特框架个股研究与每日韭菜指数" />
     <script>
-      // 主题初始化：URL 参数 > 本地记忆 > 系统偏好；先于渲染执行，避免闪白/闪黑
+      // 预绘制偏好：URL ?theme= > vos-theme-mode > 旧 vos-theme > 系统；
+      // 同步写入 data-theme / accent / style / density / motion，保证首帧不闪。
+      // 默认：主题 system、ledger、云母白 mica、舒适 comfortable、标准 standard。
       (function () {
+        var root = document.documentElement;
+        function get(key) {
+          try {
+            return localStorage.getItem(key);
+          } catch (e) {
+            return null;
+          }
+        }
+        function set(key, value) {
+          try {
+            localStorage.setItem(key, value);
+          } catch (e) {
+            /* ignore */
+          }
+        }
         try {
+          /* ---- 主题三态 ---- */
+          var mode = get("vos-theme-mode");
+          if (mode !== "system" && mode !== "light" && mode !== "dark") {
+            var legacy = get("vos-theme");
+            if (legacy === "light" || legacy === "dark") {
+              mode = legacy;
+              set("vos-theme-mode", legacy);
+              try {
+                localStorage.removeItem("vos-theme");
+              } catch (e) {
+                /* ignore */
+              }
+            } else {
+              mode = "system";
+            }
+          }
           var p = new URLSearchParams(location.search).get("theme");
-          var saved = localStorage.getItem("vos-theme");
-          var prefers = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-          var t = p === "dark" || p === "light" ? p : saved || prefers;
-          document.documentElement.dataset.theme = t;
-          if (p === "dark" || p === "light") localStorage.setItem("vos-theme", p);
+          var prefersDark = false;
+          try {
+            prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          } catch (e) {
+            /* ignore */
+          }
+          var resolved =
+            p === "dark" || p === "light"
+              ? p
+              : mode === "system"
+                ? (prefersDark ? "dark" : "light")
+                : mode;
+          root.dataset.theme = resolved;
+          root.dataset.themeMode = mode;
+
+          /* ---- 强调色六预设 ---- */
+          var accents = ["ledger", "pine", "cinnabar", "graphite", "deepsea", "indigo"];
+          var accent = get("vos-accent");
+          root.dataset.accent = accents.indexOf(accent) >= 0 ? accent : "ledger";
+
+          /* ---- 风格 / 密度 / 动效（旧 vos-motion: system→standard）---- */
+          root.dataset.style = get("vos-style") === "paper" ? "paper" : "mica";
+          var density = get("vos-density");
+          root.dataset.density =
+            density === "standard" || density === "compact" ? density : "comfortable";
+          var motion = get("vos-motion");
+          if (motion === "system") {
+            motion = "standard";
+            set("vos-motion", "standard");
+          }
+          root.dataset.motion = motion === "lively" || motion === "reduce" ? motion : "standard";
         } catch (e) {
-          document.documentElement.dataset.theme = "light";
+          root.dataset.theme = "light";
+          root.dataset.themeMode = "system";
+          root.dataset.accent = "ledger";
+          root.dataset.style = "mica";
+          root.dataset.density = "comfortable";
+          root.dataset.motion = "standard";
         }
       })();
     </script>

@@ -1,0 +1,63 @@
+{
+  "bootProbe": {
+    "phases": [
+      {
+        "tag": "mutation",
+        "t": 10,
+        "theme": "dark",
+        "style": "mica",
+        "accent": "ledger",
+        "density": "comfortable",
+        "motion": "standard"
+      },
+      {
+        "tag": "mutation",
+        "t": 174,
+        "theme": "dark",
+        "style": "mica",
+        "accent": "ledger",
+        "density": "comfortable",
+        "motion": "standard"
+      }
+    ],
+    "atDCL": {
+      "tag": "dcl",
+      "t": 62,
+      "theme": "dark",
+      "style": "mica",
+      "accent": "ledger",
+      "density": "comfortable",
+      "motion": "standard"
+    },
+    "atLoad": {
+      "tag": "load",
+      "t": 62,
+      "theme": "dark",
+      "style": "mica",
+      "accent": "ledger",
+      "density": "comfortable",
+      "motion": "standard"
+    },
+    "err": null
+  },
+  "eval": {
+    "motion": "standard",
+    "storedMotion": "standard",
+    "theme": "dark"
+  },
+  "dataset": {
+    "theme": "dark",
+    "themeMode": "dark",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "tools/probe-migrate.png"
+}

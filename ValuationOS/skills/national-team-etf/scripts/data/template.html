@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国家队 ETF 持仓追踪 · 日频份额推算</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#F5F6F8; --card:#FFFFFF; --line:#E6E8EC; --line2:#F0F1F4;
+  --tx:#1A1D21; --tx2:#5C6470; --tx3:#9AA1AC;
+  --orange:#FF6900; --blue:#185FA5; --red:#C0392B; --green:#0E8A5F;
+  --shadow:0 1px 3px rgba(20,25,35,.05);
+}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+.h1{font-size:26px;font-weight:600;letter-spacing:-.4px}
+.h1 em{font-style:normal;color:var(--orange)}
+.sub{font-size:13px;color:var(--tx2);margin-top:5px}
+.badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:12px;color:var(--tx2)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(14,138,95,.12)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.sec-t{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.sec-t:before{content:"";width:3px;height:15px;background:var(--orange);border-radius:2px}
+.sec-d{font-size:12px;color:var(--tx3);margin-top:3px}
+.hero{display:grid;grid-template-columns:1.2fr 1.15fr 1fr 1fr;gap:13px;margin-bottom:14px}
+.hero .card{padding:20px 22px}
+.mlabel{font-size:12px;color:var(--tx2);letter-spacing:.2px}
+.mlabel .mtip{font-size:10.5px;color:var(--tx3);margin-left:5px;letter-spacing:0}
+.mval{font-size:34px;font-weight:600;letter-spacing:-1px;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.mval small{font-size:15px;font-weight:500;color:var(--tx2);margin-left:3px}
+.mnote{font-size:12px;color:var(--tx3)}
+.pills{display:flex;gap:6px;margin-top:12px}
+.pill{border:1px solid var(--line);background:#FAFBFC;border-radius:7px;padding:5px 11px;font-size:12px;color:var(--tx2);cursor:pointer;transition:.15s;font-family:inherit}
+.pill:hover{border-color:#D5D9DF}
+.pill.on{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:500}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:14px}
+.pad{padding:18px 20px}
+.tabs{display:flex;gap:4px;background:#F3F4F6;border-radius:8px;padding:3px}
+.tab{border:0;background:transparent;border-radius:6px;padding:5px 12px;font-size:12px;color:var(--tx2);cursor:pointer;font-family:inherit;transition:.15s}
+.tab.on{background:#fff;color:var(--tx);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.chartwrap{margin-top:14px;position:relative}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--tx2);flex-wrap:wrap;margin-top:10px}
+.lg{display:flex;align-items:center;gap:5px}
+.lg i{width:10px;height:10px;border-radius:2px;display:block}
+.lg i.ln{height:2px;border-radius:1px}
+.bars{margin-top:6px}
+.brow{display:grid;grid-template-columns:66px 1fr 76px;align-items:center;gap:10px;margin-bottom:9px;font-size:13px}
+.brow .nm{color:var(--tx2);font-size:12px}
+.btrack{background:#F3F4F6;border-radius:4px;height:20px;position:relative;overflow:hidden}
+.bfill{height:100%;border-radius:4px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.bval{text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:right;font-weight:500;color:var(--tx3);font-size:12px;padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+th:first-child,td:first-child{text-align:left}
+th.l{text-align:left}
+th:hover{color:var(--tx)}
+td{padding:9px 8px;border-bottom:1px solid var(--line2);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover{background:#FAFBFC}
+.cd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--tx2)}
+.tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:11px;background:#F0F1F4;color:var(--tx2)}
+.tag.w{background:#FFF0E6;color:#B34D00}
+.up{color:var(--red);font-weight:500}
+.down{color:var(--green);font-weight:500}
+.finds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.find{padding:18px 20px}
+.fno{font-size:11px;font-weight:600;color:var(--orange);letter-spacing:1px}
+.ft{font-size:14.5px;font-weight:600;margin:7px 0 6px;line-height:1.45}
+.fb{font-size:12.5px;color:var(--tx2);line-height:1.7}
+.fb b{color:var(--tx);font-weight:600}
+.meth{font-size:12.5px;color:var(--tx2);line-height:1.85}
+.meth h4{font-size:13px;color:var(--tx);font-weight:600;margin:14px 0 6px}
+.meth h4:first-child{margin-top:0}
+.meth code{background:#F3F4F6;padding:1px 5px;border-radius:4px;font-family:ui-monospace,monospace;font-size:11.5px;color:#B34D00}
+.disc{margin-top:18px;font-size:11.5px;color:var(--tx3);line-height:1.8;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:1240px){.hero{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.finds{grid-template-columns:1fr}}
+.livebar{display:flex;flex-wrap:wrap;gap:8px 10px;margin:-4px 0 14px}
+.lchip{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--tx3);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.lchip b{color:#1F2430;font-weight:600;font-variant-numeric:tabular-nums}
+.lchip i{width:5px;height:5px;border-radius:50%;background:#C9CDD4;display:inline-block}
+.lchip.ok i{background:#2E9E5B;box-shadow:0 0 0 3px rgba(46,158,91,.14)}
+.lchip.warn i{background:#E8A33D;box-shadow:0 0 0 3px rgba(232,163,61,.14)}
+#syncDot{background:#C9CDD4}
+#syncDot.on{background:#2E9E5B;box-shadow:0 0 0 3px rgba(46,158,91,.16)}
+.chgrow{display:flex;gap:7px;margin:7px 0 3px;flex-wrap:wrap}
+.chg{font-size:11.5px;padding:3px 9px;border-radius:7px;background:#F4F5F7;color:#6B7280;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.chg b{font-weight:600}
+.chg.up{background:#FDF0EE;color:#C0392B}
+.chg.up b{color:#C0392B}
+.chg.down{background:#EDF7F1;color:#0E8A5F}
+.chg.down b{color:#0E8A5F}
+.chg.flat{background:#F4F5F7;color:#6B7280}
+/* ---- 持仓变化拆解：让读者一眼分清「价格跌了」还是「份额被赎回」 ---- */
+.decmp{margin:9px 0 2px;border:1px solid var(--line);border-radius:9px;
+  background:#FAFBFC;padding:8px 10px 9px}
+.decmp .dtop{font-size:11.5px;color:var(--tx3);display:flex;align-items:baseline;
+  gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.decmp .dtop b{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--tx2)}
+.decmp .dtop b.up{color:#C0392B}
+.decmp .dtop b.down{color:#0E8A5F}
+.decmp .drow{display:flex;gap:6px;flex-wrap:wrap}
+.dchip{font-size:11px;padding:3px 8px;border-radius:6px;background:#fff;
+  border:1px solid var(--line);color:var(--tx3);white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.dchip b{font-weight:600;color:var(--tx2)}
+.dchip.px b.neg,.dchip.sh b.neg{color:#0E8A5F}
+.dchip.px b.pos,.dchip.sh b.pos{color:#C0392B}
+.dchip.px{border-color:#E3E6EA}
+.decmp .dverdict{margin-top:7px;font-size:11.5px;line-height:1.55;color:var(--tx2);
+  background:#fff;border-left:2px solid #C9CDD4;padding:6px 8px;border-radius:0 5px 5px 0}
+.decmp .dverdict b{font-weight:600;color:var(--tx)}
+.decmp .dnote{margin-top:6px;font-size:11px;color:var(--tx3);line-height:1.5;cursor:help}
+.buyline{display:flex;align-items:baseline;gap:7px;margin:9px 0 2px;flex-wrap:wrap}
+.buylbl{font-size:12.5px;color:var(--tx2);letter-spacing:.2px}
+.buyval{font-size:21px;font-weight:600;letter-spacing:-.5px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.buyval.up{color:#C0392B}
+.buyval.down{color:#0E8A5F}
+.buysub{font-size:11.5px;color:var(--tx3);font-variant-numeric:tabular-nums;margin:0 0 3px;line-height:1.6}
+.buylevel{font-size:11.5px;color:var(--tx2);line-height:1.65;font-variant-numeric:tabular-nums}
+.buylevel b{color:#C0392B;font-weight:600}
+.sparkwrap{margin:7px 0 5px;height:46px}
+#spark{width:100%;height:46px;display:block}
+#buyVal.up{color:#C0392B}
+#buyVal.down{color:#0E8A5F}
+.rbar{height:6px;border-radius:3px;background:#F0F1F4;overflow:hidden;margin:10px 0 7px}
+.rfill{height:100%;background:linear-gradient(90deg,#E8623F,#C0392B);border-radius:3px;transition:width .35s}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="head">
+  <div>
+    <div class="h1">国家队 ETF 持仓追踪 <em>·</em> 日频份额推算</div>
+    <div class="sub">6 月末结构锚 ＋ 日频份额滚动 ＋ 11 月净值重估 —— 存量不重新取锚，也能算到今天</div>
+  </div>
+  <div class="badge"><span class="dot" id="syncDot"></span><span id="syncBadge">正在同步实时数据…</span></div>
+</div>
+
+<div class="livebar" id="livebar">
+  <span class="lchip" id="chip1"><i></i>份额 <b id="lb1">—</b></span>
+  <span class="lchip" id="chip2"><i></i>今日净申赎 <b id="lb2">—</b></span>
+  <span class="lchip" id="chip3"><i></i>沪深300 <b id="lb3">—</b></span>
+  <span class="lchip" id="chip4"><i></i>同步 <b id="lb4">—</b></span>
+</div>
+
+<div class="hero">
+  <div class="card">
+    <div class="mlabel">当前国家队持仓估算<span class="mtip">份额 × 净值</span></div>
+    <div class="mval" id="heroVal">—<small>亿元</small></div>
+
+    <div class="decmp" id="decmp" style="display:none">
+      <div class="dtop">较 <span id="dRefD">—</span> 收盘 <b id="dTot">—</b></div>
+      <div class="drow">
+        <span class="dchip px" id="dPx">价格 <b>—</b></span>
+        <span class="dchip sh" id="dSh">份额 <b>—</b></span>
+      </div>
+      <div class="dverdict" id="dVerdict">—</div>
+      <div class="dnote" id="dNote"></div>
+    </div>
+
+    <div class="chgrow" title="日环比/月环比为「沪市 11 只核心 ETF」口径（占总份额 80%），且包含净值涨跌；与上方 16 只拆分口径不同，仅作趋势参考。深市 5 只的官方份额不支持历史回溯，无法进入逐日序列。">
+      <span class="chg" id="chgD">沪市日环比 <b>—</b></span>
+      <span class="chg" id="chgM">月环比 <b>—</b></span>
+    </div>
+    <div class="pills" id="pills">
+      <button class="pill on" data-k="0">保守</button>
+      <button class="pill" data-k="1">中性</button>
+      <button class="pill" data-k="2">激进</button>
+    </div>
+  </div>
+  <div class="card" id="buyCard">
+    <div class="mlabel" id="buyLbl">昨日加仓</div>
+    <div class="mval" id="buyVal">—<small>亿元</small></div>
+    <div class="sparkwrap"><svg id="spark" viewBox="0 0 280 54" preserveAspectRatio="none"></svg></div>
+    <div class="buysub" id="buySub"></div>
+    <div class="buylevel" id="buyLevel"></div>
+  </div>
+  <div class="card" style="padding:20px 22px">
+    <div class="mlabel">16 只 ETF 当前总规模</div>
+    <div class="mval" id="v3">—<small>亿元</small></div>
+    <div class="rbar"><div class="rfill" id="rFill" style="width:58%"></div></div>
+    <div class="mnote" id="v3note">—</div>
+  </div>
+  <div class="card" style="padding:20px 22px">
+    <div class="mlabel">7 月以来净申购</div>
+    <div class="mval up" id="v2">—<small>亿元</small></div>
+    <div class="mnote" id="v2note">宽基 +3,697 亿 · 成长 +2,143 亿</div>
+    <div class="mnote" id="v2note2" style="margin-top:7px">—</div>
+  </div>
+</div>
+
+
+
+<div class="grid2">
+  <div class="card pad">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+      <div>
+        <div class="sec-t">资金流向与指数背离</div>
+        <div class="sec-d" id="chartDesc">沪市 11 只核心 ETF 累计净申购 vs 沪深300</div>
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-t="cum">累计净申购</button>
+        <button class="tab" data-t="net">单日净申赎</button>
+        <button class="tab" data-t="etf">单只份额</button>
+      </div>
+    </div>
+    <div class="chartwrap" id="chart"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="card pad">
+    <div class="sec-t">分指数净申购</div>
+    <div class="sec-d">7 月以来，按跟踪指数归集，单位亿元</div>
+    <div class="bars" id="bars"></div>
+  </div>
+</div>
+
+<div class="finds">
+  <div class="card find">
+    <div class="fno">01 / 量级</div>
+    <div class="ft">单日百亿级申购，散户进不来</div>
+    <div class="fb">510300 多次打出单日百亿台阶：10/16 <b>+129 亿</b>、10/22 <b>+106 亿</b>、10/23 <b>+105 亿</b>、11/02 <b>+106 亿</b>、11/03 <b>+134 亿</b>。ETF 一级申购 100 万份起、需机构席位，散户不参与，二级买卖根本不改份额。</div>
+  </div>
+  <div class="card find">
+    <div class="fno">02 / 节奏</div>
+    <div class="ft">8-9 月平台期，10 月中二次加速</div>
+    <div class="fb">累计净申购在 8-9 月横盘于 <b>800-950 亿</b>，整整两个月按兵不动；10 月中旬突然转入加速通道，最近 20 个交易日净流入 <b><span id="f2Last">—</span> 亿</b>，占全区间 <b><span id="f2Share">—</span></b>。</div>
+  </div>
+  <div class="card find">
+    <div class="fno">03 / 背离</div>
+    <div class="ft">指数跌 <span id="f3T">—</span>，份额逆势增 <span id="f3TP">—</span></div>
+    <div class="fb">沪深300 从 7/01 的 <b><span id="f3Idx0">—</span></b> 跌到 <b><span id="f3IdxN">—</span></b>（<b><span id="f3Pct">—</span></b>，截至 <span id="f3Date">—</span>），同期 510300 份额从 <b><span id="f3Sh0">—</span> 亿份</b> 增至 <b><span id="f3ShN">—</span> 亿份</b>，逆势增 <b><span id="f3ShPct">—</span></b>。</div>
+  </div>
+</div>
+
+<div class="card pad" style="margin-bottom:14px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:4px">
+    <div>
+      <div class="sec-t">核心 ETF 明细</div>
+      <div class="sec-d">点击表头排序 · 净申购额按最新净值重估（<span id="tbDay">—</span>）· 份额变动即一级市场申赎</div>
+    </div>
+  </div>
+  <div style="overflow-x:auto;margin-top:8px">
+    <table id="tbl">
+      <thead><tr>
+        <th class="l" data-s="code">代码</th>
+        <th class="l" data-s="name">名称</th>
+        <th class="l" data-s="grp">跟踪指数</th>
+        <th data-s="sh630">6/30 份额</th>
+        <th data-s="shnow">当前份额</th>
+        <th data-s="add">净申购份额</th>
+        <th data-s="addv">净申购额</th>
+        <th data-s="dnav">净值变动</th>
+        <th data-s="mv">当前规模</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card pad">
+  <div class="sec-t">数据口径与方法</div>
+  <div class="meth" style="margin-top:10px">
+    <h4>1. 日频份额从哪来</h4>
+    沪市 11 只：上交所官方 ETF 份额披露接口，按 <code>STAT_DATE</code> 逐日回溯，TOT_VOL 即当日总份额。<br>
+    深市 5 只：深交所「ETF列表」报表的 <code>dqgm</code>（当前规模，万份）是官方当日份额，但该报表<b>只提供最新一期、不支持历史回溯</b>，因此能用于当天快照，无法重建历史序列。深市日频数据从 2026-11-06 起逐日累积。<br>
+    <b>取数优先级</b>：交易所官方日频 &gt; 东财实时字段 f84。实测东财 f84 的份额滞后 T-1（11/06 白天拿到的仍是 11/05 的值），所以页面快照一律以官方日频校准；东财只用于补充盘中实时价格。
+    <h4>2. 为什么份额能识别国家队</h4>
+    ETF 二级市场买卖只换手，不改总份额；只有一级市场申购赎回才改变份额，门槛 100 万份起、须机构席位。因此每日份额变动约等于机构行为，而宽基 ETF 一级市场的最大参与者就是平准资金。
+    <h4>3. 为什么锚在 6 月末，又怎么换算到今天</h4>
+    只有半年报和年报披露持有人结构，季报只披露前十大持有人，拿不到结构比例，所以 6/30 是当前唯一能定位"谁在持有"的时点。但锚不等于结论停在 6 月：份额是流量，可以直接往前滚，不必等下一份报告。<br>
+    <b>第一步切存量</b>：6 月末机构口径份额 893 亿份，是国家队存量的<b>上界</b>（个人持有者不可能算成国家队）。按国家队参与度分 70%／80%／100% 三档归因。<br>
+    <b>第二步滚份额</b>：7 月以来这 16 只 ETF 净申购 <b><span id="mNetSh">—</span></b> 亿份，这部分全部来自一级市场，是新增量的来源。<br>
+    <b>第三步滚市值</b>：存量段 893 亿份 × 最新净值 ＝ <b><span id="mMvn">—</span></b> 亿（若按 6/30 净值计是 <b><span id="mMv630">—</span></b> 亿，期间净值蒸发 <b><span id="mDrop">—</span></b> 亿）；新增段按最新净值为 <b><span id="mAdd">—</span></b> 亿。两段加总再乘归属系数，就是三档情景。
+    <h4>4. 为什么存量不必重新取锚</h4>
+    ETF 二级市场买卖只换手、不改总份额，份额只在一级市场申赎时变动。若 6 月末那批持有人全部赎回，份额会等量减少；要回到今天的 <span id="mSh1">—</span> 亿份，必须有更大的新申购补进来。<br>
+    数学上：当前份额 ＝ 6 月末份额 ＋ 净申购份额，中间谁赎回、谁申购都不影响结果，只要净额不变。所以按 100% 归因算出的数字是<b>下界</b>而非上界——若期间个人也在净赎回，实际还要更高。真正让数字变小的只有净值下跌，那 <span id="mDrop2">—</span> 亿已经扣掉了。
+    <h4>5. 日环比 / 月环比怎么算</h4>
+    把同一套公式套到每一个交易日，得到一条可逐日追踪的估算序列：<code>值(t) = Σ[6月末机构份额 × 当日净值] × 系数 + Σ宽基[(当日份额 − 6月末份额) × 当日净值] + Σ成长[…] × 成长系数</code>。日环比 = 当前值 ÷ 最近披露日值 − 1；月环比 = 当前值 ÷ 上月末值 − 1。<br>
+    <b>口径限制</b>：这条序列只能覆盖<b>沪市 11 只</b>（占 16 只总份额 80%）。深市 5 只虽有官方当日份额，但深交所报表不支持回溯，历史日期补不出来，所以进不了逐日序列。环比的百分比是沪市口径，与顶部 16 只的绝对金额不同口径，但方向一致。<br>
+    <b>读法</b>：份额是 T-1 披露，所以当日份额未更新时，日环比反映的是<b>净值涨跌</b>；新份额一旦披露，日环比会立刻跳变，那才是真的加减仓。
+    <h4>6. 持仓数字为什么会变（本页最容易误读的地方）</h4>
+    持仓估算 <code>= 份额 × 净值</code>，所以它下跌只有两种可能：<b>价格跌了</b>，或者<b>份额被赎回了</b>。两者含义完全相反，必须拆开看。第一张卡的拆解框就是把变化分成这两块：<br>
+    <code>份额效应 = 持仓(当前份额, 当前价) − 持仓(上一交易日份额, 当前价)</code>　← 真金白银的申赎，按当日价成交<br>
+    <code>价格效应 = 持仓(上一交易日份额, 当前价) − 持仓(上一交易日份额, 上一交易日价)</code>　← 存量部分吃到的涨跌<br>
+    两块相加恒等于「当前持仓 − 上一交易日持仓」，无残差，且随档位（保守 / 中性 / 激进）自动重算。<br>
+    <b>关键读法</b>：份额项用的是<b>当日</b>价（申赎按当日净值成交），价格项用的是<b>上一交易日</b>份额（只有昨天就在场的仓位才吃今天的涨跌）。这样拆出来，"份额"一项就是当天真实的加仓/减仓金额，可以和上方「昨日加仓」卡对上。<br>
+    <b>份额未披露时</b>：若当日份额还没出（通常晚间才披露），份额项反映的是<b>前一交易日</b>的申赎，此时卡片注脚会写「份额截至 X 月 X 日（今日待晚间清算后发布）」。这种情况下的下跌大多来自价格，不代表国家队在卖。<br>
+    <b>档位不同，份额项也不同</b>：保守档不计成长类新增，中性档计 30%，激进档全计。同样一个 11/05，保守档份额项是 −6 亿（只算宽基），激进档是 +26 亿（宽基 + 成长全算）。卡片小字里的"全口径净申购"给的是后者。<br>
+    <b>怎么读</b>：只看结论句就够了。"份额基本没动，市值缩水全部来自指数下跌"＝没人跑；"份额净赎回 X 亿"才是真的在减持。
+    <h4>7. 昨日加仓怎么算</h4>
+    <code>加仓额(t) = Σ (份额_t − 份额_{t−1}) × 净值_t</code><br>
+    这就是一级市场当天净申购的真金白银，<b>已经剔除净值涨跌</b>。它和日环比是两个维度：日环比是市值的百分比变化（含净值），加仓额是纯申赎的绝对金额。净值跌 2% 而份额不变时，日环比为负、加仓额为零，两者不矛盾。<br>
+    <b>这个数算什么水平</b>：卡片里的迷你柱状图是同一口径的历史逐日净申购，虚线为日均值，深红那根就是当天。同时给出三个定位——在样本里的排名、是日均的几倍、以及有多少天超过 300 亿。柱状图用了平方根压缩，否则 610 亿的极值会把 25 亿的常规日压成一条线；所以<b>柱高不能当作线性比例读</b>，只能看高低次序。<br>
+    <b>为什么重要</b>：ETF 一级申购门槛 100 万份起，散户进不去。单日百亿级的净申购，能连续出现且集中在指数下跌段的，只可能是大资金。这是判断"国家队在不在买"最硬的日频证据。
+    <h4>8. 份额没披露时，预估值怎么来的（以及它什么时候会错）</h4>
+    份额要等 T 日盘后清算交收完成、由交易所发布，通常要到晚上 18:00~21:00。但二级市场成交额 15:00 收盘就有，于是用「当日 11 只 ETF 合计成交额 → 当日净申购」做单变量线性回归反推：<code>预估净申购 ≈ −132.5 + 0.707 × 当日合计成交额(亿元)</code>，系数每日滚动重训。<br>
+    <b>只在大额日启用</b>：历史样本里，成交额 ≥650 亿的 4 个交易日，实际净申购全部超过 300 亿（+611 / +360 / +348 / +329），此时模型可用；而成交额落在 400~700 亿区间时，同档实际净申购在 <b>−136 ~ +360 亿</b>之间摆动，极差近 500 亿——这种情形下单日数值根本算不出来，所以页面直接不出预估值，只写"未达估算门槛"。<br>
+    <b>已经翻车的一次</b>：11/05 成交额 505 亿，模型推出 +235 亿，实际只有 <b>+26.2 亿</b>（宽基 −6.4、成长 +32.6）——方向对，量级差了一个数量级。原因是大涨次日的成交额主要来自二级市场获利换手，一级申购已经停摆。这正是现在加成交额门槛的原因。<br>
+    <b>盘中读法</b>：盘中拿到的是"截至此刻"的累计成交额，会按交易时段进度（9:30-11:30、13:00-15:00 共 240 分钟）折算成全天等效值再代入；10:30 之前进度不足 25%，不出预估值。预估值以<b>空心虚线柱</b>标记，晚间份额披露后自动替换为确认值。
+    <h4>9. 已知局限</h4>
+    季报只披露前十大持有人，小主体易漏；联接基金持有会记在联接基金名下，穿透未计，存在系统性低估，个人经联接基金申购的部分会被计成机构份额；分红与份额折算会造成台阶，需逐只剔除；8-9 月平台期与环比序列的判断依赖沪市口径，深市缺失。
+  </div>
+</div>
+
+<div class="disc">
+  <b>免责声明：本页数据为基于公开份额的推算，非官方披露，不构成投资建议。</b><br>
+  数据来源：上海证券交易所 ETF 份额披露、东方财富行情与基金持有人结构、通达信 F10 持有人结构（交叉验证）。全部为公开数据整理与模型推算，其中七月以来新增份额的归属为估算值，非披露数据。<br>
+  本页面为数据方法研究用途，所有结论不构成投资建议。市场有风险，决策需独立判断。
+</div>
+
+</div>
+
+<script>
+const DATA = __PAYLOAD__;
+
+const NS='http://www.w3.org/2000/svg';
+const fmt = (v,d=0)=>v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const E = DATA.etfs, D = DATA.daily, R = DATA.roll;
+const ES = DATA.est || null;          // 场内成交额反推模型（当日预估用）
+/* applyLive() 在本行下方立刻执行，而 `const REF` 要到后面才声明（TDZ），
+   所以这里先取一份引用给 applyLive 用，不能直接写 REF。 */
+const _RREF = DATA.ref || null;
+
+/* ---- 静态基准（XML 内嵌快照），实时层只在其上覆盖 ---- */
+const BASE_SH = {}, BASE_PX = {};
+E.forEach(e=>{ BASE_SH[e.code]=e.shnow; BASE_PX[e.code]=e.px; });
+const LIVE = {sh:null, px:null, idx:null, ok:false, at:null, moved:false, err:null,
+              amt:null, amtDate:null};   // amt: 沪市11只当日合计成交额（亿元）
+
+let baseInst=0, wideAdd=0, growAdd=0, totalMv=0, totalSh=0, lastCum=0, liveCum=null;
+
+/* 把实时快照套到 E 上，重算全部派生字段 */
+function applyLive(){
+  E.forEach(e=>{
+    /* 份额绝不用实时字段覆盖：东财 f84 实测滞后 T-1，一旦覆盖，已披露的官方份额会被
+       退回前一天，份额效应直接归零、当日净申赎方向还会反过来（曾把 +37 亿算成 −37 亿）。
+       官方日频是权威值，实时层只补充盘中价格。只有当官方份额缺失时才允许兜底。 */
+    if(e.shnow==null && LIVE.sh && LIVE.sh[e.code]!=null) e.shnow = LIVE.sh[e.code];
+    if(LIVE.px && LIVE.px[e.code]!=null) e.px    = LIVE.px[e.code];
+    const add = e.shnow - e.sh630;
+    e.add   = Math.round(add*100)/100;
+    e.mv    = Math.round(e.shnow*e.px*100)/100;
+    e.addv  = Math.round(add*e.px*10)/10;
+    e.instv = Math.round(e.inst630*e.px*10)/10;
+    e.dnav  = e.nav630 ? Math.round((e.px/e.nav630-1)*1000)/10 : 0;
+  });
+  baseInst = E.reduce((s,e)=>s+e.instv,0);
+  wideAdd  = E.filter(e=>e.wide).reduce((s,e)=>s+e.addv,0);
+  growAdd  = E.filter(e=>!e.wide).reduce((s,e)=>s+e.addv,0);
+  totalMv  = E.reduce((s,e)=>s+e.mv,0);
+  totalSh  = E.reduce((s,e)=>s+e.shnow,0);
+  lastCum  = D.cum[D.cum.length-1];
+
+  /* 当日净申赎基准 = 上一交易日官方份额（REF.sh0），不是 BASE_SH ——
+     份额已披露时 BASE_SH 就是当日值，拿它当基准会自己减自己，永远算出 0。
+     缺上一交易日份额的代码不能用当日份额兜底（那会静默计成 0）：
+     有缺失时 16 只全口径净申购置为“待披露”，只在有完整基准时给数。 */
+  let netToday = 0, missBasis = 0;
+  E.forEach(e=>{
+    const b = (_RREF && _RREF.sh0) ? _RREF.sh0[e.code] : null;
+    if(b==null){ missBasis++; return; }
+    netToday += (e.shnow - b) * e.px;
+  });
+  LIVE.missBasis = missBasis;
+  LIVE.netToday = missBasis ? null : netToday;
+  LIVE.moved = LIVE.netToday!=null && Math.abs(netToday) >= 0.5;
+  liveCum = LIVE.moved ? lastCum + netToday : null;
+}
+applyLive();
+
+const SCEN = [
+  {n:'保守', ki:.70, kg:0,   d:'存量按 70% 归国家队，成长类新增不计'},
+  {n:'中性', ki:.80, kg:.30, d:'存量 80%，宽基新增全归，成长类按 30%'},
+  {n:'激进', ki:1.0, kg:1.0, d:'存量与新增全部归国家队，绝对上限'}
+];
+let scen = 0;
+function calcScen(i){
+  const s = SCEN[i];
+  return baseInst*s.ki + wideAdd + growAdd*s.kg;
+}
+function paintHero(){
+  const v = calcScen(scen);
+  document.getElementById('heroVal').innerHTML = fmt(v)+'<small>亿元</small>';
+  document.querySelectorAll('#pills .pill').forEach((b,i)=>{ b.title = SCEN[i].d; });
+  document.getElementById('v2').innerHTML = '+'+fmt(wideAdd+growAdd)+'<small>亿元</small>';
+  document.getElementById('v2note').innerHTML =
+    `宽基 +${fmt(wideAdd)} 亿 · 成长 +${fmt(growAdd)} 亿`;
+  document.getElementById('v3').innerHTML = fmt(totalMv)+'<small>亿元</small>';
+  document.getElementById('v3note').innerHTML =
+    `${fmt(totalSh)} 亿份 · 国家队估算占其中 <b>${Math.round(v/totalMv*100)}%</b>`;
+  const rf=document.getElementById('rFill');
+  if(rf) rf.style.width = Math.min(100,Math.max(0,v/totalMv*100)).toFixed(1)+'%';
+  if(SQ && SQ.bw && SQ.bw.length){
+    const h=SQ.bw.map((x,i)=>x+SQ.bg[i]);
+    let st=0; for(let i=h.length-1;i>=0;i--){ if(h[i]>0) st++; else break; }
+    const d20=h.slice(-20).reduce((a,b)=>a+b,0);
+    document.getElementById('v2note2').innerHTML =
+      `连续 ${st} 天净流入 · 近 20 日 <b>+${fmt(d20)} 亿</b>`;
+  }
+  paintChg();
+  paintDecmp();
+  paintBuy();
+}
+
+/* ---- 日环比 / 月环比：按沪市 11 只口径（深市无日频份额，不纳入） ---- */
+const SQ = DATA.seq || null;
+let mEndIdx = -1;
+if(SQ){
+  const lastMon = SQ.dates[SQ.dates.length-1].slice(0,7);
+  for(let i=SQ.dates.length-1;i>=0;i--){
+    if(SQ.dates[i].slice(0,7) < lastMon){ mEndIdx=i; break; }
+  }
+}
+function hushiNow(){
+  const s=SCEN[scen];
+  let b=0,wa=0,ga=0;
+  E.forEach(e=>{
+    if(e.code.slice(0,3)==='159') return;   // 深市无日频份额
+    b += e.inst630*e.px;
+    const add=e.shnow-e.sh630;
+    if(e.wide) wa+=add*e.px; else ga+=add*e.px;
+  });
+  return b*s.ki + wa + ga*s.kg;
+}
+function hushiAt(i){
+  const s=SCEN[scen];
+  return SQ.b[i]*s.ki + SQ.wa[i] + SQ.ga[i]*s.kg;
+}
+
+/* ---- 昨日加仓：最新交易日的一级市场净申购金额（纯申赎，已剔除净值涨跌） ---- */
+function prevTradeDays(n){
+  // 从"今天"往前数 n 个工作日，用于判断最新披露日是不是昨天
+  const d=new Date(); d.setHours(0,0,0,0);
+  let c=0;
+  while(c<n){ d.setDate(d.getDate()-1); const w=d.getDay(); if(w!==0&&w!==6) c++; }
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function todayBuy(){
+  // 实时份额若已比最新披露日更新，说明新交易日份额已出，计算当日加仓
+  if(!SQ || !SQ.lastSh) return null;
+  let w=0,g=0,n=0;
+  E.forEach(e=>{
+    if(e.code.slice(0,3)==='159') return;
+    const base=SQ.lastSh[e.code];
+    if(base==null || e.shnow==null) return;
+    const diff=e.shnow-base;
+    if(Math.abs(diff)<1e-9) return;
+    n++;
+    const amt=diff*e.px;
+    if(e.wide) w+=amt; else g+=amt;
+  });
+  return n>0 ? {w:w,g:g} : null;
+}
+function paintSpark(arr, isEst){
+  const svg=document.getElementById('spark');
+  if(!svg) return;
+  svg.innerHTML='';
+  const W=280, H=56, n=arr.length;
+  if(!n) return;
+  // 用平方根压缩：否则 610 亿的极值会把 25 亿的常规日压成一条线
+  const mx=Math.max.apply(null,arr.concat([1]));
+  const mn=Math.min.apply(null,arr.concat([0]));
+  const sq=v=>Math.sign(v)*Math.sqrt(Math.abs(v));
+  const top=sq(mx)||1, bot=sq(mn);
+  const span=(top-bot)||1;
+  const y=v=>H-3-(sq(v)-bot)/span*(H-6);
+  const step=(W-5)/n, bw=Math.max(1.6,step*0.84);
+  const zy=y(0);
+  if(mn<0) svg.appendChild(el('line',{x1:0,y1:zy.toFixed(2),x2:W,y2:zy.toFixed(2),stroke:'#E7E9EE','stroke-width':1}));
+  const avg=arr.reduce((a,b)=>a+b,0)/n;
+  if(avg>0){
+    const ay=y(avg);
+    svg.appendChild(el('line',{x1:0,y1:ay.toFixed(2),x2:W,y2:ay.toFixed(2),stroke:'#D9B3AC','stroke-width':1,'stroke-dasharray':'3 3'}));
+  }
+  arr.forEach((v,i)=>{
+    const isLast = i===n-1;   // 始终高亮最后一根：就是卡片讲的那一天
+    const h=Math.max(1.2, Math.abs(y(v)-zy));
+    const yy = v>=0 ? zy-h : zy;
+    if(isLast && isEst){
+      // 预估值：空心虚线柱，与已披露的实心柱区分开
+      svg.appendChild(el('rect',{
+        x:(i*step+1).toFixed(2), y:yy.toFixed(2), width:bw.toFixed(2), height:h.toFixed(2),
+        fill:'#FBE9E6', stroke:'#C0392B', 'stroke-width':1, 'stroke-dasharray':'2 1.6', rx:0.5
+      }));
+    } else {
+      svg.appendChild(el('rect',{
+        x:(i*step+1).toFixed(2), y:yy.toFixed(2), width:bw.toFixed(2), height:h.toFixed(2),
+        fill: isLast ? '#C0392B' : (v>=0 ? '#EDB3A9' : '#D3E7DC'),
+        rx:0.5
+      }));
+    }
+  });
+}
+function localDate(d){
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+/* 交易时段进度（0~1）：9:30-11:30、13:00-15:00 共 240 分钟。
+   盘中拿到的成交额只是"截至此刻的累计"，必须折算成全天等效值再代入模型，
+   否则早盘会把全天净申购严重低估。进度不足 25%（约 10:30 前）不出预估值。 */
+function tradeProgress(){
+  const now=new Date(), m=now.getHours()*60+now.getMinutes();
+  const m1=9*60+30, m2=11*60+30, m3=13*60, m4=15*60;
+  if(m<m1) return 0;
+  if(m<=m2) return (m-m1)/240;
+  if(m<m3) return 120/240;
+  if(m<=m4) return (120+(m-m3))/240;
+  return 1;
+}
+/* ---- 预估门槛：状态条与加仓卡必须共用同一套判断，否则会出现
+        "顶部说今日预估、卡片说暂不推算"的自相矛盾 ---- */
+function estAmtFull(){
+  const prog=tradeProgress();
+  const todayStr=localDate(new Date());
+  if(!(prog>=0.25 && LIVE.amt>0 && LIVE.amtDate===todayStr)) return null;
+  return LIVE.amt/prog;              // 盘中折算成全天等效成交额
+}
+function estThreshold(){
+  // 历史样本：成交额≥650 亿的日子净申购全部>300 亿；400~700 亿区间无解
+  return ES ? Math.max(620,(ES.amtAvg20||0)*1.45) : Infinity;
+}
+function paintBuy(){
+  const elL=document.getElementById('buyLbl'), elV=document.getElementById('buyVal'),
+        elS=document.getElementById('buySub'), elLv=document.getElementById('buyLevel');
+  if(!SQ || !SQ.bw || !SQ.bw.length){
+    elL.textContent='昨日加仓'; elV.className='mval'; elV.innerHTML='—<small>亿元</small>';
+    elS.textContent=''; elLv.textContent=''; paintSpark([],0); return;
+  }
+  const tb=todayBuy();
+  const todayStr=localDate(new Date());
+  const lastDay=SQ.dates[SQ.dates.length-1];
+  const disclosedToday = lastDay===todayStr;
+
+  /* 份额要等 T 日盘后清算才披露，但成交额 15:00 就有 ——
+     用当日成交额代入回归模型，可在披露前几小时给出预估值。
+     但只在成交额显著异动时给：历史样本里成交额≥650 亿的日子净申购全部>300 亿，
+     而 400~700 亿区间同档净申购在 -136~+360 亿之间摆动，单日无解。 */
+  const amtFull = estAmtFull();
+  const estThr = estThreshold();
+  const estReliable = amtFull!=null && amtFull>=estThr;
+  /* 回归模型门槛：model_ok=false（RMSE/样本/成交额覆盖不达标）时不出预估值 */
+  const estVal = (!tb && !disclosedToday && ES && ES.model_ok!==false && estReliable)
+    ? ES.b0 + ES.b1*amtFull : null;
+  const isEst = estVal!=null;
+
+  let w,g,ds,isToday=false;
+  if(tb){ w=tb.w; g=tb.g; ds='今日'; isToday=true; }
+  else if(isEst){
+    // 预估总量按最近 20 日的宽基/成长结构拆分
+    const n20=Math.min(20,SQ.bw.length); let ws=0,gs=0;
+    for(let i=SQ.bw.length-n20;i<SQ.bw.length;i++){ ws+=SQ.bw[i]; gs+=SQ.bg[i]; }
+    const r=(ws+gs)!==0?ws/(ws+gs):0.7;
+    w=estVal*r; g=estVal*(1-r); ds='今日预估';
+  }
+  else {
+    const i=SQ.dates.length-1;
+    w=SQ.bw[i]; g=SQ.bg[i];
+    ds=SQ.dates[i].slice(5).replace('-','/');
+  }
+  const tot=w+g;
+  // 标签：份额披露日就是昨天 → "昨日加仓"，否则写"最新加仓"避免周末误导
+  const isYesterday = !isToday && !isEst && lastDay===prevTradeDays(1);
+  elL.textContent = isEst ? '今日预估加仓'
+                    : (isToday||disclosedToday ? '今日加仓' : (isYesterday ? '昨日加仓' : '最新加仓'));
+  elV.className='mval '+(Math.abs(tot)<0.5?'':(tot>0?'up':'down'));
+  elV.innerHTML=(tot>0?'+':'')+fmt(tot)+'<small>亿元</small>';
+  if(isEst){
+    const prog = tradeProgress();
+    elS.innerHTML=`${todayStr.slice(5).replace('-','/')} `+
+      (prog<1
+        ? `盘中折算成交额 <b>${fmt(amtFull,0)} 亿</b>（实时 ${fmt(LIVE.amt,0)} 亿）`
+        : `成交额 <b>${fmt(LIVE.amt,0)} 亿</b>`)+
+      ` 反推 · 待晚间披露校准`;
+  }else{
+    /* 大数字走沪市 11 只口径：只有这 11 只有日频份额历史，排名、倍数才可比。
+       深市 5 只没有历史序列，会把口径撑大（+14 亿），所以单独列出，
+       让「沪市 +23」与拆解框里的「16 只全口径 +37」能对上账，读者不用自己猜。
+       缺上一交易日官方份额时不拿当日份额兜底，标“待披露”而不是 +0。 */
+    let szNet=null;
+    if(REF && REF.sh0){
+      let sum=0, miss=0;
+      E.forEach(e=>{
+        if(String(e.code).indexOf('15')!==0) return;
+        const s0=REF.sh0[e.code];
+        const px=REF.pxS ? REF.pxS[e.code] : null;
+        if(s0==null || px==null){ miss++; return; }
+        sum+=(e.shnow-s0)*px;
+      });
+      szNet = miss ? null : sum;
+    }
+    const all=szNet==null?null:tot+szNet;
+    elS.innerHTML=`${ds} 一级净申购 · 沪市 11 只 <b>${tot>0?'+':''}${fmt(tot)}</b>`
+      + `（宽基 ${w>=0?'+':''}${fmt(w)} · 成长 ${g>=0?'+':''}${fmt(g)}）`
+      + (all!=null
+          ? `<br>深市 5 只 ${szNet>=0?'+':''}${fmt(szNet)} · <b>16 只全口径 ${all>0?'+':''}${fmt(all)} 亿</b>`
+          : (REF && REF.noDaily && REF.noDaily.length
+              ? '<br>深市 5 只 待披露（缺上一交易日官方份额，不写 0）'
+              : ''));
+  }
+
+  /* ---- 这个数算什么水平：和历史逐日净申购比 ---- */
+  const hist=SQ.bw.map((x,i)=>x+SQ.bg[i]);
+  const arr=(isToday||isEst)?hist.concat([tot]):hist;
+  paintSpark(arr, isEst);
+  const rank=arr.filter(x=>x>tot).length+1;
+  const mean=arr.reduce((a,b)=>a+b,0)/arr.length;
+  const over=arr.filter(x=>x>300).length;
+  const pos=arr.filter(x=>x>0).length;
+  const pct=Math.round(rank/arr.length*100);
+  if(isEst){
+    elLv.innerHTML =
+      `预估区间 <b>${fmt(Math.max(0,tot-ES.rmse))} ~ ${fmt(tot+ES.rmse)} 亿</b>（样本外误差）<br>`+
+      `日均 ${fmt(mean)} 亿的 <b>${(tot/mean).toFixed(1)} 倍</b>`+
+      (tot<300 ? ` · 距 300 亿还差 <b>${fmt(300-tot)} 亿</b>` : ` · <b>已超 300 亿</b>`);
+  }else{
+    elLv.innerHTML =
+      `近 ${arr.length} 个交易日<b>第 ${rank} 高</b>（前 ${pct}%）<br>`+
+      `日均 ${fmt(mean)} 亿的 <b>${(tot/mean).toFixed(1)} 倍</b> · 超 300 亿共 ${over} 天`;
+    if(!tb && !disclosedToday && amtFull){
+      elLv.innerHTML += `<br><span style="color:#8A8F99">今日成交额 ${fmt(amtFull,0)} 亿，未达 ${fmt(estThr,0)} 亿估算门槛，暂不推算</span>`;
+    }
+  }
+  document.getElementById('buyCard').title =
+    `沪市 11 只核心 ETF 的一级市场净申购（份额变动 × 当日净值），已剔除净值涨跌，是真实的申赎现金流。\n`+
+    `${hist.length} 个交易日中净流入 ${pos} 天、净流出 ${hist.length-pos} 天，日均 ${fmt(mean)} 亿。`+
+    (isEst
+      ? `\n【预估值】今日份额尚未由交易所披露（需 T 日盘后清算完成后发布）。此值由当日 11 只 ETF 合计成交额代入回归模型反推：净申购 ≈ ${ES.b0} + ${ES.b1}×成交额（亿元）。盘中会用交易时段进度把"截至此刻"的成交额折算成全天等效值。滚动样本外 R²≈0.88、RMSE≈${ES.rmse} 亿，净申购超 200 亿的大额日实测平均误差约 15%。晚间披露后自动替换为确认值。`
+      : (isToday ? '\n今日份额已披露，为实时值。' : `\n份额按 T-1 披露，最新可算日期为 ${lastDay}。`));
+}
+function setChg(id,label,pct,tip){
+  const n=document.getElementById(id);
+  if(tip) n.title=tip;
+  if(pct==null){ n.className='chg'; n.innerHTML=label+' <b>—</b>'; return; }
+  const flat=Math.abs(pct)<0.005;
+  n.className='chg '+(flat?'flat':(pct>0?'up':'down'));
+  n.innerHTML=label+' <b>'+(flat?'持平':(pct>0?'+':'')+pct.toFixed(2)+'%')+'</b>';
+}
+function paintChg(){
+  if(!SQ){ setChg('chgD','沪市日环比',null); setChg('chgM','月环比',null); return; }
+  const now=hushiNow(), n=SQ.dates.length-1;
+  // 份额已披露到序列末日时（收盘后），当前值本身就等于末日，日环比必须退到前一交易日，
+  // 否则会拿同一天和自己比，算出 ≈0 的假环比。
+  const disclosed = REF && REF.S === SQ.dates[n];
+  const i1 = (disclosed && n > 0) ? n - 1 : n;
+  const vD=hushiAt(i1);
+  setChg('chgD','沪市日环比', vD>0 ? (now/vD-1)*100 : null,
+    `沪市 11 只口径（占总份额 80%）：${SQ.dates[i1]} ${fmt(vD)} 亿 → ${disclosed?SQ.dates[n]+' ':''}当前 ${fmt(now)} 亿。含净值涨跌，与上方「变化拆解」的 16 只纯申赎口径不同。`);
+  const vM = mEndIdx>=0 ? hushiAt(mEndIdx) : 0;
+  setChg('chgM','月环比', vM>0 ? (now/vM-1)*100 : null,
+    mEndIdx>=0 ? `沪市 11 只口径：${SQ.dates[mEndIdx]} ${fmt(vM)} 亿 → 当前 ${fmt(now)} 亿` : '');
+}
+
+/* ================= 持仓变化拆解 =================
+   持仓市值 = 份额 × 净值。市值掉了，可能是价格跌，也可能是份额被赎回，
+   两者含义天差地别。这里把变化拆成「价格」和「份额」两块，让读者一眼分清。 */
+const REF = DATA.ref || null;
+
+function holdAt(shMap, pxMap, i){
+  const s = SCEN[i];
+  let b=0, wa=0, ga=0;
+  E.forEach(e=>{
+    const sh = (shMap && shMap[e.code]!=null) ? shMap[e.code] : e.shnow;
+    const px = (pxMap && pxMap[e.code]!=null) ? pxMap[e.code] : e.px;
+    b += e.inst630 * px;
+    const add = sh - e.sh630;
+    if(e.wide) wa += add*px; else ga += add*px;
+  });
+  return b*s.ki + wa + ga*s.kg;
+}
+
+function paintDecmp(){
+  const box=document.getElementById('decmp');
+  if(!box) return;
+  if(!REF || !REF.pxS || !REF.sh0){ box.style.display='none'; return; }
+  box.style.display='block';
+
+  const nowSh={}, nowPx={};
+  E.forEach(e=>{ nowSh[e.code]=e.shnow; nowPx[e.code]=e.px; });
+
+  /* 标准量价分解：基准 = 上一交易日的真实收盘市值
+       shEff = 当前份额 × 当前价 − 上日份额 × 当前价   → 今日净申赎（按今日价成交）
+       pxEff = 上日份额 × 当前价 − 上日份额 × 上日价   → 存量部分吃到的价格涨跌
+     两者相加恒等于「当前持仓 − 上一交易日持仓」，无残差。 */
+  const pxS0 = REF.pxS0 || REF.pxS;
+  const cur  = holdAt(nowSh,   nowPx, scen);   // 当前
+  const prev = holdAt(REF.sh0, pxS0,  scen);   // 上一交易日真实收盘市值
+  const mid  = holdAt(REF.sh0, nowPx, scen);   // 上日份额 × 今日价
+  const pxEff = mid - prev;     // 价格效应（存量部分）
+  const shEff = cur - mid;      // 份额效应（今日净申赎）
+  const tot   = cur - prev;     // 合计
+
+  const md = REF.S.slice(5).replace('-','/');
+  const md0 = REF.S0.slice(5).replace('-','/');
+  const dRefD=document.getElementById('dRefD');
+  if(dRefD) dRefD.textContent = md0;
+
+  const sign = v => (v>0?'+':'') + fmt(v);
+  const col  = v => Math.abs(v)<0.5 ? '' : (v>0?'up':'down');
+  const pcol = v => Math.abs(v)<0.5 ? '' : (v>0?'pos':'neg');
+
+  const dTot=document.getElementById('dTot');
+  dTot.textContent = sign(tot)+' 亿';
+  dTot.className = col(tot);
+
+  const elPx=document.getElementById('dPx');
+  elPx.innerHTML = `价格 <b class="${pcol(pxEff)}">${sign(pxEff)} 亿</b>`;
+  elPx.title = `存量份额按 ${md0} 收盘价 → ${md} 收盘价重估的涨跌，`+
+               `即"什么都不做，光靠行情"的盈亏。`;
+
+  const elSh=document.getElementById('dSh');
+  elSh.innerHTML = `份额 <b class="${pcol(shEff)}">${sign(shEff)} 亿</b>`;
+  elSh.title = `${md0} → ${md} 的真实净申赎金额（份额变动 × 当日价格），按当前档位口径计算。`+
+               (REF.noDaily && REF.noDaily.length
+                 ? `　深市 ${REF.noDaily.length} 只缺上一交易日份额，不纳入此项。`
+                 : '');
+
+  /* ---- 一句人话结论：读者最需要的就是这句 ----
+     阈值用相对占比（0.5%）而不是绝对值：5,000 亿的持仓里 ±30 亿都算"没动"，
+     否则会把 6 亿的零头说成"净赎回"，读者会误以为国家队在撤。 */
+  const disclosed = REF.S >= (REF.P || REF.S);
+  const baseAbs = Math.abs(prev) || 1;
+  const shRel = Math.abs(shEff)/baseAbs;
+  const pxRel = Math.abs(pxEff)/baseAbs;
+  let vd;
+  if(shRel < 0.005){
+    vd = pxEff < 0
+      ? `份额<b>基本没动</b>（${fmt(shEff)} 亿，仅占 ${(shRel*100).toFixed(1)}%），`
+        + `市值缩水全部来自行情下跌 —— <b>不是国家队在卖</b>。`
+      : (pxEff > 0 ? `份额<b>基本没动</b>，市值增加来自价格反弹。`
+                   : `价格与份额都没什么变化。`);
+  }else if(pxRel < 0.002){
+    vd = `价格几乎没动，变化<b>全部来自份额</b>：${md0} → ${md} `+
+         (shEff > 0 ? `<b>净申购 ${fmt(shEff)} 亿</b>` : `<b>净赎回 ${fmt(-shEff)} 亿</b>`) +
+         `（全口径口径见下方注脚）。`;
+  }else if(pxEff < 0 && shEff > 0){
+    vd = `价格跌掉 <b>${fmt(-pxEff)} 亿</b>，份额却<b>净买入 ${fmt(shEff)} 亿</b> —— 越跌越买。`;
+  }else if(pxEff < 0 && shEff < 0){
+    vd = `价格下跌 ${fmt(-pxEff)} 亿，份额同时<b>净赎回 ${fmt(-shEff)} 亿</b> —— 两头都在减。`;
+  }else if(pxEff > 0 && shEff > 0){
+    vd = `价格涨 <b>${fmt(pxEff)} 亿</b>，份额<b>净申购 ${fmt(shEff)} 亿</b> —— 双升。`;
+  }else{
+    vd = `价格涨了 ${fmt(pxEff)} 亿，但份额<b>净赎回 ${fmt(-shEff)} 亿</b> —— 边涨边撤。`;
+  }
+  const vBox = document.getElementById('dVerdict');
+  vBox.innerHTML = vd;
+  // 左侧色条直指性质：份额没动=中性青、净买入=红、净赎回=绿
+  vBox.style.borderLeftColor =
+    shRel < 0.005 ? '#8A8F99' : (shEff > 0 ? '#C0392B' : '#0E8A5F');
+
+  /* ---- 口径注脚：说明份额是哪天、以及全口径净申购是多少 ----
+     缺上一交易日份额/价格时不静默用当日值兜底（那会把缺失计成 0），标“待披露”。 */
+  let allSum=0, allMissing=0;
+  E.forEach(e=>{
+    const s0=REF.sh0[e.code];
+    const px=REF.pxS ? REF.pxS[e.code] : null;
+    if(s0==null || px==null){ allMissing++; return; }
+    allSum += (nowSh[e.code] - s0) * px;
+  });
+  const allNet = allMissing ? null : allSum;
+  const allNetTxt = allNet!=null
+    ? (Math.abs(allNet)>=1 ? ` · 16 只全口径净申购 <b>${allNet>0?'+':''}${fmt(allNet)} 亿</b>` : '')
+    : ' · 16 只全口径待披露（缺上日基准/价格，不写 0）';
+  const noteBox = document.getElementById('dNote');
+  noteBox.innerHTML = disclosed
+    ? `份额已披露至 <b>${md}</b>` + allNetTxt
+    : `份额截至 <b>${md}</b>（今日待晚间清算后发布）` + allNetTxt;
+  noteBox.title = '上方「份额」一项按当前档位口径计算：保守档不计成长类新增、中性档计 30%、激进档全计；'
+    + '注脚的「16 只全口径净申购」把全部实际申赎计入，所以两个数字不同。'
+    + '深市 5 只在缺少上一交易日官方份额时不纳入份额项。';
+}
+
+document.querySelectorAll('#pills .pill').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('#pills .pill').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); scen=+b.dataset.k; paintHero();
+  };
+});
+paintHero();
+
+/* 口径说明里的数字会随每日数据变化，写死文案会与卡片自相矛盾 */
+(function fillMeth(){
+  const put=(id,v)=>{ const n=document.getElementById(id); if(n) n.textContent=v; };
+  put('mNetSh', fmt(R.sh1-R.sh0));
+  put('mMvn',   fmt(R.mvn));
+  put('mMv630', fmt(R.mv630));
+  put('mDrop',  fmt(-R.drop));
+  put('mAdd',   fmt(R.add));
+  put('mSh1',   fmt(R.sh1));
+  put('mDrop2', fmt(-R.drop));
+
+  // 底部三个解读卡里会随数据变动的数字
+  const cumN = D.cum[D.cum.length-1];
+  const cum20 = D.cum.length > 21 ? D.cum[D.cum.length-21] : 0;
+  put('f2Last',  fmt(cumN-cum20));
+  put('f2Share', Math.round((cumN-cum20)/cumN*100)+'%');
+
+  const e510 = E.filter(e=>e.code==='510300')[0];
+  const idx0 = D.index[0], idxN = D.index[D.index.length-1];
+  const iPct = (idxN/idx0-1)*100;
+  put('f3T',      Math.abs(iPct).toFixed(0)+'%');
+  put('f3TP',     Math.round((e510.shnow/e510.sh630-1)*100)+'%');
+  put('f3Idx0',   fmt(idx0,2));
+  put('f3IdxN',   fmt(idxN,2));
+  put('f3Date',   D.dates[D.dates.length-1].slice(5).replace('-','/'));
+  put('tbDay',    D.dates[D.dates.length-1]);
+  put('f3Pct',    (iPct>0?'+':'')+iPct.toFixed(1)+'%');
+  put('f3Sh0',    e510.sh630.toFixed(1));
+  put('f3ShN',    e510.shnow.toFixed(1));
+  put('f3ShPct',  Math.round((e510.shnow/e510.sh630-1)*100)+'%');
+})();
+
+function el(t,a){const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);return n;}
+function scale(v,min,max,a,b){return b-(v-min)/(max-min)*(b-a);}
+function niceScale(min,max,target){
+  target=target||5;
+  if(max-min<1e-9){max=min+1;}
+  const span=max-min, s0=span/target;
+  const mag=Math.pow(10,Math.floor(Math.log10(s0)));
+  const n=s0/mag;
+  const step=(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*mag;
+  return {lo:Math.floor(min/step)*step, hi:Math.ceil(max/step)*step, step:step};
+}
+
+let mode='cum', selEtf=D.codes[0];
+function renderChart(){
+  const box=document.getElementById('chart');
+  box.innerHTML='';
+  const W=700,H=310,PL=56,PR=52,PT=18,PB=34;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'xMidYMid meet'});
+  // 有实时且为累计模式时，曲线末端追加一个实时点
+  const liveOn = (liveCum!=null && mode==='cum');
+  const DATES = liveOn ? D.dates.concat(['实时']) : D.dates;
+  const CUM   = liveOn ? D.cum.concat([liveCum]) : D.cum;
+  const IDX   = liveOn ? D.index.concat([LIVE.idx!=null?LIVE.idx:D.index[D.index.length-1]]) : D.index;
+  const n=DATES.length;
+
+  let series, color, yMin, yMax, isBar=false, idxSeries=null;
+  let rawMin,rawMax;
+  if(mode==='cum'){ series=CUM; color='#185FA5'; idxSeries=IDX; rawMin=0; rawMax=Math.max.apply(null,CUM); }
+  else if(mode==='net'){ series=D.net; isBar=true; rawMin=Math.min(0,Math.min.apply(null,D.net)); rawMax=Math.max.apply(null,D.net); }
+  else { series=D.series[selEtf]; color='#FF6900';
+    const lo=Math.min.apply(null,series), hi=Math.max.apply(null,series), pad=(hi-lo)*0.08;
+    rawMin=lo-pad; rawMax=hi+pad; }
+  const sc=niceScale(rawMin,rawMax,5); yMin=sc.lo; yMax=sc.hi;
+
+  const X=i=>PL+(i/(n-1))*(W-PL-PR);
+  const Y=v=>scale(v,yMin,yMax,PT,H-PB);
+
+  for(let v=yMin; v<=yMax+1e-6; v+=sc.step){
+    const y=Y(v);
+    svg.appendChild(el('line',{x1:PL,y1:y,x2:W-PR,y2:y,stroke:'#F0F1F4','stroke-width':1}));
+    const t=el('text',{x:PL-9,y:y+4,'text-anchor':'end','font-size':11,fill:'#9AA1AC'});
+    t.textContent=fmt(v);
+    svg.appendChild(t);
+  }
+
+  if(isBar){
+    const bw=Math.max(2,(W-PL-PR)/n*0.62);
+    series.forEach((v,i)=>{
+      if(!v)return;
+      const y0=Y(0),y1=Y(v);
+      svg.appendChild(el('rect',{x:X(i)-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0),
+        fill:v>=0?'#C0392B':'#0E8A5F',rx:1,opacity:.88}));
+    });
+    svg.appendChild(el('line',{x1:PL,y1:Y(0),x2:W-PR,y2:Y(0),stroke:'#C9CDD4','stroke-width':1}));
+  } else {
+    let d='',a='';
+    series.forEach((v,i)=>{ d+=(i?' L':'M')+X(i)+','+Y(v); });
+    a=d+` L${X(n-1)},${H-PB} L${PL},${H-PB} Z`;
+    svg.appendChild(el('path',{d:a,fill:color,opacity:.09}));
+    svg.appendChild(el('path',{d:d,fill:'none',stroke:color,'stroke-width':2,'stroke-linejoin':'round'}));
+    if(liveOn){
+      // 实时点为空心圈：属估算，与已披露的实心点区分
+      svg.appendChild(el('circle',{cx:X(n-1),cy:Y(series[n-1]),r:4.5,fill:'#fff',stroke:color,'stroke-width':2}));
+      const lab=el('text',{x:X(n-1)-8,y:Y(series[n-1])-10,'text-anchor':'end','font-size':11,
+        fill:color,'font-weight':600});
+      lab.textContent=fmt(series[n-1]); svg.appendChild(lab);
+    } else {
+      svg.appendChild(el('circle',{cx:X(n-1),cy:Y(series[n-1]),r:4,fill:color}));
+    }
+  }
+
+  if(idxSeries){
+    let d='';
+    const isc=niceScale(Math.min.apply(null,idxSeries),Math.max.apply(null,idxSeries),4);
+    idxSeries.forEach((v,i)=>{ d+=(i?' L':'M')+X(i)+','+scale(v,isc.lo,isc.hi,PT,H-PB); });
+    svg.appendChild(el('path',{d:d,fill:'none',stroke:'#9AA1AC','stroke-width':1.5,'stroke-dasharray':'5 4'}));
+    for(let v=isc.lo; v<=isc.hi+1e-6; v+=isc.step){
+      const t=el('text',{x:W-PR+8,y:scale(v,isc.lo,isc.hi,PT,H-PB)+4,'font-size':11,fill:'#B4BAC4'});
+      t.textContent=fmt(v); svg.appendChild(t);
+    }
+  }
+
+  const tick=[0,Math.floor(n*0.25),Math.floor(n*0.5),Math.floor(n*0.75),n-1];
+  tick.forEach(i=>{
+    const t=el('text',{x:X(i),y:H-12,'text-anchor':'middle','font-size':11,
+      fill: DATES[i]==='实时' ? '#185FA5' : '#9AA1AC'});
+    t.textContent = DATES[i]==='实时' ? '实时' : DATES[i].slice(5);
+    svg.appendChild(t);
+  });
+
+  box.appendChild(svg);
+
+  const lg=document.getElementById('legend');
+  if(mode==='cum') lg.innerHTML='<span class="lg"><i class="ln" style="background:#185FA5"></i>累计净申购（左轴，亿元）</span><span class="lg"><i class="ln" style="background:#9AA1AC"></i>沪深300（右轴，虚线）</span>';
+  else if(mode==='net') lg.innerHTML='<span class="lg"><i style="background:#C0392B"></i>净申购（流入）</span><span class="lg"><i style="background:#0E8A5F"></i>净赎回（流出）</span><span class="lg">峰值 +641 亿（11-03）</span>';
+  else {
+    const o=E.filter(e=>D.codes.includes(e.code)).map(e=>`<option value="${e.code}"${e.code===selEtf?' selected':''}>${e.name}</option>`).join('');
+    lg.innerHTML=`<select id="sel" style="font-family:inherit;font-size:12px;padding:4px 8px;border:1px solid #E6E8EC;border-radius:6px;background:#fff;color:#1A1D21">${o}</select><span class="lg">单位：亿份 · 台阶即一级申赎</span>`;
+    document.getElementById('sel').onchange=e=>{selEtf=e.target.value;renderChart();};
+  }
+}
+document.querySelectorAll('#tabs .tab').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); mode=b.dataset.t;
+    document.getElementById('chartDesc').textContent = mode==='cum'?'沪市 11 只核心 ETF 累计净申购 vs 沪深300'
+      : mode==='net'?'沪市 11 只核心 ETF 每日净申赎，正为流入'
+      : '单只 ETF 总份额曲线，垂直台阶即一级申赎';
+    renderChart();
+  };
+});
+renderChart();
+
+function renderBars(){
+  const G={};
+  E.forEach(e=>{ if(!G[e.grp])G[e.grp]={v:0,w:e.wide}; G[e.grp].v+=e.addv; });
+  const gl=Object.entries(G).sort((a,b)=>b[1].v-a[1].v);
+  const gmax=Math.max(...gl.map(x=>Math.abs(x[1].v)));
+  document.getElementById('bars').innerHTML=gl.map(([k,o])=>{
+    const pc=Math.abs(o.v)/gmax*100;
+    const c=o.v>=0?'#C0392B':'#0E8A5F';
+    return `<div class="brow"><div class="nm">${k}</div><div class="btrack"><div class="bfill" style="width:${pc}%;background:${c}"></div></div><div class="bval" style="color:${c}">${o.v>=0?'+':''}${fmt(o.v)}</div></div>`;
+  }).join('') + `<div style="margin-top:14px;padding-top:12px;border-top:1px solid #F0F1F4;font-size:12px;color:#9AA1AC;line-height:1.7">宽基合计 <b style="color:#C0392B">+${fmt(wideAdd)}</b> 亿 · 成长合计 <b style="color:#C0392B">+${fmt(growAdd)}</b> 亿<br>16 只当前总规模 ${fmt(totalMv)} 亿 / ${fmt(totalSh)} 亿份</div>`;
+}
+renderBars();
+
+let sortKey='addv', asc=false;
+function renderTable(){
+  const rows=[...E].sort((a,b)=>{
+    const x=a[sortKey],y=b[sortKey];
+    if(typeof x==='string') return asc?x.localeCompare(y):y.localeCompare(x);
+    return asc?x-y:y-x;
+  });
+  document.querySelector('#tbl tbody').innerHTML=rows.map(e=>{
+    const addCls=e.add>=0?'up':'down';
+    return `<tr>
+      <td class="cd">${e.code}</td>
+      <td style="text-align:left">${e.name}</td>
+      <td style="text-align:left"><span class="tag ${e.wide?'w':''}">${e.grp}</span></td>
+      <td>${fmt(e.sh630,1)}</td>
+      <td>${fmt(e.shnow,1)}</td>
+      <td class="${addCls}">${e.add>=0?'+':''}${fmt(e.add,1)}</td>
+      <td class="${addCls}">${e.addv>=0?'+':''}${fmt(e.addv)}</td>
+      <td class="${e.dnav>=0?'up':'down'}">${e.dnav>=0?'+':''}${e.dnav}%</td>
+      <td>${fmt(e.mv)}</td>
+    </tr>`;
+  }).join('');
+}
+document.querySelectorAll('#tbl th').forEach(th=>{
+  th.onclick=()=>{
+    const k=th.dataset.s;
+    if(sortKey===k) asc=!asc; else {sortKey=k;asc=false;}
+    renderTable();
+  };
+});
+renderTable();
+
+/* ================= 浏览器端实时同步层 ================= */
+/* 静态快照内嵌在页面里，打开时再向行情源拉一次最新份额与价格覆盖上去。
+   份额 f84 单位为份、总市值 f116 单位为元，两者相除即单位净值，避免价格精度问题。*/
+const secidOf = c => (c.slice(0,3)==='159' ? '0.' : '1.') + c;
+
+async function pull(secid, fields){
+  const u = `https://push2.eastmoney.com/api/qt/stock/get?secid=${secid}&fields=${fields}`;
+  const r = await fetch(u, {cache:'no-store'});
+  if(!r.ok) throw new Error('http '+r.status);
+  const j = await r.json();
+  if(!j || !j.data) throw new Error('empty');
+  return j.data;
+}
+
+async function fetchLive(){
+  try{
+    const jobs = E.map(e => pull(secidOf(e.code),'f84,f116')
+      .then(d=>{
+        if(!d.f84 || !d.f116) throw new Error('nan');
+        return {code:e.code, sh:d.f84/1e8, px:d.f116/d.f84};
+      }).catch(()=>null));
+
+    // 指数只作参考轴，失败不影响主数据
+    const idxJob = pull('1.000300','f43,f59').then(d=>{
+      const dec = (d.f59==null?2:d.f59);
+      return d.f43/Math.pow(10,dec);
+    }).catch(()=>null);
+
+    // 沪市 11 只当日合计成交额（亿元）—— 份额披露前用来反推今日净申购
+    const amtIds = E.filter(e=>e.code.slice(0,3)!=='159').map(e=>'1.'+e.code).join(',');
+    const amtJob = fetch('https://push2.eastmoney.com/api/qt/ulist.np/get?secids='+amtIds+
+                         '&fields=f12,f6,f124',{cache:'no-store'})
+      .then(r=>r.json()).then(j=>{
+        const diff=(j.data&&j.data.diff)?j.data.diff:[];
+        let tot=0, ts=0;
+        diff.forEach(x=>{ tot+=(x.f6||0); if((x.f124||0)>ts) ts=x.f124; });
+        if(!tot || !ts) return null;
+        const d=new Date(ts*1000);
+        return {amt: tot/1e8,
+                date: d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+      }).catch(()=>null);
+
+    const [res, idx, amt] = await Promise.all([Promise.all(jobs), idxJob, amtJob]);
+
+    const ok = res.filter(Boolean);
+    if(ok.length < Math.ceil(E.length*0.7)) throw new Error('覆盖率不足 '+ok.length+'/'+E.length);
+
+    LIVE.sh={}; LIVE.px={};
+    ok.forEach(o=>{ LIVE.sh[o.code]=Math.round(o.sh*100)/100; LIVE.px[o.code]=Math.round(o.px*1000)/1000; });
+    if(idx!=null) LIVE.idx=Math.round(idx*100)/100;
+    if(amt){ LIVE.amt=Math.round(amt.amt*10)/10; LIVE.amtDate=amt.date; }
+    LIVE.ok=true; LIVE.at=new Date(); LIVE.err=null;
+
+    applyLive();
+    renderAll();
+    paintSync();
+  }catch(err){
+    LIVE.err = err.message || String(err);
+    paintSync();
+  }
+}
+
+function renderAll(){
+  paintHero();
+  renderChart();
+  renderBars();
+  renderTable();
+}
+
+function paintSync(){
+  const dot=document.getElementById('syncDot');
+  const badge=document.getElementById('syncBadge');
+  const set=(id,cls,txt)=>{
+    const c=document.getElementById(id);
+    c.className='lchip'+(cls?' '+cls:'');
+    c.querySelector('b').textContent=txt;
+  };
+  if(!LIVE.ok){
+    /* 行情直连失败（东财限流）≠ 数据过期：份额与净值走的是交易所官方日频，
+       本来就是收盘后更新，此刻展示的就是最新一期的真值。措辞不能让人误以为数据是旧的。 */
+    dot.classList.remove('on');
+    const shDay = (REF && REF.S) ? REF.S.slice(5).replace('-','/') : '';
+    const pxDay = (DATA && DATA.asof_price) ? DATA.asof_price.slice(5).replace('-','/') : '';
+    badge.textContent = shDay
+      ? `行情直连暂不可用（不影响份额数据）· 份额日 ${shDay}`
+        + (pxDay ? ` · 价格日 ${pxDay}` : '')
+        + (DATA.price_stale ? '（两日不一致，金额按份额日口径）' : '')
+        + ` · ${DATA.asof}`
+      : `行情直连暂不可用 · 静态数据（${DATA.asof}）`;
+    set('chip1', shDay?'ok':'', shDay?'已披露 '+shDay:'—');
+
+    /* 净申赎统一走 16 只全口径（官方份额差分 × 现价），与拆解框、加仓卡副标题
+       里的"16 只全口径"同一个数；沪市 11 只的序列口径只在加仓卡的大数字用。
+       缺上一交易日份额/价格时不拿当日值兜底（否则缺失被计成 0），标“待披露”。 */
+    let sNet=null;
+    if(REF && REF.sh0){
+      let sum=0, miss=0;
+      E.forEach(e=>{
+        const b=REF.sh0[e.code];
+        const px=(REF.pxS && REF.pxS[e.code]!=null)?REF.pxS[e.code]:null;
+        if(b==null || px==null){ miss++; return; }
+        sum+=(e.shnow-b)*px;
+      });
+      sNet = miss ? null : sum;
+    }
+    const c2=document.getElementById('chip2');
+    if(sNet==null){ c2.className='lchip'; c2.innerHTML='<i></i>净申赎 <b>待披露</b>'; }
+    else{
+      const isToday = REF && REF.S===localDate(new Date());
+      const sd = REF.S ? REF.S.slice(5).replace('-','/') : '';
+      c2.className='lchip'+(Math.abs(sNet)>=0.5?' ok':'');
+      c2.innerHTML=`<i></i>${isToday?'今日净申赎':'净申赎'} <b>${sNet>0?'+':''}${fmt(sNet,0)} 亿</b>`
+        + (isToday||!sd ? '' : `（${sd}）`);
+    }
+    const _idx=(D && D.index && D.index.length)?D.index[D.index.length-1]:null;
+    set('chip3','', _idx!=null?fmt(_idx,2):'—');
+    const c4=document.getElementById('chip4');
+    c4.className='lchip';
+    c4.innerHTML='<i></i>数据源 <b>交易所日频</b>';
+    return;
+  }
+  const t=LIVE.at;
+  const hh=String(t.getHours()).padStart(2,'0'),
+        mm=String(t.getMinutes()).padStart(2,'0'),
+        ss=String(t.getSeconds()).padStart(2,'0');
+  dot.classList.add('on');
+
+  const moved = LIVE.moved;
+  const _shd = (REF && REF.S) ? REF.S.slice(5).replace('-','/') : '';
+  const _pxd = (DATA && DATA.asof_price) ? DATA.asof_price.slice(5).replace('-','/') : '';
+  badge.textContent = `行情实时同步 · ${hh}:${mm}:${ss} · 份额为交易所日频`
+    + (_shd ? `（${_shd}）` : '') + (_pxd ? ` · 价格 ${_pxd}` : '');
+
+  // 与加仓卡共用同一套门槛判断，避免"顶部说预估、卡片说暂不推算"自相矛盾
+  const _today=localDate(new Date());
+  const _amt=estAmtFull();
+  const canEst = ES && ES.model_ok!==false && _amt!=null && _amt>=estThreshold();
+  const estimating = !moved && canEst;
+  const lastShDate = (SQ && SQ.dates) ? SQ.dates[SQ.dates.length-1] : '';
+  const isTodaySh = !!(REF && REF.S === _today);
+  set('chip1', (REF&&REF.S)?'ok':(estimating?'ok':'warn'),
+      (REF&&REF.S) ? '已披露 '+_shd : (estimating ? '今日预估' : '待晚间披露'));
+  if(moved){
+    /* 有值就标清是哪一天的：披露日不是今天时绝不能写"今日"，否则读者会把
+       上一交易日的净申购当成今天刚发生的。 */
+    const c2=document.getElementById('chip2');
+    c2.className='lchip ok';
+    c2.innerHTML=`<i></i>${isTodaySh?'今日净申赎':'净申赎'} `
+      + `<b>${LIVE.netToday>=0?'+':''}${fmt(LIVE.netToday,0)} 亿</b>`
+      + (isTodaySh?'':`（${_shd}）`);
+  } else {
+    const c2=document.getElementById('chip2');
+    c2.className='lchip';
+    c2.innerHTML='<i></i>今日净申赎 <b>待披露</b>'+
+      (lastShDate?`（份额截至 ${lastShDate.slice(5).replace('-','/')}）`:'');
+  }
+  set('chip3', LIVE.idx!=null?'ok':'', LIVE.idx!=null?fmt(LIVE.idx,2):'—');
+  set('chip4', 'ok', hh+':'+mm+':'+ss);
+
+  // 曲线末点为实时点时，图例里加一句说明
+  const lg=document.getElementById('legend');
+  if(moved && lg && !lg.querySelector('.live-note')){
+    const s=document.createElement('span');
+    s.className='lg live-note';
+    s.style.color='#185FA5';
+    s.textContent='空心点为实时推算值';
+    lg.appendChild(s);
+  }
+}
+
+// 首次同步 + 盘中每 60 秒刷新（份额日更一次，价格盘中变动）
+// ?static=1：关闭实时行情拉取（iframe 嵌入/离线查看时避免 CORS 噪音），静态数据与降级文案照常显示。
+const STATIC_MODE = (()=>{ try { return new URLSearchParams(location.search).get('static')==='1'; } catch(e){ return false; } })();
+paintSync();
+if(!STATIC_MODE){
+  fetchLive();
+  setInterval(()=>{ if(!document.hidden) fetchLive(); }, 60000);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) fetchLive(); });
+}
+
+</script>
+</body>
+</html>

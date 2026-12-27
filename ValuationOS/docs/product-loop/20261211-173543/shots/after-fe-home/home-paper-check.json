@@ -1,0 +1,23 @@
+{
+  "eval": {
+    "theme": "light",
+    "style": "paper",
+    "scrollWidth": 1440,
+    "innerWidth": 1440
+  },
+  "dataset": {
+    "theme": "light",
+    "themeMode": "light",
+    "accent": "ledger",
+    "style": "paper",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "docs/product-loop/20261211-173543/shots/after-fe-home/home-paper-light-1440.png"
+}

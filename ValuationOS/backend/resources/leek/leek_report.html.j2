@@ -18,10 +18,10 @@
 </header>
 
 {% macro thermo(t) -%}
-{% set h = (t.score * 1.28) | round | int %}
+{% set h = (t.score * 1.28) | round | int if t.score is not none else 0 %}
 {% set y = 150 - h %}
   <div class="thermo">
-    <svg viewBox="0 0 70 200" aria-label="{{ t.name }}{{ t.score }}度">
+    <svg viewBox="0 0 70 200" aria-label="{{ t.name }}{{ t.score ~ '度' if t.score is not none else '缺失' }}">
       <line x1="46" y1="26" x2="52" y2="26" stroke="#b5ab96" stroke-width="1.5"/>
       <line x1="46" y1="89" x2="52" y2="89" stroke="#b5ab96" stroke-width="1.5"/>
       <line x1="46" y1="152" x2="52" y2="152" stroke="#b5ab96" stroke-width="1.5"/>
@@ -29,15 +29,17 @@
       <text x="56" y="93" font-size="9" fill="#8a8272">50</text>
       <text x="56" y="156" font-size="9" fill="#8a8272">0</text>
       <rect x="26" y="22" width="14" height="128" rx="7" fill="#f5f0e6" stroke="#9a9180" stroke-width="2"/>
+      {% if t.score is not none %}
       <rect x="28" y="{{ y }}" width="10" height="{{ h }}" rx="5" fill="{{ t.color }}"/>
       <circle cx="33" cy="{{ y }}" r="5" fill="{{ t.color }}"/>
+      {% endif %}
     </svg>
     <div class="t-name">{{ t.name }}</div>
-    <div class="t-val" style="color:{{ t.color }}">{{ t.score }}°</div>
+    <div class="t-val" style="color:{{ t.color if t.score is not none else '#888' }}">{{ t.score ~ '°' if t.score is not none else '—' }}</div>
     {% if t.prev is not none %}
     <div class="t-cmp{% if not t.up %} dn{% endif %}">{{ "↑" if t.up else "↓" }}{{ (t.score - t.prev) | abs }} <span class="prev">昨全天{{ t.prev }}°</span></div>
     {% endif %}
-    <div class="t-desc">{{ t.desc }}</div>
+    <div class="t-desc">{{ t.desc }}{% if t.degraded %} · 降级{% endif %}</div>
   </div>
 {%- endmacro %}
 
@@ -51,6 +53,7 @@
 {% if r.verify %}
 <!-- 验证点对答案 -->
 <div class="eyebrow"><span class="num">✓</span><span class="label">{{ r.verify.label }}</span></div>
+{% if r.verify.rows %}
 <table class="verify-t">
   <thead><tr><th style="text-align:left">昨日预判</th><th>今日实际</th><th style="width:60px">判定</th></tr></thead>
   <tbody>
@@ -59,6 +62,7 @@
     {% endfor %}
   </tbody>
 </table>
+{% endif %}
 {% if r.verify.note_html %}<div class="thermo-note">{{ r.verify.note_html }}</div>{% endif %}
 {% endif %}
 
@@ -73,8 +77,9 @@
   <div class="rank-info">
     <div class="name">{{ item.name }} <span class="tag">{{ item.tag }}</span></div>
     <div class="desc">{{ item.desc }}</div>
+    {% if item.stk %}<div class="desc stk">{{ item.stk }}</div>{% endif %}
   </div>
-  <div class="rank-score"><div class="big" style="color:{{ item.color }}">{{ item.score }}</div><div class="unit">讨论度</div></div>
+  <div class="rank-score"><div class="big" style="color:{{ item.color }}">#{{ item.rank }}</div><div class="unit">热度位次</div></div>
 </div>
 {% endfor %}
 
@@ -89,9 +94,13 @@
     <div class="dc-data">
 {% for row in d.rows %}      <div class="row"><b>{{ row[0] }}：</b>{{ row[1] }}</div>
 {% endfor %}    </div>
+    {% if d.lv %}
     <div class="dc-l1strip">
 {% for k in range(1, 6) %}      <div class="dc-l1 l{{ k }}"><span class="pct">{{ d.lv[k-1] }}%</span>{{ ["L1 🥬", "L2 🐣", "L3 🧭", "L4 📈", "L5 🏛"][k-1] }}</div>
 {% endfor %}    </div>
+    {% else %}
+    <div class="dc-est">样本不足：L1-L5 需每板块≥15条股吧/雪球样本，本期不输出百分比。</div>
+    {% endif %}
     <div class="dc-ding">{{ d.ding }}</div>
   </div>
 {% endfor %}
@@ -101,8 +110,9 @@
 <div class="eyebrow"><span class="num">🔍</span><span class="label">韭菜浓度普查 · 谁最菜？</span></div>
 <h2 class="sec-title">{{ r.census_title }}</h2>
 <div class="det-box">
-  <div class="det-head"><span class="dt">大V解剖</span><span class="dn">{{ r.census_head_html }}</span></div>
+  <div class="det-head"><span class="dt">大V解剖</span>{% if r.lv_estimate_note %}<span class="est-badge">{{ r.lv_estimate_note }}</span>{% endif %}<span class="dn">{{ r.census_head_html }}</span></div>
   <div class="det-kicker">{{ r.census_kicker_html }}</div>
+  {% if r.census_rows %}
   <div style="overflow-x:auto">
   <table class="l5-t">
     <thead>
@@ -118,13 +128,9 @@
 {% endfor %}    </tbody>
   </table>
   </div>
-  <div class="l5-legend">
-    <span class="d1"><b>L1 纯韭菜</b> 刚开户/追涨杀跌</span>
-    <span class="d2"><b>L2 嫩韭菜</b> 懂概念/不会卖</span>
-    <span class="d3"><b>L3 路人</b> 看热闹/轻仓</span>
-    <span class="d4"><b>L4 老手</b> 有体系/会止损</span>
-    <span class="d5"><b>L5 机构</b> 专业/大资金</span>
-  </div>
+  {% else %}
+  <div class="thermo-note" style="text-align:left">本期无≥15样本/板块：不输出 L1-L5 占比、断症或普查结论。</div>
+  {% endif %}
   <div class="det-verdict">{{ r.census_verdict_html }}</div>
 </div>
 
@@ -191,6 +197,7 @@
 {% for t in r.timeline.rows %}    <tr{% if t.highlight %} style="background:#fdf9ee;"{% endif %}><td>{{ t.time }}</td><td>{{ t.market }}</td><td>{{ t.etf }}</td><td style="font-size:11.5px">{{ t.read }}</td></tr>
 {% endfor %}  </tbody>
 </table>
+{% if r.timeline.note %}<div class="thermo-note" style="text-align:left">{{ r.timeline.note }}</div>{% endif %}
 {% endif %}
 
 {% if r.funds %}
@@ -209,6 +216,14 @@
   </div>
   <div class="fund-note">{{ r.funds.note_html }}</div>
 </div>
+{% endif %}
+
+{% if r.news %}
+<!-- 消息面速览 -->
+<div class="eyebrow"><span class="num">📰</span><span class="label">消息面速览 · 快讯标题（未核对，仅供线索）</span></div>
+<div class="news-box">
+{% for n in r.news %}  <div class="news-row"><span class="nt">{{ n.time }}</span><span class="nti">{{ n.title }}</span><span class="ns">{{ n.source }}</span></div>
+{% endfor %}</div>
 {% endif %}
 
 <!-- ⑥ 核心矛盾 -->
@@ -233,7 +248,7 @@
 {% endif %}
 
 <div class="footer">
-  🍉 <b>韭菜指数</b> · {{ r.date_dot }} 全天（{{ r.title_phrase }}） · 编制：估值工坊<br>
+  🍉 <b>韭菜指数</b> · {{ r.date_dot }} 全天（{{ r.title_phrase | e }}） · 编制：估值工坊<br>
   {{ r.footer_source }}
 </div>
 

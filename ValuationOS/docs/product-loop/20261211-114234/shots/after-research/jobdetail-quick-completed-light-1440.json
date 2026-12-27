@@ -1,0 +1,27 @@
+{
+  "eval": {
+    "hasSucceeded": true,
+    "hasQuick": true,
+    "hasDraftBanner": false,
+    "artifactCount": 4,
+    "overflow": {
+      "sw": 1440,
+      "cw": 1440
+    }
+  },
+  "dataset": {
+    "theme": "light",
+    "themeMode": "system",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "../shots/after-research/jobdetail-quick-completed-light-1440.png"
+}

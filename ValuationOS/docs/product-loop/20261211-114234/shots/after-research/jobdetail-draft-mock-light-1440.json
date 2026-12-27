@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "out": "../shots/after-research/jobdetail-draft-mock-light-1440.png",
+  "state": {
+    "hasRunning": true,
+    "hasDraftBadge": true,
+    "hasDraftBanner": true,
+    "hasOpenLink": true,
+    "draftTimeText": "初稿于 2026-12-11T13:02:05 写入交付目录（任务开始后 12 分 5 秒）",
+    "overflow": {
+      "sw": 1440,
+      "cw": 1440,
+      "noHScroll": true
+    },
+    "note": "本页 API 由脚本 mock 为运行中+初稿态，仅验证 UI，不代表真实任务"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "httpErrors": [],
+    "exceptions": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "eval": {
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "hOverflow": false,
+    "asof": "点位 2026-12-11 · 估值 2026-12-11 估值已更新"
+  },
+  "dataset": {
+    "theme": "light",
+    "themeMode": "light",
+    "accent": "ledger",
+    "style": "mica",
+    "density": "comfortable",
+    "motion": "standard"
+  },
+  "messages": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "httpErrors": [],
+    "exceptions": []
+  },
+  "out": "docs/product-loop/20261211-173543/shots/after-fe-home/home-mica-light-390.png"
+}

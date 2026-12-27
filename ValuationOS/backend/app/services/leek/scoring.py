@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """韭菜指数 v4 · 五支温度计确定性打分引擎。
 
-唯一权威：大土豆开源最新文件/韭菜指数-v4（可直接跑）/references/scoring-v4.md
+唯一权威：vault/library/韭菜指数-v4（可直接跑）/references/scoring-v4.md
 
 设计原则
 - 纯函数、无 I/O、可回测；输入缺失的降级由调用方（fetch/pipeline 层）处理并传 degraded 标记。
@@ -67,6 +67,48 @@ class ScoreResult:
     degraded: bool = False
     note: str = ""
 
+    @property
+    def reading(self) -> int | None:
+        """归档仍保存 v4 分数。空输入降级产生的占位分不作为观测。"""
+        return observed_score(vars(self))
+
+
+DIMENSIONS = {
+    "market_heat": "市场热度", "money_effect": "赚钱效应", "discussion": "讨论热度",
+    "fear_greed": "恐贪情绪", "risk_appetite": "风险偏好",
+}
+
+
+def observed_score(row: dict) -> float | None:
+    value = row.get("score")
+    if type(value) not in (int, float) or not 0 <= value <= 100:
+        return None
+    # _neutral() 在旧库中保存为 degraded=True + 50 分 + 空 inputs。
+    # 有部分真实输入时仍可出现 50 分，保留读数并单独标成估算。
+    if row.get("degraded") and value == 50 and not row.get("inputs"):
+        return None
+    return value
+
+
+def summarize_scores(rows: list[dict]) -> dict:
+    """全站共用的展示口径。缺项不补 0，部分估算不冒充完整均值。"""
+    by_key = {r["key"]: r for r in rows if isinstance(r, dict) and isinstance(r.get("key"), str)}
+    items = []
+    for key, name in DIMENSIONS.items():
+        row = by_key.get(key, {})
+        score = observed_score(row)
+        state = "missing" if score is None else "partial" if row.get("degraded") else "ok"
+        color, label = color_band(score) if score is not None else (None, "缺失")
+        note = row.get("note") or {"ok": "", "partial": "部分输入缺失或采用替代口径", "missing": "缺少有效读数"}[state]
+        items.append({"key": key, "name": name, "score": score, "state": state,
+                      "label": label, "color": color, "note": note})
+    valid = sum(item["state"] == "ok" for item in items)
+    return {
+        "items": items, "valid": valid, "total": len(items),
+        "partial": sum(item["state"] == "partial" for item in items),
+        "mean": sum(item["score"] for item in items) / len(items) if valid == len(items) else None,
+    }
+
 
 # ---- 公共派生 ----
 def up_ratio_from_breadth(up: int, down: int) -> float:
@@ -89,12 +131,15 @@ def seal_rate_pct(zt_count: int, zb_count: int) -> float:
 def market_heat(
     amount_today: float,
     amount_avg20: float,
-    up_ratio: float,
+    up_ratio: float | None,
     *,
     degraded: bool = False,
     note: str = "",
 ) -> ScoreResult:
-    """输入 A：今日成交额 ÷ 近20日均值；输入 B：上涨家数占比（涨/(涨+跌)）。"""
+    """输入 A：今日成交额 ÷ 近20日均值；输入 B：上涨家数占比（涨/(涨+跌)）。
+
+    up_ratio 缺失（如历史回补）时只取成交额基础分，并强制 degraded。
+    """
     if amount_avg20 <= 0:
         raise ValueError("amount_avg20 必须为正")
     ratio_pct = amount_today / amount_avg20 * 100
@@ -108,9 +153,26 @@ def market_heat(
         base = 50
     else:
         base = 32
-    # B 修正：上涨占比每偏离 50% ±10 个百分点 → ±4 分（上限 ±8）
-    deviation = clamp((up_ratio * 100 - 50) / 10 * 4, -8, 8)
-    score = to_score(base + deviation)
+    if up_ratio is None:
+        score = to_score(base)
+        degraded = True
+        note = note or "涨跌家数缺失，仅按成交额口径（降级）"
+        inputs = {
+            "amount_today": amount_today,
+            "amount_avg20": amount_avg20,
+            "volume_ratio_pct": round(ratio_pct, 1),
+            "up_ratio": None,
+        }
+    else:
+        # B 修正：上涨占比每偏离 50% ±10 个百分点 → ±4 分（上限 ±8）
+        deviation = clamp((up_ratio * 100 - 50) / 10 * 4, -8, 8)
+        score = to_score(base + deviation)
+        inputs = {
+            "amount_today": amount_today,
+            "amount_avg20": amount_avg20,
+            "volume_ratio_pct": round(ratio_pct, 1),
+            "up_ratio": round(up_ratio, 4),
+        }
     color, label = color_band(score)
     return ScoreResult(
         key="market_heat",
@@ -118,12 +180,7 @@ def market_heat(
         score=score,
         color=color,
         label=label,
-        inputs={
-            "amount_today": amount_today,
-            "amount_avg20": amount_avg20,
-            "volume_ratio_pct": round(ratio_pct, 1),
-            "up_ratio": round(up_ratio, 4),
-        },
+        inputs=inputs,
         degraded=degraded,
         note=note,
     )
